@@ -1,8 +1,9 @@
 import express from 'express';
-import { business } from './business/service/ServiceFoo';
-import * as foo from './controllers/foocontroller';
+import { business } from './business/service/LoginService'
+import * as foo from './controllers/LoginController';
 import { crudInterface } from './data/Interface/crudInterface';
 import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
+import { LoginCRUD } from './data/Interface/LoginCRUD';
 
 const app = express();
 
@@ -26,12 +27,14 @@ app.get("/", (req, res) => {
   );
 });
 
-app.get("/foo/:id", (req, res) => {
+app.post("/login", (req, res) => {
   //TODO: het aanmaken van deze objecten moet je niet bij elke request doen. Oplossing is om een singleton te gebruiken.
-  let mysql:crudInterface = new MysqlCrudInterface();
-  let fooService:business.ServiceFoo = new business.ServiceFoo(mysql);
-  let fooController: foo.FooController = new foo.FooController(fooService);
-  fooController.getFooById(req, res);
+  console.log(JSON.stringify(req.body)); // TODO remove line.
+  // let mysql: crudInterface = new MysqlCrudInterface(); // TODO Make crudInterface flexible enough to be able to be used by LoginCRUD.
+  let mysql: LoginCRUD = new LoginCRUD();
+  let loginService: business.LoginService = new business.LoginService(mysql);
+  let loginController: foo.LoginController = new foo.LoginController(loginService);
+  loginController.getUserCredentials(req, res);
 });
 
 // set port, listen for requests

@@ -2,3 +2,7 @@ export interface FooData {
     id:string;
     description:string;
 }
+export interface UserCredentailsData {
+    username: string;
+    password: string;
+}

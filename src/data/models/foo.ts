@@ -1,6 +1,6 @@
 import { pool } from "../../util/database";
 import { RowDataPacket } from "mysql2";
-import { businessmodel } from "../../business/model/foo";
+import { businessmodel } from "../../business/model/Foo";
 import { SingletonFoo } from "../../util/singletonfoo";
 import { FooData } from "../../util/JSONObjects";
 import { Bar } from "./bar";

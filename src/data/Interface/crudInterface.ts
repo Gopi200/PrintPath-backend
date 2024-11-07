@@ -1,4 +1,4 @@
-import { businessmodel } from "../../business/model/foo";
+import { businessmodel } from "../../business/model/Foo";
 
 export interface crudInterface {
     createFoo(): string;

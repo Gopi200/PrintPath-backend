@@ -1,4 +1,4 @@
-import { businessmodel } from "../../business/model/foo";
+import { businessmodel } from "../../business/model/Foo";
 import { mysqlData } from "../models/foo";
 import { crudInterface } from "./crudInterface";
 

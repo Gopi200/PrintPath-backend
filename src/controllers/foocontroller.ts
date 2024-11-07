@@ -1,5 +1,5 @@
 import * as express from 'express';
-import { businessmodel } from '../business/model/foo';
+import { businessmodel } from '../business/model/Foo';
 import { business } from '../business/service/ServiceFoo';
 
 export class FooController {

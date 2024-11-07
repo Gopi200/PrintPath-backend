@@ -1,5 +1,5 @@
 import { crudInterface } from "../../data/Interface/crudInterface";
-import { businessmodel } from "../model/foo";
+import { businessmodel } from "../model/Foo";
 
 export namespace business {
 
