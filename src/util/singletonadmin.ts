@@ -1,31 +1,22 @@
-import { AdminLoginbusiness } from "../business/model/adminlogin";
+import { AdminLoginbusinessModel } from "../business/model/adminlogin";
 import { AdminLoginData } from "./JSONObjects";
 
-export class SingletonFoo {
+export class SingletonAdminLogin {
 
-    private static obj: SingletonFoo | null = null;
+    private static obj: SingletonAdminLogin | null = null;
 
     private constructor() {
     }
 
-    public static initializer(): SingletonFoo {
-        if (SingletonFoo.obj == null) {
-            SingletonFoo.obj = new SingletonFoo();
+    public static initializer(): SingletonAdminLogin {
+        if (SingletonAdminLogin.obj == null) {
+            SingletonAdminLogin.obj = new SingletonAdminLogin();
         }
-        return SingletonFoo.obj;
+        return SingletonAdminLogin.obj;
     }
 
-    public (fooDatabaseRow: AdminLoginData): businessmodel.Foo {
-        let returnValue: businessmodel.Foo = new businessmodel.Foo(fooDatabaseRow.id, fooDatabaseRow.description);
+    public returnAdminLogin(AdminLoginDatabaseRow: AdminLoginData): AdminLoginbusinessModel.AdminLogin {
+        let returnValue: AdminLoginbusinessModel.AdminLogin = new AdminLoginbusinessModel.AdminLogin(AdminLoginDatabaseRow.username, AdminLoginDatabaseRow.email, AdminLoginDatabaseRow.role);
         return returnValue;
-    }
-
-    public createFoos(fooDatabaseRows: FooData[]): businessmodel.Foo[] {
-        let returnValueArray: businessmodel.Foo[] = [];
-        for (let i = 0; i < fooDatabaseRows.length; i++) {
-            let foo: businessmodel.Foo = new businessmodel.Foo(fooDatabaseRows[i].id, fooDatabaseRows[i].description);
-            returnValueArray.push(foo);
-        }
-        return returnValueArray;
     }
 }

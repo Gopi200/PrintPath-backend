@@ -1,4 +1,4 @@
-import { AdminLoginbusiness } from "../../business/model/adminlogin";
+import { AdminLoginbusinessModel } from "../../business/model/adminlogin";
 import { mysqlData } from "../models/adminlogin";
 import { crudInterface } from "./crudInterface";
 
@@ -10,11 +10,13 @@ export class MysqlCrudInterface implements crudInterface {
         this.adminlogin = new mysqlData.AdminLogin();
 
     }
-    async readAdminLogin(id: string): Promise<AdminLoginbusiness.AdminLogin | null> {
-        let returnValue: AdminLoginbusiness.AdminLogin | null = null;
-        returnValue = await this.readAdminLogin(username, password).getFooById(id).then((result: AdminLoginbusiness.AdminLogin | null) => {
+    async readAdminLogin(username: string, password: string): Promise<AdminLoginbusinessModel.AdminLogin | null> {
+        let returnValue: AdminLoginbusinessModel.AdminLogin | null = null;
+        returnValue = await this.adminlogin.CheckAdminLoginByUser(username, password).then((result: AdminLoginbusinessModel.AdminLogin | null) => {
+            console.log("mysqlinterface result:", result);
             return result;
         });
+        console.log("mysqlinterface returnValue:", returnValue);
         return returnValue;
     }
 

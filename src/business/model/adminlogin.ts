@@ -1,12 +1,12 @@
 
 
-export namespace AdminLoginbusiness {
+export namespace AdminLoginbusinessModel {
     export class AdminLogin {
-        constructor(private id: string,
+        constructor(
             private username: string,
-            private password: string,
             private email: string,
-            private role: string) {
+            public role: string,
+        ) {
         }
     }
 }

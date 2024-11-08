@@ -1,14 +1,23 @@
 import * as express from 'express';
-import { businessmodel } from '../business/model/foo';
-import { business } from '../business/service/ServiceFoo';
-import { ServiceAdminLogin } from '../business/service/ServiceAdminLogin';
+
+import { AdminLoginbusinessModel } from '../business/model/adminlogin';
+import { AdminLoginbusiness } from '../business/service/ServiceAdminLogin';
 
 
-export class FooController {
-    public constructor(private fooService: business.ServiceFoo) {
+export class AdminLoginController {
+    public constructor(private AdminLoginService: AdminLoginbusiness.AdminLogin) { }
 
-        ServiceAdminLogin.test();
-
-
+    public async GetAdminloginByUser(username: string, password: string, req: express.Request, res: express.Response) {
+        let adminlogin: AdminLoginbusinessModel.AdminLogin | null = await this.AdminLoginService.GetAdminloginByUser(username, password);
+        if (adminlogin == null) {
+            return JSON.stringify({ "error": "No user found" });
+        }
+        if (adminlogin.role !== "Admin") {
+            return JSON.stringify({ "error": "Found user, not an admin" });
+        }
+        else {
+            return JSON.stringify(adminlogin)
+        }
     }
+
 }

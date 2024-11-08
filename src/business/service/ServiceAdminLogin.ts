@@ -1,5 +1,5 @@
 import { crudInterface } from "../../data/Interface/crudInterface";
-import { businessmodel } from "../model/adminlogin";
+import { AdminLoginbusinessModel } from "../model/adminlogin";
 
 export namespace AdminLoginbusiness {
 
@@ -10,12 +10,13 @@ export namespace AdminLoginbusiness {
 
         }
 
-        public async getFooById(id: string): Promise<businessmodel.AdminLogin | null> {
-            let result: businessmodel.AdminLogin | null =
-                await this.mysqlCrudInterface.readFoo(id).then((adminlogin: businessmodel.AdminLogin | null) => {
+        public async GetAdminloginByUser(username: string, password: string): Promise<AdminLoginbusinessModel.AdminLogin | null> {
+            let result: AdminLoginbusinessModel.AdminLogin | null =
+                await this.mysqlCrudInterface.readAdminLogin(username, password).then((adminlogin: AdminLoginbusinessModel.AdminLogin | null) => {
+                    console.log("Busnisses service result:", adminlogin);
                     return adminlogin;
                 });
-
+            console.log("Busnisses service result:", result);
             return result;
         }
 

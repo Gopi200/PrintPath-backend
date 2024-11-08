@@ -4,9 +4,7 @@ export interface FooData {
 }
 
 export interface AdminLoginData {
-    id: string;
     username: string;
-    password: string;
     email: string;
     role: string;
 }

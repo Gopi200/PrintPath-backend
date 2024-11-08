@@ -29,24 +29,41 @@ app.get("/", (req, res) => {
   );
 });
 
-app.post("/admin/login", (req, res) => {
+app.post("/admin/login", async (req, res) => {
 
   let mysql: crudInterface = new MysqlCrudInterface();
-  let ServiceAdminLogin: AdminLoginbusiness.test = new AdminLoginbusiness.test(mysql);
-  let fooController: foo.FooController = new foo.FooController(fooService);
+  let ServiceAdminLogin: AdminLoginbusiness.AdminLogin = new AdminLoginbusiness.AdminLogin(mysql);
+  let adminLoginController: AdminLogin.AdminLoginController = new AdminLogin.AdminLoginController(ServiceAdminLogin);
+
+  let password = req.body.password;
+  let username = req.body.username;
+  try {
+    let result = JSON.parse(await adminLoginController.GetAdminloginByUser(username, password, req, res));
+    console.log("Result: " + JSON.stringify(result));
+    if (result.username == username && result.role == "Admin") {
+      res.status(200).json(
+        { "Reply": "Login successful!", "user": result }
+      );
+    }
+    else if (result.error == "Found user, not an admin") {
+      res.status(401).json(
+        { "Reply": "Found user, not an admin" }
+      );
+    }
+    else if (result.error == "No user found") {
+      res.status(404).json(
+        { "Reply": "Not an user" }
+      );
+    }
+  }
+  catch (error) {
+    console.log("Error: " + error);
+    res.status(500).json(
+      { "Reply": "Internal server error." }
+    );
+  }
 
 
-
-  // if (req.body.username != "" && req.body.password != "") {
-  //   res.status(200).json(
-  //     { "Reply": "Login successful!" }
-  //   );
-  // }
-  // else {
-  //   res.status(400).json(
-  //     { "Reply": "Invalid username or password." }
-  //   );
-  // }
 });
 
 // set port, listen for requests
