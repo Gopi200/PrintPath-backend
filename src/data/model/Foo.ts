@@ -1,9 +1,9 @@
 import { pool } from "../../util/database";
 import { RowDataPacket } from "mysql2";
 import { businessmodel } from "../../business/model/Foo";
-import { SingletonFoo } from "../../util/singletonfoo";
+import { SingletonFoo } from "../../util/SingletonFoo";
 import { FooData } from "../../util/JSONObjects";
-import { Bar } from "./bar";
+import { Bar } from "./Bar";
 
 export namespace mysqlData {
 
