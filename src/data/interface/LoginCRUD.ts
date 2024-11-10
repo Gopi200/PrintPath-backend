@@ -1,5 +1,5 @@
 import { businessmodel } from "../../business/model/UserCredentials";
-import { mysqlData } from "../models/Login";
+import { mysqlData } from "../model/Login";
 import { crudInterface } from "./crudInterface";
 
 // export class LoginCRUD implements crudInterface {

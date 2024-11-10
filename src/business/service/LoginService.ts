@@ -1,4 +1,4 @@
-import { LoginCRUD } from "../../data/Interface/LoginCRUD";
+import { LoginCRUD } from "../../data/interface/LoginCRUD";
 import { businessmodel } from "../model/UserCredentials";
 
 export namespace business {

@@ -1,9 +1,9 @@
 import express from 'express';
 import { business } from './business/service/LoginService'
 import * as foo from './controllers/LoginController';
-import { crudInterface } from './data/Interface/crudInterface';
-import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
-import { LoginCRUD } from './data/Interface/LoginCRUD';
+import { crudInterface } from './data/interface/crudInterface';
+import { MysqlCrudInterface } from './data/interface/mysqlcrudinterface';
+import { LoginCRUD } from './data/interface/LoginCRUD';
 
 const app = express();
 
