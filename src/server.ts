@@ -1,10 +1,8 @@
 import express from 'express';
-import { business } from './business/service/ServiceFoo';
-import * as foo from './controllers/foocontroller';
-import { crudInterface } from './data/Interface/crudInterface';
-import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
-import * as AdminLogin from './controllers/adminlogincontroller';
-import { AdminLoginbusiness } from './business/service/ServiceAdminLogin';
+import { crudInterface } from './data/models/Interface/crudInterface';
+import { MysqlCrudInterface } from './data/models/Interface/adminlogin_data_interface';
+import * as AdminLogin from './controllers/adminlogin_controller';
+import { AdminLoginService } from './business/service/AdminLogin_business_service';
 const app = express();
 
 app.use(function (req, res, next) {
@@ -22,48 +20,22 @@ app.use(express.json());
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
-// simple route
-app.get("/", (req, res) => {
-  res.status(200).json(
-    { "Reply": "Hello world!" }
-  );
-});
 
 app.post("/admin/login", async (req, res) => {
 
+  // make new instance of mysql interface and service / controllers.
   let mysql: crudInterface = new MysqlCrudInterface();
-  let ServiceAdminLogin: AdminLoginbusiness.AdminLogin = new AdminLoginbusiness.AdminLogin(mysql);
+  let ServiceAdminLogin: AdminLoginService = new AdminLoginService(mysql);
   let adminLoginController: AdminLogin.AdminLoginController = new AdminLogin.AdminLoginController(ServiceAdminLogin);
 
+  // get username and password from request body and store in variables.
   let password = req.body.password;
   let username = req.body.username;
-  try {
-    let result = JSON.parse(await adminLoginController.GetAdminloginByUser(username, password, req, res));
-    console.log("Result: " + JSON.stringify(result));
-    if (result.username == username && result.role == "Admin") {
-      res.status(200).json(
-        { "Reply": "Login successful!", "user": result }
-      );
-    }
-    else if (result.error == "Found user, not an admin") {
-      res.status(401).json(
-        { "Reply": "Found user, not an admin" }
-      );
-    }
-    else if (result.error == "No user found") {
-      res.status(404).json(
-        { "Reply": "Not an user" }
-      );
-    }
-  }
-  catch (error) {
-    console.log("Error: " + error);
-    res.status(500).json(
-      { "Reply": "Internal server error." }
-    );
-  }
 
-
+  // send data to controller.
+  let loginResult = await adminLoginController.getAdminLoginByUserController({ username, password, req, res });
+  let result = typeof loginResult === 'string' ? JSON.parse(loginResult) : loginResult;
+  console.log("Result: " + JSON.stringify(result));
 });
 
 // set port, listen for requests
