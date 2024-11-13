@@ -1,13 +1,17 @@
 import express from 'express';
 import { business } from './business/service/ServiceFoo';
+import { businessFaq } from './business/service/serviceFaq';
 import * as foo from './controllers/foocontroller';
+import * as faq from "./controllers/faqController";
 import { crudInterface } from './data/Interface/crudInterface';
 import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
+import { pool } from './util/database';
 
 const app = express();
 
 app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
+  res.setHeader('Access-Control-Allow-Origin', 'http://127.0.0.1:8080');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
   res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
   res.setHeader('Access-Control-Allow-Credentials', "true");
@@ -32,6 +36,21 @@ app.get("/foo/:id", (req, res) => {
   let fooService:business.ServiceFoo = new business.ServiceFoo(mysql);
   let fooController: foo.FooController = new foo.FooController(fooService);
   fooController.getFooById(req, res);
+});
+
+app.get("/faqs", (req, res) => {
+  // pool.getConnection((err, connection) => {
+  //     connection.execute('SELECT name, topic FROM PrintPath.Faq', (err, result) => {
+  //       res.status(200).json(result);
+  //     })
+  //   connection.release();
+  // })
+
+  let mysql:crudInterface = new MysqlCrudInterface();
+  let faqService:businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+  let faqController: faq.faqController = new faq.faqController(faqService);
+  faqController.getFaqs(req, res);
+
 });
 
 // set port, listen for requests
