@@ -39,12 +39,6 @@ app.get("/foo/:id", (req, res) => {
 });
 
 app.get("/faqs", (req, res) => {
-  // pool.getConnection((err, connection) => {
-  //     connection.execute('SELECT name, topic FROM PrintPath.Faq', (err, result) => {
-  //       res.status(200).json(result);
-  //     })
-  //   connection.release();
-  // })
 
   let mysql:crudInterface = new MysqlCrudInterface();
   let faqService:businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
@@ -52,6 +46,13 @@ app.get("/faqs", (req, res) => {
   faqController.getFaqs(req, res);
 
 });
+
+app.get("/topic/:topic", (req, res) =>{
+  let mysql:crudInterface = new MysqlCrudInterface();
+  let faqService:businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+  let faqController: faq.faqController = new faq.faqController(faqService);
+  faqController.getFaqsByTopic(req, res);
+})
 
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;

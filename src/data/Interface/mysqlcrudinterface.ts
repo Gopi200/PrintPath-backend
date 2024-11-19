@@ -40,6 +40,14 @@ export class MysqlCrudInterface implements crudInterface{
 
     }
 
+    public async readTopic(topic:string):Promise<Array<string> | null>{
+        let returnValue:Array<string> | null = null;
+        returnValue = await this.faq.getFaqsByTopic(topic).then((result)=>{
+            return result;
+        })
+        return returnValue;
+    }
+
 
     updateFoo(): void {
         throw new Error("Method not implemented.");

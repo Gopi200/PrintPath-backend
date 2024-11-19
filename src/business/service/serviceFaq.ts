@@ -23,5 +23,14 @@ export namespace businessFaq {
             });
             return result;
         }
+
+        public async getFaqsByTopic(topic:string){
+            let result: Array<string> | null =
+            await this.mysqlCrudInterface.readTopic(topic).then((Faqs:Array<string> | null)=>{
+                return Faqs;
+            })
+            return result;
+        }
+
     }
 }

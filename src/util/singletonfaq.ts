@@ -1,4 +1,5 @@
 import { businessmodelFaq } from "../business/model/faq";
+import { businessmodel } from "../business/model/foo";
 import { FaqQuestionData } from "./JSONObjects";
 
 export class SingletonFaq {
@@ -27,7 +28,6 @@ export class SingletonFaq {
         const purchases = [];
 
         for (let index = 0; index < DatabaseRows.length; index++) {
-            // const element = DatabaseRows[index];
             if(DatabaseRows[index].topic == "Accounts") {
                 accounts.push(DatabaseRows[index].name);
             }
@@ -42,7 +42,18 @@ export class SingletonFaq {
         returnValueArray.push(new businessmodelFaq.Faq("Accounts", accounts));
         returnValueArray.push(new businessmodelFaq.Faq("Projects", projects));
         returnValueArray.push(new businessmodelFaq.Faq("Purchases", purchases));
-        
+
         return returnValueArray;
+    }
+
+    public createTopic(DatabaseRows:FaqQuestionData[]):Array<string> | null {
+        const topic:Array<string> = [];
+        console.log(DatabaseRows)
+        for (let i = 0; i < DatabaseRows.length; i++) {
+            topic.push(DatabaseRows[i].name);
+            
+        }
+        // console.log(topic)
+        return topic
     }
 }

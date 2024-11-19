@@ -12,13 +12,13 @@ export namespace faqData {
 
         }
 
-        // public async getFooById(id: string): Promise<businessmodel.Foo | null> {
+        // public async getFaqById(id: string): Promise<businessmodel.Faq | null> {
 
-        //     let returnValue: businessmodel.Foo | null = null;
+        //     let returnValue: businessmodel.Faq | null = null;
 
         //     try {
-        //         const [results, _field] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM `Foo` where id = ?", [id]);
-        //         returnValue = SingletonFoo.initializer().createFoo(results[0] as FooData);
+        //         const [results, _field] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM `Faq` where id = ?", [id]);
+        //         returnValue = SingletonFaq.initializer().createFaq(results[0] as FaqData);
         //     } catch (error) {
         //         console.log(error);
         //     }
@@ -38,6 +38,20 @@ export namespace faqData {
             } catch(error) {
 
             }
+            return returnValueArray;
+        }
+
+        public async getFaqsByTopic(topic:string): Promise <Array<string> | null > {
+            let returnValueArray: Array<string> | null = null;
+
+            try {
+                const [results, _field] = await pool.promise().execute<RowDataPacket[]>
+                ("SELECT name, topic FROM `Faq` WHERE topic = '" + topic + "'");
+                returnValueArray = SingletonFaq.initializer().createTopic(results as FaqQuestionData[])
+            }catch(error){
+                console.log(error)
+            }
+
             return returnValueArray;
         }
     }
