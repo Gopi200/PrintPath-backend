@@ -48,10 +48,13 @@ export class SingletonFaq {
     }
 
     public createTopic(DatabaseRows:FaqQuestionData[]):BusinessModelTopic.Topic | null {
-        const returnValueArray = null;
-
-
-        console.log(DatabaseRows)
+        const questions = [];
+        const answers = [];
+        for (let i = 0; i < DatabaseRows.length; i++) {
+            questions.push(DatabaseRows[i].name);
+            answers.push(DatabaseRows[i].answer)
+        }
+        const returnValueArray = new BusinessModelTopic.Topic(questions, answers)
         return returnValueArray
     }
 }
