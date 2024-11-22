@@ -1,5 +1,6 @@
 import { crudInterface } from "../../data/Interface/crudInterface";
 import { businessmodelFaq } from "../model/faq";
+import { BusinessModelTopic } from "../../business/model/topic";
 
 export namespace businessFaq {
 
@@ -25,8 +26,8 @@ export namespace businessFaq {
         }
 
         public async getFaqsByTopic(topic:string){
-            let result: Array<string> | null =
-            await this.mysqlCrudInterface.readTopic(topic).then((Faqs:Array<string> | null)=>{
+            let result: BusinessModelTopic.Topic | null =
+            await this.mysqlCrudInterface.readTopic(topic).then((Faqs:BusinessModelTopic.Topic | null)=>{
                 return Faqs;
             })
             return result;

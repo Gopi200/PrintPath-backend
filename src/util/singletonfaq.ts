@@ -1,6 +1,7 @@
 import { businessmodelFaq } from "../business/model/faq";
 import { businessmodel } from "../business/model/foo";
 import { FaqQuestionData } from "./JSONObjects";
+import { BusinessModelTopic } from "../business/model/topic"
 
 export class SingletonFaq {
 
@@ -46,14 +47,11 @@ export class SingletonFaq {
         return returnValueArray;
     }
 
-    public createTopic(DatabaseRows:FaqQuestionData[]):Array<string> | null {
-        const topic:Array<string> = [];
+    public createTopic(DatabaseRows:FaqQuestionData[]):BusinessModelTopic.Topic | null {
+        const returnValueArray = null;
+
+
         console.log(DatabaseRows)
-        for (let i = 0; i < DatabaseRows.length; i++) {
-            topic.push(DatabaseRows[i].name);
-            
-        }
-        // console.log(topic)
-        return topic
+        return returnValueArray
     }
 }

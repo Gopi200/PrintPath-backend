@@ -3,6 +3,7 @@ import { RowDataPacket } from "mysql2";
 import { businessmodelFaq } from "../../business/model/faq";
 import { SingletonFaq } from "../../util/singletonfaq";
 import { FaqQuestionData } from "../../util/JSONObjects";
+import { BusinessModelTopic } from "../../business/model/topic";
 
 export namespace faqData {
 
@@ -41,12 +42,13 @@ export namespace faqData {
             return returnValueArray;
         }
 
-        public async getFaqsByTopic(topic:string): Promise <Array<string> | null > {
-            let returnValueArray: Array<string> | null = null;
+        public async getFaqsByTopic(topic:string): Promise <BusinessModelTopic.Topic
+         | null > {
+            let returnValueArray: BusinessModelTopic.Topic | null = null;
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>
-                ("SELECT name, topic FROM `Faq` WHERE topic = '" + topic + "'");
+                ("SELECT name, LEFT (answer, 70) AS answer FROM `Faq` WHERE topic = '" + topic + "'");
                 returnValueArray = SingletonFaq.initializer().createTopic(results as FaqQuestionData[])
             }catch(error){
                 console.log(error)

@@ -3,6 +3,7 @@ import { businessmodel } from "../../business/model/foo";
 import { mysqlData } from "../models/foo";
 import { faqData } from "../models/faq";
 import { crudInterface } from "./crudInterface";
+import { BusinessModelTopic } from "../../business/model/topic";
 
 export class MysqlCrudInterface implements crudInterface{
 
@@ -40,8 +41,8 @@ export class MysqlCrudInterface implements crudInterface{
 
     }
 
-    public async readTopic(topic:string):Promise<Array<string> | null>{
-        let returnValue:Array<string> | null = null;
+    public async readTopic(topic:string):Promise<BusinessModelTopic.Topic | null>{
+        let returnValue:BusinessModelTopic.Topic | null = null;
         returnValue = await this.faq.getFaqsByTopic(topic).then((result)=>{
             return result;
         })
