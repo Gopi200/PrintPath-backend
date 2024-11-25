@@ -1,4 +1,4 @@
-enum ProjectStatus {
+export enum ProjectStatus {
   Live = "Live",
   Private = "Private",
   Finished = "Finished",

@@ -1,0 +1,16 @@
+import { ProjectCardSQLCrud } from "../../data/Interface/project_card_SQL_crud";
+import { ProjectCardModel } from "../model/project_card";
+
+export class ProjectCardBusinessService {
+  constructor(private projectCardSQLCrud: ProjectCardSQLCrud) {}
+
+  public getProjectCards(
+    offset: string,
+    name: string,
+    username: string,
+    finished: boolean,
+    tags: string[]
+  ): Promise<ProjectCardModel | null> {
+    return this.projectCardSQLCrud.read(offset, name, username, finished, tags);
+  }
+}

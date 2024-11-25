@@ -1,0 +1,31 @@
+import { Request, Response } from "express";
+import { ProjectCardBusinessService } from "../business/service/project_card_business_service";
+
+export class ProjectCardController {
+  constructor(private projectCardBusinessService: ProjectCardBusinessService) {}
+
+  async getProjectCards(req: Request, res: Response) {
+    if (
+      req.query.offset !== undefined &&
+      req.query.name !== undefined &&
+      req.query.username !== undefined &&
+      req.query.finished !== undefined &&
+      req.query.tags !== undefined
+    ) {
+      const projectCardData = await this.projectCardBusinessService.getProjectCards(
+        req.query.offset as string,
+        req.query.name as string,
+        req.query.username as string,
+        req.query.finished === "true",
+        JSON.parse(req.query.tags as string)
+      );
+      if (projectCardData === null) {
+        res.sendStatus(404);
+      } else {
+        res.status(200).json(projectCardData);
+      }
+    } else {
+      res.sendStatus(400);
+    }
+  }
+}

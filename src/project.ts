@@ -7,10 +7,18 @@ import { ProjectCommentController } from "./controllers/ProjectCommentController
 import { ProjectCommentSQLCrud } from "./data/Interface/projectCommentSQLCrud";
 import { CommentReplyController } from "./controllers/CommentReply";
 import { CommentReplyBusinessService } from "./business/service/commentReply";
-import { CommentReplySQLCrud } from "./data/Interface/commentReply";
+import { CommentReplySQLCrud } from "./data/Interface/commentReplySQLCrud";
 import { CommentRepliesDataModel } from "./data/models/commentReplies";
 import { ProjectCommentDataModel } from "./data/models/projectComment";
 import { ProjectDataModel } from "./data/models/project";
+import { ProjectCardController } from "./controllers/project_card_controller";
+import { ProjectCardBusinessService } from "./business/service/project_card_business_service";
+import { ProjectCardSQLCrud } from "./data/Interface/project_card_SQL_crud";
+import { ProjectCardDataModel } from "./data/models/project_card";
+import { TagController } from "./controllers/tag_controller";
+import { TagBusinessService } from "./business/service/tag_business_service";
+import { TagSQLCrud } from "./data/Interface/tag_SQL_crud";
+import { TagDataModel } from "./data/models/tag";
 export const projectRouter = express.Router({ mergeParams: true });
 
 projectRouter.use(function (req, res, next) {
@@ -23,6 +31,14 @@ projectRouter.use(function (req, res, next) {
   }
   next();
 });
+
+projectRouter.get("/", (req, res) => {
+  new ProjectCardController(
+    new ProjectCardBusinessService(
+      new ProjectCardSQLCrud(new ProjectCardDataModel)
+    )
+  ).getProjectCards(req, res)
+})
 
 projectRouter.get("/details", (req, res) => {
   new ProjectController(
@@ -61,3 +77,13 @@ projectRouter.post("/reply", (req, res) => {
     )
   ).placeReply(req, res);
 });
+
+projectRouter.get("/tags", (req, res) => {
+  new TagController(
+    new TagBusinessService(
+      new TagSQLCrud(
+        new TagDataModel()
+      )
+    )
+  ).getTags(req, res)
+})
