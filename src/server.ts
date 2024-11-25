@@ -3,6 +3,7 @@ import { crudInterface } from './data/models/Interface/crudInterface';
 import { MysqlCrudInterface } from './data/models/Interface/adminlogin_data_interface';
 import * as AdminLogin from './controllers/adminlogin_controller';
 import { AdminLoginService } from './business/service/AdminLogin_business_service';
+import fs from 'fs';
 const app = express();
 
 app.use(function (req, res, next) {
@@ -37,6 +38,38 @@ app.post("/admin/login", async (req, res) => {
   let result = typeof loginResult === 'string' ? JSON.parse(loginResult) : loginResult;
   console.log("Result: " + JSON.stringify(result));
 });
+
+
+app.get("/images/:imageID", (req, res) => {
+  let imageID = req.params.imageID;
+  console.log("ImageID: " + imageID);
+
+  if (!imageID) {
+    res.status(400).send("Geen imageID gevonden");
+    return;
+  }
+  if (fs.existsSync("images")) {
+    if (fs.existsSync("images/" + imageID)) {
+      res.sendFile("../images/" + imageID);
+    }
+    else {
+      res.status(404).send("Image niet gevonden");
+    }
+  }
+  else {
+    console.log("Directory bestaat niet. Word aangemaakt.");
+    fs.mkdirSync("images");
+    if (fs.existsSync("images/" + imageID)) {
+      res.sendFile("images/" + imageID);
+    }
+    else {
+      res.status(404).send("Image niet gevonden");
+    }
+  }
+
+
+});
+
 
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
