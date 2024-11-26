@@ -4,6 +4,7 @@ import { MysqlCrudInterface } from './data/models/Interface/adminlogin_data_inte
 import * as AdminLogin from './controllers/adminlogin_controller';
 import { AdminLoginService } from './business/service/AdminLogin_business_service';
 import fs from 'fs';
+import path from 'path';
 const app = express();
 
 app.use(function (req, res, next) {
@@ -40,6 +41,12 @@ app.post("/admin/login", async (req, res) => {
 });
 
 
+app.post("/images", (req, res) => {
+  let imageID = req.body.files;
+  
+});
+
+
 app.get("/images/:imageID", (req, res) => {
   let imageID = req.params.imageID;
   console.log("ImageID: " + imageID);
@@ -50,7 +57,7 @@ app.get("/images/:imageID", (req, res) => {
   }
   if (fs.existsSync("images")) {
     if (fs.existsSync("images/" + imageID)) {
-      res.sendFile("../images/" + imageID);
+      res.sendFile(path.join(__dirname, "../images", imageID));
     }
     else {
       res.status(404).send("Image niet gevonden");
@@ -60,7 +67,7 @@ app.get("/images/:imageID", (req, res) => {
     console.log("Directory bestaat niet. Word aangemaakt.");
     fs.mkdirSync("images");
     if (fs.existsSync("images/" + imageID)) {
-      res.sendFile("images/" + imageID);
+      res.sendFile(path.join(__dirname, "../images", imageID));
     }
     else {
       res.status(404).send("Image niet gevonden");
