@@ -3,8 +3,7 @@ import { crudInterface } from './data/models/Interface/crudInterface';
 import { MysqlCrudInterface } from './data/models/Interface/adminlogin_data_interface';
 import * as AdminLogin from './controllers/adminlogin_controller';
 import { AdminLoginService } from './business/service/AdminLogin_business_service';
-import fs from 'fs';
-import path from 'path';
+import { ImageController } from './controllers/image_controller';
 const app = express();
 
 app.use(function (req, res, next) {
@@ -30,6 +29,7 @@ app.post("/admin/login", async (req, res) => {
   let ServiceAdminLogin: AdminLoginService = new AdminLoginService(mysql);
   let adminLoginController: AdminLogin.AdminLoginController = new AdminLogin.AdminLoginController(ServiceAdminLogin);
 
+
   // get username and password from request body and store in variables.
   let password = req.body.password;
   let username = req.body.username;
@@ -42,38 +42,15 @@ app.post("/admin/login", async (req, res) => {
 
 
 app.post("/images", (req, res) => {
-  let imageID = req.body.files;
-  
+  let imageController = new ImageController(); // maak een nieuwe instantie van de imagecontroller.
+  imageController.postImage(req, res);
+
 });
 
 
 app.get("/images/:imageID", (req, res) => {
-  let imageID = req.params.imageID;
-  console.log("ImageID: " + imageID);
-
-  if (!imageID) {
-    res.status(400).send("Geen imageID gevonden");
-    return;
-  }
-  if (fs.existsSync("images")) {
-    if (fs.existsSync("images/" + imageID)) {
-      res.sendFile(path.join(__dirname, "../images", imageID));
-    }
-    else {
-      res.status(404).send("Image niet gevonden");
-    }
-  }
-  else {
-    console.log("Directory bestaat niet. Word aangemaakt.");
-    fs.mkdirSync("images");
-    if (fs.existsSync("images/" + imageID)) {
-      res.sendFile(path.join(__dirname, "../images", imageID));
-    }
-    else {
-      res.status(404).send("Image niet gevonden");
-    }
-  }
-
+  let imageController = new ImageController(); // maak een nieuwe instantie van de imagecontroller.
+  imageController.getImage(req, res);
 
 });
 
