@@ -10,11 +10,11 @@ export class faqController {
 
     public async getFaqs(req: express.Request, res: express.Response): Promise<void> {
 
-        let faq: businessmodelFaq.Faq[] | null = await this.faqService.getFaqs();
+        let faq: businessmodelFaq.Faq[] | null = await this.faqService.getFaqs();   //deze variabele is de response
         if (faq == null) {
-            res.statusCode = 404;
+            res.statusCode = 404;   // kijk of de response null is of niet. als het null is, geef een 404 terug
         } else {
-            res.status(201).json(faq);
+            res.status(201).json(faq);  // als het geen null is, geef de response terug
         }
     }
 

@@ -33,11 +33,14 @@ export namespace faqData {
             let returnValueArray: businessmodelFaq.Faq[] | null = null;
 
             try {
-                const [results, _field] = await pool.promise().execute<RowDataPacket[]>
+                const [results, _field] = await pool.promise().execute<RowDataPacket[]>     // pool is de verbinding met de DB , RowDataPacket is specifiek voor READ, andere functies hebben andere datatypes
                 ("SELECT name, topic FROM `Faq` ORDER BY topic");
-                returnValueArray = SingletonFaq.initializer().createFaqs(results as FaqQuestionData[]);
+                returnValueArray = SingletonFaq.initializer().createFaqs(results as FaqQuestionData[]);     // het kan gebeuren  dat hij niets teruggeeft, dit wordt afgehandeld door andere functies in andere bestanden
             } catch(error) {
-
+                console.log(error);
+                // const error:MysqlError 
+                // maak een nieuwe type MySqlError aan zodat we bij het errornummer kunnen
+                //kijk ook wat een generic type precies is
             }
             return returnValueArray;
         }

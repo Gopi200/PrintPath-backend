@@ -11,7 +11,6 @@ const app = express();
 
 app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
-  res.setHeader('Access-Control-Allow-Origin', 'http://127.0.0.1:8080');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
   res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
   res.setHeader('Access-Control-Allow-Credentials', "true");
@@ -38,12 +37,12 @@ app.get("/foo/:id", (req, res) => {
   fooController.getFooById(req, res);
 });
 
-app.get("/faqs", (req, res) => {
+app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt. 
 
-  let mysql:crudInterface = new MysqlCrudInterface();
-  let faqService:businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
-  let faqController: faq.faqController = new faq.faqController(faqService);
-  faqController.getFaqs(req, res);
+  let mysql:crudInterface = new MysqlCrudInterface();     //maak een nieuwe instance van het crudInterface class
+  let faqService:businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);    //maak een nieuwe instance van de Service class
+  let faqController: faq.faqController = new faq.faqController(faqService);   // maak een nieuwe instance van de faqcontroller class
+  faqController.getFaqs(req, res);    //roep de functie getFaqs aan. Deze functie heeft alle hiervoor aangeroepen objecten nodig
 
 });
 

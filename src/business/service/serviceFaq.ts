@@ -18,11 +18,12 @@ export namespace businessFaq {
          */
 
         public async getFaqs():Promise<businessmodelFaq.Faq[] | null> {
-            let result: businessmodelFaq.Faq[] | null = 
-            await this.mysqlCrudInterface.readFaqs().then((Faqs:businessmodelFaq.Faq[] | null)=>{
+            let result: businessmodelFaq.Faq[] | null = // dit kan ook allemaal const zijn
+            await this.mysqlCrudInterface.readFaqs().then((Faqs:businessmodelFaq.Faq[] | null)=>{   //roep de readfaqs() functie aan en wacht op het resultaat. geef daarna de response terug in deze anonymous function
                 return Faqs;
-            });
-            return result;
+            });// hier zou ik een try/catch moeten doen om een nette error terug te geven
+            return result; // geeft result terug
+            //
         }
 
         public async getFaqsByTopic(topic:string){
