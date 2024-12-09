@@ -1,8 +1,16 @@
+import { CountryNameBusinessModel } from "../../business/model/country_name_business_model";
 import { businessmodel } from "../../business/model/Foo";
 
 export interface crudInterface {
     createFoo(): string;
-    readFoo(id:string):Promise<businessmodel.Foo | null>;
+    readFoo(id: string): Promise<businessmodel.Foo | null>;
     updateFoo(): void;
     deleteFoo(): void;
+}
+
+export interface CountriesCrudInterface {
+    createCountries(): void;
+    readCountries(): Promise<CountryNameBusinessModel[] | null>;
+    updateCountries(): void;
+    deleteCountries(): void;
 }

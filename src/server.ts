@@ -1,9 +1,11 @@
 import express from 'express';
 import { business } from './business/service/LoginService'
 import * as foo from './controllers/LoginController';
-import { crudInterface } from './data/interface/crudInterface';
-import { MysqlCrudInterface } from './data/interface/mysqlcrudinterface';
 import { LoginCRUD } from './data/interface/LoginCRUD';
+import { CountriesCrudInterface } from './data/interface/crudInterface';
+import { CountriesController } from './controllers/countries_controller';
+import { CountriesService } from './business/service/countries_service';
+import { CountriesCrud } from './data/interface/countries_crud';
 
 const app = express();
 
@@ -12,7 +14,8 @@ app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
   res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
   res.setHeader('Access-Control-Allow-Credentials', "true");
-  next();});
+  next();
+});
 
 // parse requests of content-type - application/json
 app.use(express.json());
@@ -35,6 +38,14 @@ app.post("/login", (req, res) => {
   let loginService: business.LoginService = new business.LoginService(mysql);
   let loginController: foo.LoginController = new foo.LoginController(loginService);
   loginController.getUserCredentials(req, res);
+});
+
+// TODO: Add comments to all newly made functions.
+app.get("/countries", (req, res) => {
+  const countryCrud: CountriesCrudInterface = new CountriesCrud();
+  const countryService: CountriesService = new CountriesService(countryCrud);
+  const countriesController: CountriesController = new CountriesController(countryService);
+  countriesController.getCountryNames(req, res);
 });
 
 // set port, listen for requests

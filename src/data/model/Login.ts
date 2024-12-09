@@ -24,7 +24,7 @@ export namespace mysqlData {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>("SELECT User.username, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;", [username]);
                 console.log(username) // TODO Remove line.
                 returnValue = UserCredentialSingleton.initializer().createUserCredential(results[0] as UserCredentailsData);
-            } catch(error) {
+            } catch (error) {
                 console.log(error);
             }
 
@@ -39,7 +39,7 @@ export namespace mysqlData {
                 // TODO Add types.
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>("SELECT User.username, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.email = ?;", [email]);
                 returnValue = UserCredentialSingleton.initializer().createUserCredential(results[0] as UserCredentailsData);
-            } catch(error) {
+            } catch (error) {
                 // TODO Better error handling so the frontend is aware of the error instead of getting no response.
                 console.log(error);
             }
