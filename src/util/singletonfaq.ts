@@ -24,25 +24,32 @@ export class SingletonFaq {
 
     public createFaqs(DatabaseRows:FaqQuestionData[]):businessmodelFaq.Faq[] | null {
         let returnValueArray:businessmodelFaq.Faq[] = [];
-        const accounts = [];
-        const projects = [];
-        const purchases = [];
+        const accountQuestions = [];
+        const projectQuestions = [];
+        const purchaseQuestions = [];
+
+        const accountAnswers = [];
+        const projectAnswers = [];
+        const purchaseAnswers = [];
 
         for (let index = 0; index < DatabaseRows.length; index++) {
             if(DatabaseRows[index].topic == "Accounts") {
-                accounts.push(DatabaseRows[index].name);
+                accountQuestions.push(DatabaseRows[index].name);
+                accountAnswers.push(DatabaseRows[index].answer);
             }
             else if(DatabaseRows[index].topic == "Projects") {
-                projects.push(DatabaseRows[index].name);
+                projectQuestions.push(DatabaseRows[index].name);
+                projectAnswers.push(DatabaseRows[index].answer);
             }
             else if(DatabaseRows[index].topic == "Purchases") {
-                purchases.push(DatabaseRows[index].name);
+                purchaseQuestions.push(DatabaseRows[index].name);
+                purchaseAnswers.push(DatabaseRows[index].answer);
             }
         }
         
-        returnValueArray.push(new businessmodelFaq.Faq("Accounts", accounts));
-        returnValueArray.push(new businessmodelFaq.Faq("Projects", projects));
-        returnValueArray.push(new businessmodelFaq.Faq("Purchases", purchases));
+        returnValueArray.push(new businessmodelFaq.Faq("Accounts", accountQuestions, accountAnswers));
+        returnValueArray.push(new businessmodelFaq.Faq("Projects", projectQuestions, projectAnswers));
+        returnValueArray.push(new businessmodelFaq.Faq("Purchases", purchaseQuestions, purchaseAnswers));
 
         return returnValueArray;
     }
