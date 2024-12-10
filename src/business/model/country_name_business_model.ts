@@ -1,3 +1,3 @@
 export class CountryNameBusinessModel {
-    constructor(private countryNames: string) { }
+    constructor(private countryName: string) { }
 }
