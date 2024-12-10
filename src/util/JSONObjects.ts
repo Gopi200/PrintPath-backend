@@ -6,5 +6,5 @@ export interface FooData {
 export interface FaqQuestionData {
     name:string;
     answer:string;
-    topic:string;
+    FaqTopic_name:string;
 }

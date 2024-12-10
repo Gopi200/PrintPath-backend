@@ -33,15 +33,15 @@ export class SingletonFaq {
         const purchaseAnswers = [];
 
         for (let index = 0; index < DatabaseRows.length; index++) {
-            if(DatabaseRows[index].topic == "Accounts") {
+            if(DatabaseRows[index].FaqTopic_name == "Accounts") {
                 accountQuestions.push(DatabaseRows[index].name);
                 accountAnswers.push(DatabaseRows[index].answer);
             }
-            else if(DatabaseRows[index].topic == "Projects") {
+            else if(DatabaseRows[index].FaqTopic_name == "Projects") {
                 projectQuestions.push(DatabaseRows[index].name);
                 projectAnswers.push(DatabaseRows[index].answer);
             }
-            else if(DatabaseRows[index].topic == "Purchases") {
+            else if(DatabaseRows[index].FaqTopic_name == "Purchases") {
                 purchaseQuestions.push(DatabaseRows[index].name);
                 purchaseAnswers.push(DatabaseRows[index].answer);
             }

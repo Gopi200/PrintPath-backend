@@ -34,7 +34,7 @@ export namespace faqData {
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>     // pool is de verbinding met de DB , RowDataPacket is specifiek voor READ, andere functies hebben andere datatypes
-                ("SELECT name, answer, topic FROM `Faq` ORDER BY topic");
+                ("SELECT name, answer, FaqTopic_name FROM `Faq` ORDER BY FaqTopic_name");
                 returnValueArray = SingletonFaq.initializer().createFaqs(results as FaqQuestionData[]);     // het kan gebeuren  dat hij niets teruggeeft, dit wordt afgehandeld door andere functies in andere bestanden
             } catch(error) {
                 console.log(error);
@@ -51,7 +51,7 @@ export namespace faqData {
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>
-                ("SELECT name, answer AS answer FROM `Faq` WHERE topic = '" + topic + "'");
+                ("SELECT name, answer AS answer FROM `Faq` WHERE FaqTopic_name = '" + topic + "'");
                 returnValueArray = SingletonFaq.initializer().createTopic(results as FaqQuestionData[])
             }catch(error){
                 console.log(error)
