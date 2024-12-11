@@ -5,9 +5,9 @@ export class ProjectBusinessService {
   constructor(private projectSQLCrud: ProjectSQLCrud) {}
 
   public getProjectDetails(
-    User_email: string,
+    username: string,
     createdAt: number
   ): Promise<ProjectModel | null> {
-    return this.projectSQLCrud.read(User_email, createdAt);
+    return this.projectSQLCrud.read(username, createdAt);
   }
 }

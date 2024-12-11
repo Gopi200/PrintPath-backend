@@ -1,10 +1,3 @@
-export enum ProjectStatus {
-  Live = "Live",
-  Private = "Private",
-  Finished = "Finished",
-  Suspended = "Suspended",
-}
-
 interface FaqQuestion {
   name: string;
   answer: string;
@@ -32,7 +25,7 @@ export interface ProjectData {
   raised: string;
   backers: number;
   frontImagePath: string | null;
-  status: ProjectStatus; //String
+  projectPublic: boolean;
   story: string | null;
   faq: Array<FaqQuestion>;
   tiers: Array<Tier> | null;
@@ -47,7 +40,7 @@ export class ProjectModel {
     private goal: number,
     private raised: number,
     private frontImagePath: string | null,
-    private status: ProjectStatus,
+    private projectPublic: boolean,
     private story: string | null,
     private backers: number,
     private username: string,

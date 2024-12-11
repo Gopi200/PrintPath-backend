@@ -17,7 +17,7 @@ app.use(function (req, res, next) {
     "X-Requested-With,content-type"
   );
   res.setHeader("Access-Control-Allow-Credentials", "true");
-  const corsWhitelist = ["http://127.0.0.1:5500", "http://127.0.0.1:8080"];
+  const corsWhitelist = ["http://localhost:8080", "http://127.0.0.1:8080"];
   if (
     req.headers.origin !== undefined &&
     corsWhitelist.includes(req.headers.origin)

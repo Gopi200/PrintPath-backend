@@ -9,7 +9,7 @@ function createProjectModel(projectData: ProjectData): ProjectModel {
     +projectData.goal,
     +projectData.raised,
     projectData.frontImagePath,
-    projectData.status,
+    projectData.projectPublic,
     projectData.story,
     projectData.backers,
     projectData.username,
@@ -23,7 +23,7 @@ function createProjectModel(projectData: ProjectData): ProjectModel {
 
 export class ProjectDataModel {
   public async getProjectDetails(
-    User_email: string,
+    username: string,
     createdAt: number
   ): Promise<ProjectModel | null> {
     try {
@@ -35,7 +35,7 @@ SELECT
     Project.goal,
     Project.raised,
     Project.frontImagePath,
-    Project.status,
+    Project.public AS projectPublic,
     Project.story,
     Project.backers,
     User.username,
@@ -93,10 +93,10 @@ FROM
         INNER JOIN
     User ON Project.User_email = User.email
 WHERE
-    Project.User_email = ?
+    User.username = ?
         AND Project.createdAt = FROM_UNIXTIME(?);
 `,
-        [User_email, createdAt]
+        [username, createdAt]
       );
       return createProjectModel(rows[0] as ProjectData);
     } catch (err) {

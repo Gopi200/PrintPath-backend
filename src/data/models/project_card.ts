@@ -39,9 +39,9 @@ function createFilters(
     params.push(username);
   }
   if (finished) {
-    filters.push("Project.status = 'Finished'");
+    filters.push(`UNIX_TIMESTAMP(Project.deadline) < ${Math.floor(Date.now()/1000)}`);
   } else {
-    filters.push("Project.status != 'Finished'");
+    filters.push(`UNIX_TIMESTAMP(Project.deadline) > ${Math.floor(Date.now()/1000)}`);
   }
   tags.forEach((tag) => {
     if (tag !== "") {
@@ -81,8 +81,6 @@ SELECT
     (SELECT 
             JSON_ARRAYAGG(JSON_OBJECT('createdAt',
                                 UNIX_TIMESTAMP(Project.createdAt),
-                                'status',
-                                Project.status,
                                 'raised',
                                 Project.raised,
                                 'name',
@@ -108,14 +106,13 @@ FROM
     PrintPath.Project
         INNER JOIN
     User ON Project.User_email = User.email
-WHERE ` + filters,
+WHERE public = true AND ` + filters,
         params
       );
       return createProjectCardModel(rows[0] as ProjectCardsData);
     } catch (err) {
       console.log(err);
     }
-
     return null;
   }
 }

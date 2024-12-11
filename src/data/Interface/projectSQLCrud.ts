@@ -8,8 +8,8 @@ export class ProjectSQLCrud implements ProjectCrudInterface {
   create(): string {
     throw new Error("Method not implemented.");
   }
-  read(User_email: string, createdAt: number): Promise<ProjectModel | null> {
-    return this.projectDataModel.getProjectDetails(User_email, createdAt);
+  read(username: string, createdAt: number): Promise<ProjectModel | null> {
+    return this.projectDataModel.getProjectDetails(username, createdAt);
   }
   update(): void {
     throw new Error("Method not implemented.");

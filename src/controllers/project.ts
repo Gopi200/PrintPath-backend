@@ -6,11 +6,11 @@ export class ProjectController {
 
   async getProjectDetails(req: Request, res: Response) {
     if (
-      req.query.User_email !== undefined &&
+      req.query.username !== undefined &&
       req.query.createdAt !== undefined
     ) {
       const projectData = await this.projectBusinessService.getProjectDetails(
-        req.query.User_email as string,
+        req.query.username as string,
         +req.query.createdAt
       );
       if (projectData === null) {

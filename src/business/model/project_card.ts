@@ -1,8 +1,5 @@
-import { ProjectStatus } from "./project";
-
 export interface ProjectCardData {
   createdAt: number;
-  status: ProjectStatus;
   raised: number;
   name: string;
   frontImagePath: string | null;

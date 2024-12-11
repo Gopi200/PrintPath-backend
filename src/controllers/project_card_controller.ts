@@ -12,12 +12,16 @@ export class ProjectCardController {
       req.query.finished !== undefined &&
       req.query.tags !== undefined
     ) {
+      let tags:string[] = []
+      try {
+        tags = JSON.parse(req.query.tags as string)
+      } catch {}
       const projectCardData = await this.projectCardBusinessService.getProjectCards(
         req.query.offset as string,
         req.query.name as string,
         req.query.username as string,
         req.query.finished === "true",
-        JSON.parse(req.query.tags as string)
+        tags
       );
       if (projectCardData === null) {
         res.sendStatus(404);
