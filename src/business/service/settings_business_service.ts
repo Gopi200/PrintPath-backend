@@ -1,0 +1,19 @@
+import { settingsInterface } from "../../data/models/Interface/settingsInterface";
+import { settingsDescriptionBusiness } from "../model/settings_business_model";
+
+export class SettingsBusinessService {
+    public constructor(private mysqlCrudInterface: settingsInterface) { }
+
+    // Check adminlogin by user
+    public async GetDescriptionByUser(email: string): Promise<settingsDescriptionBusiness | null> {
+        let result: settingsDescriptionBusiness | null =
+            // send to business model
+            await this.mysqlCrudInterface.readDescription(email).then((settingsDescription: settingsDescriptionBusiness | null) => {
+                console.log("Busnisses service result:", settingsDescription);
+                return settingsDescription;
+            });
+        console.log("Busnisses service result:", result);
+        return result;
+    }
+
+}

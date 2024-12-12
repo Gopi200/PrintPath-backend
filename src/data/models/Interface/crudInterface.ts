@@ -2,4 +2,5 @@ import { AdminLoginBusiness } from "../../../business/model/adminlogin_business_
 
 export interface crudInterface {
     readAdminLogin(username: string, password: string): Promise<AdminLoginBusiness | null>;
+
 }

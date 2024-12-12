@@ -3,3 +3,7 @@ export interface AdminLoginData {
     email: string;
     role: string;
 }
+
+export interface settingsDescriptionData {
+    description: string;
+}

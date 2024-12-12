@@ -4,11 +4,15 @@ import { MysqlCrudInterface } from './data/models/Interface/adminlogin_data_inte
 import * as AdminLogin from './controllers/adminlogin_controller';
 import { AdminLoginService } from './business/service/AdminLogin_business_service';
 import { ImageController } from './controllers/image_controller';
+import { settingsController } from './controllers/settings_controller';
+import { settingsInterface } from './data/models/Interface/settingsInterface';
+import { SettingsBusinessService } from './business/service/settings_business_service';
+import { MysqlCrudSettingsInterface } from './data/models/Interface/settings_data_interface';
+
 const app = express();
 
 app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
-  res.setHeader('Access-Control-Allow-Origin', 'http://127.0.0.1:8080');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
   res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
   res.setHeader('Access-Control-Allow-Credentials', "true");
@@ -53,6 +57,20 @@ app.get("/images/:imageID", (req, res) => {
   imageController.getImage(req, res);
 
 });
+
+app.get("/settings/:userID/description", (req, res) => {
+  console.log("Request received");
+  let mysql: settingsInterface = new MysqlCrudSettingsInterface(); // maak een nieuwe instantie van de mysql interface.
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+
+  let email = req.params.userID; // haal de email uit de request parameters.
+  settingscontroller.GetDescriptionByUser(email).then((result) => {
+    res.status(200).json(
+      { "Description": result }
+    );
+  });
+})
 
 
 // set port, listen for requests
