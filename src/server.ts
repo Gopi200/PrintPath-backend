@@ -67,7 +67,7 @@ app.get("/settings/:userID/description", (req, res) => {
   let email = req.params.userID; // haal de email uit de request parameters.
   settingscontroller.GetDescriptionByUser(email).then((result) => {
     res.status(200).json(
-      { "Description": result }
+      result
     );
   });
 })
