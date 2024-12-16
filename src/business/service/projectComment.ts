@@ -4,13 +4,13 @@ export class ProjectCommentBusinessService {
   constructor(private projectCommentSQLCrud: ProjectCommentSQLCrud) {}
 
   public getProjectComments(
-    User_email: string,
+    username: string,
     createdAt: number,
     limit: string,
     offset: string
   ) {
     return this.projectCommentSQLCrud.read(
-      User_email,
+      username,
       createdAt,
       limit,
       offset

@@ -20,13 +20,13 @@ export class ProjectCommentSQLCrud implements ProjectCommentsCrudInterface {
   }
 
   read(
-    User_email: string,
+    username: string,
     createdAt: number,
     limit: string,
     offset: string
   ): Promise<ProjectCommentsModel[] | null> {
     return this.projectCommentDataModel.getProjectComments(
-      User_email,
+      username,
       createdAt,
       limit,
       offset

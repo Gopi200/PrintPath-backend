@@ -23,7 +23,7 @@ function createProjectCommentsModels(rows: ProjectCommentData[]) {
 
 export class ProjectCommentDataModel {
   public async getProjectComments(
-    User_email: string,
+    username: string,
     createdAt: number,
     limit: string,
     offset: string
@@ -109,12 +109,12 @@ FROM
         INNER JOIN
     User ON ProjectComment.User_email = User.email
 WHERE
-    ProjectComment.Project_User_email = ?
+    ProjectComment.Project_User_email = (SELECT email FROM PrintPath.User WHERE username = ?)
         AND ProjectComment.Project_createdAt = FROM_UNIXTIME(?)
 ORDER BY ProjectComment.sentAt
 LIMIT ? OFFSET ?;
 `,
-        [User_email, createdAt, limit, offset]
+        [username, createdAt, limit, offset]
       );
       return createProjectCommentsModels(rows as ProjectCommentData[]);
     } catch (err) {

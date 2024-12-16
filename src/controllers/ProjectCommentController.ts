@@ -8,7 +8,7 @@ export class ProjectCommentController {
 
   async getProjectComments(req: Request, res: Response) {
     if (
-      req.query.User_email !== undefined &&
+      req.query.username !== undefined &&
       req.query.createdAt !== undefined
     ) {
       let limit = req.query.LIMIT;
@@ -22,7 +22,7 @@ export class ProjectCommentController {
 
       const projectCommentData =
         await this.projectCommentBusinessService.getProjectComments(
-          req.query.User_email as string,
+          req.query.username as string,
           +req.query.createdAt,
           limit as string,
           offset as string
