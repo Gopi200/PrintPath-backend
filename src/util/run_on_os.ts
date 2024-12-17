@@ -47,8 +47,9 @@ function getStdout(child: ChildProcessWithoutNullStreams): void {
     // Turns the varable data from an object to a string for ease of use.
     child.stdout.setEncoding('utf8');
     child.stdout.on('data', (data: string) => {
-        // stdout from the child process is not outputted on the parent process, therefore we need to console.log() it.
-        console.log(data);
+        // stdout from the child process is not visible from the parent process, so we write to the parent process stdout as well.
+        // We don't use console.log(), as it a wrapper around process.stdout.write() which adds extra newlines.
+        process.stdout.write(data);
     });
 }
 
