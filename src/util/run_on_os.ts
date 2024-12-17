@@ -37,9 +37,13 @@ function startBackend(options: Object): ChildProcessWithoutNullStreams {
 function getStdout(child: ChildProcessWithoutNullStreams): void {
     // Turns the varable data from an object to a string for ease of use.
     child.stdout.setEncoding('utf8');
+
+    // stdout/stderror from the child process is not visible from the parent process, so we write the data to the parent process stdout to be visible.
+    // We don't use console.log(), as it a wrapper around process.stdout.write() which adds extra newlines.
     child.stdout.on('data', (data: string) => {
-        // stdout from the child process is not visible from the parent process, so we write to the parent process stdout as well.
-        // We don't use console.log(), as it a wrapper around process.stdout.write() which adds extra newlines.
+        process.stdout.write(data);
+    });
+    child.stderr.on('data', (data: string) => {
         process.stdout.write(data);
     });
 }
