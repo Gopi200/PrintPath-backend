@@ -2,6 +2,9 @@ import { settingsDescriptionBusiness } from "../business/model/settings_business
 import { settingsInterface } from "../data/models/Interface/settingsInterface";
 import { SettingsBusinessService } from "../business/service/settings_business_service";
 
+import * as express from 'express';
+
+
 export class settingsController {
 
 
@@ -15,7 +18,16 @@ export class settingsController {
 
         // send response to client
         console.log(settingsDescription)
+        express.response.status(200).json(
+            settingsDescription
+        )
 
         return settingsDescription;
     }
+
+    public async updateDescription(email: string, updatedDesc: string){
+        let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(email);
+    }
+
+
 }

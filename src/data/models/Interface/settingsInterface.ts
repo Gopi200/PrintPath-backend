@@ -2,4 +2,5 @@ import { settingsDescriptionBusiness } from "../../../business/model/settings_bu
 
 export interface settingsInterface {
     readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
+    updateDescription(email: string, updatedDesc: string): Promise<settingsDescriptionBusiness | null>
 }

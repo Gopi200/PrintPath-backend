@@ -66,10 +66,20 @@ app.get("/settings/:userID/description", (req, res) => {
 
   let email = req.params.userID; // haal de email uit de request parameters.
   settingscontroller.GetDescriptionByUser(email).then((result) => {
-    res.status(200).json(
-      result
-    );
+    console.log("Result in server.ts: " + JSON.stringify(result));
+
   });
+})
+
+app.post("/settings/:userID/description", (req, res) => {
+  console.log('Request received on POST settings/userid/description')
+  let mysql: settingsInterface = new MysqlCrudSettingsInterface(); // maak een nieuwe instantie van de mysql interface.
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+
+  let email = req.params.userID
+
+
 })
 
 
