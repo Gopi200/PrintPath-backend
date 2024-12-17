@@ -25,7 +25,7 @@ function init(): void {
 function startBackend(options: Object): ChildProcessWithoutNullStreams {
     // The environmental variables will be loaded into the child process, which means the parent process can't access them naturally.
     // process.env.npm_lifecycle_event represents the key of the npm script run in the terminal.
-    // For windows we're expecting to run PowerShell in the child process.
+    // For Windows we're expecting to run PowerShell in the child process.
     const child: ChildProcessWithoutNullStreams = spawn("npm", ["run", `${process.env.npm_lifecycle_event}:${process.platform}`], options);
     return child;
 }
