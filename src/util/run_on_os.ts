@@ -7,9 +7,10 @@ function init(): void {
     let child: ChildProcessWithoutNullStreams;
 
     if (process.platform == "win32") {
-        child = startBackendWindows();
+        // { shell: true } is required for windows to be able to spawn an exe process.
+        child = startBackend({ shell: true });
     } else if (process.platform == "linux") {
-        child = startBackendLinux();
+        child = startBackend({});
     } else {
         throw Error("OS not recognized.");
     }
@@ -18,24 +19,14 @@ function init(): void {
 }
 
 /**
- * Starts the backend with an npm script in a PowerShell shell. The npm script needs to be defined in package.json.
+ * Starts the backend with an npm script in a default Linux shell or PowerShell shell. The npm script needs to be defined in package.json.
+ * @param options The options we want to use when spawning the child process. Refer to https://nodejs.org/api/child_process.html#child_processspawncommand-args-options for possible options.
  */
-function startBackendWindows(): ChildProcessWithoutNullStreams {
-    // The environmental variables will be loaded into the child process, which means the parent process can't access them naturally.
-    // "npm_lifecycle_event" represents the key of the npm script run in the terminal.
-    // We PowerShell in a shell
-    // { shell: true } is required for windows to be able to spawn a exe process.
-    const child: ChildProcessWithoutNullStreams = spawn(`npm run ${process.env.npm_lifecycle_event}:${process.platform}`, { shell: true });
-    return child;
-}
-
-/**
- * Starts the backend with an npm script in a default Linux shell. The npm script needs to be defined in package.json.
- */
-function startBackendLinux(): ChildProcessWithoutNullStreams {
+function startBackend(options: Object): ChildProcessWithoutNullStreams {
     // The environmental variables will be loaded into the child process, which means the parent process can't access them naturally.
     // process.env.npm_lifecycle_event represents the key of the npm script run in the terminal.
-    const child: ChildProcessWithoutNullStreams = spawn("npm", ["run", `${process.env.npm_lifecycle_event}:${process.platform}`]);
+    // For windows we're expecting to run PowerShell in the child process.
+    const child: ChildProcessWithoutNullStreams = spawn("npm", ["run", `${process.env.npm_lifecycle_event}:${process.platform}`], options);
     return child;
 }
 
