@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
 import { NotificationBusinessService } from "../business/service/notification_business_service";
 import { NotificationModel } from "../business/model/notification_business_model";
-import { log } from "console";
 
 export class NotificationController {
     constructor(

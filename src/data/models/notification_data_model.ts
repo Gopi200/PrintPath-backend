@@ -49,6 +49,10 @@ export class NotificationDataModel {
                     ON UserNotification.User_email = User.email
                 WHERE
                     User.email = ?
+                    AND
+                    UserNotification.archived = false
+                ORDER BY
+                    Notification.sentAt
                 LIMIT 20
                 `,
                 [userEmail]
