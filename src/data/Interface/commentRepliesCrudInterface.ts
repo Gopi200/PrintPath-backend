@@ -13,6 +13,6 @@ export interface CommentRepliesCrudInterface {
     limit: string,
     offset: string
   ): Promise<CommentRepliesModel[] | null>;
-  update(): void;
-  delete(): void;
+  update(User_email:string, sentAt:string, content:string): void;
+  delete(User_email:string, sentAt:string): void;
 }

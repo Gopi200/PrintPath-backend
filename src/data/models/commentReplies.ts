@@ -88,4 +88,29 @@ LIMIT ? OFFSET ?;
         [User_email, content, Comment_User_email, Comment_sentAt]
       );
   }
+
+  public async editReply(
+    User_email: string,
+    sentAt: string,
+    content: string
+  ): Promise<void> {
+    pool
+      .promise()
+      .execute<OkPacket>(
+        "UPDATE PrintPath.ProjectReply SET ProjectReply.content = ? WHERE ProjectReply.User_email = ? AND ProjectReply.sentAt = ?;",
+        [content, User_email, sentAt]
+      );
+  }
+
+  public async removeReply(
+    User_email: string,
+    sentAt: string
+  ): Promise<void> {
+    pool
+      .promise()
+      .execute<OkPacket>(
+        "DELETE FROM PrintPath.ProjectReply WHERE ProjectReply.User_email = ? AND ProjectReply.sentAt = ?;",
+        [User_email, sentAt]
+      );
+  }
 }

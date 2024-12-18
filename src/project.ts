@@ -94,6 +94,22 @@ projectRouter.post("/reply", (req, res) => {
   ).placeReply(req, res);
 });
 
+projectRouter.patch("/reply", (req, res) => {
+  new CommentReplyController(
+    new CommentReplyBusinessService(
+      new CommentReplySQLCrud(new CommentRepliesDataModel())
+    )
+  ).editReply(req, res);
+});
+
+projectRouter.delete("/reply", (req, res) => {
+  new CommentReplyController(
+    new CommentReplyBusinessService(
+      new CommentReplySQLCrud(new CommentRepliesDataModel())
+    )
+  ).removeReply(req, res);
+});
+
 projectRouter.get("/tags", (req, res) => {
   new TagController(
     new TagBusinessService(

@@ -31,10 +31,10 @@ export class CommentReplySQLCrud implements CommentRepliesCrudInterface {
       offset
     );
   }
-  update(): void {
-    throw new Error("Method not implemented.");
+  update(User_email: string, sentAt: string, content: string): void {
+    this.commentRepliesDataModel.editReply(User_email, sentAt, content);
   }
-  delete(): void {
-    throw new Error("Method not implemented.");
+  delete(User_email: string, sentAt: string): void {
+    this.commentRepliesDataModel.removeReply(User_email, sentAt);
   }
 }

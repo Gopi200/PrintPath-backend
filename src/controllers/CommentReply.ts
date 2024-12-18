@@ -45,4 +45,25 @@ export class CommentReplyController {
       +req.body.Comment_sentAt
     );
   }
+
+  async editReply(req: Request, res: Response) {
+    const authToken: string = req.body.authToken;
+    //TODONTS Check who the authToken belongs to
+    const User_email: string = authToken;
+    this.commentReplyBusinessService.editReply(
+      User_email,
+      req.body.sentAt,
+      req.body.content
+    );
+  }
+
+  async removeReply(req: Request, res: Response) {
+    const authToken: string = req.body.authToken;
+    //TODONTS Check who the authToken belongs to
+    const User_email: string = authToken;
+    this.commentReplyBusinessService.removeReply(
+      User_email,
+      req.body.sentAt
+    );
+  }
 }

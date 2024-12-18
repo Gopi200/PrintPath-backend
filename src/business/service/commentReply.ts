@@ -25,4 +25,12 @@ export class CommentReplyBusinessService {
       Comment_sentAt
     );
   }
+
+  public editReply(User_email: string, sentAt: string, content: string) {
+    return this.commentReplySQLCrud.update(User_email, sentAt, content);
+  }
+
+  public removeReply(User_email: string, sentAt: string) {
+    return this.commentReplySQLCrud.delete(User_email, sentAt);
+  }
 }
