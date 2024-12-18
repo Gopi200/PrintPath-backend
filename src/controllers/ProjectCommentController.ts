@@ -7,10 +7,7 @@ export class ProjectCommentController {
   ) {}
 
   async getProjectComments(req: Request, res: Response) {
-    if (
-      req.query.username !== undefined &&
-      req.query.createdAt !== undefined
-    ) {
+    if (req.query.username !== undefined && req.query.createdAt !== undefined) {
       let limit = req.query.LIMIT;
       let offset = req.query.OFFSET;
       if (limit === undefined || !+limit) {
@@ -46,6 +43,27 @@ export class ProjectCommentController {
       req.body.content,
       req.body.Project_User_email,
       +req.body.Project_createdAt
+    );
+  }
+
+  async editComment(req: Request, res: Response) {
+    const authToken: string = req.body.authToken;
+    //TODONTS Check who the authToken belongs to
+    const User_email: string = authToken;
+    this.projectCommentBusinessService.editComment(
+      User_email,
+      req.body.sentAt,
+      req.body.content
+    );
+  }
+
+  async removeComment(req: Request, res: Response) {
+    const authToken: string = req.body.authToken;
+    //TODONTS Check who the authToken belongs to
+    const User_email: string = authToken;
+    this.projectCommentBusinessService.removeComment(
+      User_email,
+      req.body.sentAt
     );
   }
 }

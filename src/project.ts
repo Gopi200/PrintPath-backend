@@ -62,6 +62,22 @@ projectRouter.post("/comment", async (req, res) => {
   ).placeComment(req, res);
 });
 
+projectRouter.patch("/comment", async (req, res) => {
+  new ProjectCommentController(
+    new ProjectCommentBusinessService(
+      new ProjectCommentSQLCrud(new ProjectCommentDataModel())
+    )
+  ).editComment(req, res);
+});
+
+projectRouter.delete("/comment", async (req, res) => {
+  new ProjectCommentController(
+    new ProjectCommentBusinessService(
+      new ProjectCommentSQLCrud(new ProjectCommentDataModel())
+    )
+  ).removeComment(req, res);
+});
+
 projectRouter.get("/replies", (req, res) => {
   new CommentReplyController(
     new CommentReplyBusinessService(

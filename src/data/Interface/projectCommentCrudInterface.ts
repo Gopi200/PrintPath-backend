@@ -13,6 +13,6 @@ export interface ProjectCommentsCrudInterface {
     limit: string,
     offset: string
   ): Promise<ProjectCommentsModel[] | null>;
-  update(): void;
-  delete(): void;
+  update(User_email:string, sentAt:string, content:string): void;
+  delete(User_email:string, sentAt:string): void;
 }

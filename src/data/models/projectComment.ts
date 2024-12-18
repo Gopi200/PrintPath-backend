@@ -129,12 +129,37 @@ LIMIT ? OFFSET ?;
     content: string,
     Project_User_email: string,
     Project_createdAt: number
-  ) {
+  ): Promise<void> {
     pool
       .promise()
       .execute<OkPacket>(
         "INSERT INTO `PrintPath`.`ProjectComment` (`User_email`, `content`, `Project_User_email`, `Project_createdAt`) VALUES (?, ?, ?, FROM_UNIXTIME(?));",
         [User_email, content, Project_User_email, Project_createdAt]
+      );
+  }
+
+  public async editComment(
+    User_email: string,
+    sentAt: string,
+    content: string
+  ): Promise<void> {
+    pool
+      .promise()
+      .execute<OkPacket>(
+        "UPDATE PrintPath.ProjectComment SET ProjectComment.content = ? WHERE ProjectComment.User_email = ? AND ProjectComment.sentAt = ?;",
+        [content, User_email, sentAt]
+      );
+  }
+
+  public async removeComment(
+    User_email: string,
+    sentAt: string
+  ): Promise<void> {
+    pool
+      .promise()
+      .execute<OkPacket>(
+        "DELETE FROM PrintPath.ProjectComment WHERE ProjectComment.User_email = ? AND ProjectComment.sentAt = ?;",
+        [User_email, sentAt]
       );
   }
 }

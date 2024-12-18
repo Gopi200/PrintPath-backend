@@ -9,12 +9,7 @@ export class ProjectCommentBusinessService {
     limit: string,
     offset: string
   ) {
-    return this.projectCommentSQLCrud.read(
-      username,
-      createdAt,
-      limit,
-      offset
-    );
+    return this.projectCommentSQLCrud.read(username, createdAt, limit, offset);
   }
 
   public placeComment(
@@ -29,5 +24,13 @@ export class ProjectCommentBusinessService {
       Project_User_email,
       Project_createdAt
     );
+  }
+
+  public editComment(User_email: string, sentAt: string, content: string) {
+    return this.projectCommentSQLCrud.update(User_email, sentAt, content);
+  }
+
+  public removeComment(User_email: string, sentAt: string) {
+    return this.projectCommentSQLCrud.delete(User_email, sentAt);
   }
 }
