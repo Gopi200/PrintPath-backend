@@ -21,4 +21,18 @@ export class MysqlCrudSettingsInterface implements settingsInterface {
         console.log("Data model return value:", returnValue);
         return returnValue;
     }
+
+    public async updateDescription(email: string, updatedDesc: string): Promise<settingsDescriptionBusiness | null> {
+        let returnValue: settingsDescriptionBusiness | null = null;
+
+        try {
+            const [results, _field] = await pool.promise().execute<RowDataPacket[]>(`UPDATE User SET description = ? WHERE email = ?`, [updatedDesc, email]);
+            console.log("Direct db query result in data model:", results);
+            returnValue = SingletonSettingsDescription.initializer().returnDescription(results[0] as settingsDescriptionData);
+        } catch (error) {
+            console.log(error);
+        }
+        console.log("Data model return value:", returnValue);
+        return returnValue;
+    }
 }

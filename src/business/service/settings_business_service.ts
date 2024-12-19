@@ -15,7 +15,7 @@ export class SettingsBusinessService {
     }
 
     public async UpdateDescriptionByUser(email: string, updatedDesc: string){
-        let result: settingsDescriptionBusiness | null = await this.mysqlCrudInterface.
+        let result: settingsDescriptionBusiness | null = await this.mysqlCrudInterface.updateDescription(email, updatedDesc)
     }
 
 }
