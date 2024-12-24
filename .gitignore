@@ -2,3 +2,4 @@
 node_modules
 **/*/*.js
 src/util/database.ts
+sqlcred.env
