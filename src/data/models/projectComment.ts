@@ -146,7 +146,7 @@ LIMIT ? OFFSET ?;
     pool
       .promise()
       .execute<OkPacket>(
-        "UPDATE PrintPath.ProjectComment SET ProjectComment.content = ? WHERE ProjectComment.User_email = ? AND ProjectComment.sentAt = ?;",
+        "UPDATE PrintPath.ProjectComment SET ProjectComment.content = ? WHERE ProjectComment.User_email = ? AND ProjectComment.sentAt = FROM_UNIXTIME(?);",
         [content, User_email, sentAt]
       );
   }
@@ -158,7 +158,7 @@ LIMIT ? OFFSET ?;
     pool
       .promise()
       .execute<OkPacket>(
-        "DELETE FROM PrintPath.ProjectComment WHERE ProjectComment.User_email = ? AND ProjectComment.sentAt = ?;",
+        "DELETE FROM PrintPath.ProjectComment WHERE ProjectComment.User_email = ? AND ProjectComment.sentAt = FROM_UNIXTIME(?);",
         [User_email, sentAt]
       );
   }
