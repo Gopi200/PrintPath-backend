@@ -40,6 +40,14 @@ projectRouter.get("/", (req, res) => {
   ).getProjectCards(req, res)
 })
 
+projectRouter.post("/", (req:express.Request, res:express.Response) => {
+  new ProjectController(
+    new ProjectBusinessService(
+      new ProjectSQLCrud(new ProjectDataModel)
+    )
+  ).createProject(req, res)
+})
+
 projectRouter.get("/details", (req, res) => {
   new ProjectController(
     new ProjectBusinessService(new ProjectSQLCrud(new ProjectDataModel()))

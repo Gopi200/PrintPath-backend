@@ -22,4 +22,17 @@ export class ProjectController {
       res.sendStatus(400);
     }
   }
+
+  async createProject(req: Request, res: Response) {
+    const authToken:string = req.body.authToken
+    //TODO check who authtoken belongs to
+    const User_email:string = authToken
+    const name:string = req.body.name
+    const description:string = req.body.description
+    const goal:number = req.body.goal
+    const deadline:number = req.body.deadline
+    const frontImagePath:string = req.body.frontImagePath
+    const createdAt = await this.projectBusinessService.createProject(User_email, name, description, goal, deadline, frontImagePath)
+    res.status(200).json(createdAt)
+  }
 }

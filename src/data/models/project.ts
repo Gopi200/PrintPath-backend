@@ -1,6 +1,6 @@
 import { pool } from "../../util/database";
 import { ProjectData, ProjectModel } from "../../business/model/project";
-import { RowDataPacket } from "mysql2";
+import { OkPacket, ResultSetHeader, RowDataPacket } from "mysql2";
 
 function createProjectModel(projectData: ProjectData): ProjectModel {
   return new ProjectModel(
@@ -22,6 +22,24 @@ function createProjectModel(projectData: ProjectData): ProjectModel {
 }
 
 export class ProjectDataModel {
+  public async createProject(
+    User_email: string,
+    name: string,
+    description: string,
+    goal: number,
+    deadline: number,
+    frontImagePath: string
+  ): Promise<number> {
+    const createdAt = Math.floor(Date.now()/1000)
+    pool
+      .promise()
+      .execute<ResultSetHeader>(
+        `INSERT INTO PrintPath.Project (name, User_email, description, deadline, goal, frontImagePath, createdAt) VALUES (?, ?, ?, FROM_UNIXTIME(?), ?, ?, FROM_UNIXTIME(${createdAt.toString()}));`,
+      [name, User_email, description, deadline.toString(), goal.toFixed(2), frontImagePath]
+      );
+    return createdAt
+  }
+
   public async getProjectDetails(
     username: string,
     createdAt: number

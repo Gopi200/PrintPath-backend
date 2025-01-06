@@ -4,6 +4,10 @@ import * as foo from "./controllers/foocontroller";
 import { crudInterface } from "./data/Interface/crudInterface";
 import { MysqlCrudInterface } from "./data/Interface/mysqlcrudinterface";
 import { projectRouter } from "./project";
+import { ImageController } from "./controllers/image_controller";
+import { ImageBusinessService } from "./business/service/image_business_service";
+import { ImageDataInterface } from "./data/Interface/image_data_interface";
+import { ImageDataModel } from "./data/models/image_data_model";
 
 const app = express();
 
@@ -51,6 +55,18 @@ app.get("/foo/:id", (req, res) => {
 app.post("/user/login", (req, res, next) => {
   console.log(req.body);
   res.json(req.body);
+});
+
+app.get("/images/:imageID", (req: express.Request, res: express.Response) => {
+  new ImageController(
+    new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
+  ).getImage(req, res);
+});
+
+app.post("/images", (req: express.Request, res: express.Response) => {
+  new ImageController(
+    new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
+  ).createImage(req, res);
 });
 
 // set port, listen for requests

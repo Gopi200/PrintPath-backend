@@ -5,8 +5,8 @@ import { ProjectCrudInterface } from "./projectCrudInterface";
 export class ProjectSQLCrud implements ProjectCrudInterface {
   constructor(private projectDataModel: ProjectDataModel) {}
 
-  create(): string {
-    throw new Error("Method not implemented.");
+  create(User_email:string, name:string, description:string, goal:number, deadline:number, frontImagePath:string): Promise<number> {
+    return this.projectDataModel.createProject(User_email, name, description, goal, deadline, frontImagePath)
   }
   read(username: string, createdAt: number): Promise<ProjectModel | null> {
     return this.projectDataModel.getProjectDetails(username, createdAt);
