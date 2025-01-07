@@ -1,0 +1,12 @@
+import { ContactSQLCrud } from "../../data/Interface/contact_sql_crud";
+import { ContactPrefillModel } from "../model/contact_prefill_business_model";
+
+export class ContactBusinessService {
+    constructor(
+        private contactSQLCrud: ContactSQLCrud
+    ) {}
+
+    public getPrefillData(userEmail: string): Promise<ContactPrefillModel | null> {
+        return this.contactSQLCrud.read(userEmail);
+    }
+}

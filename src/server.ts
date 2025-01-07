@@ -3,6 +3,10 @@ import { business } from './business/service/ServiceFoo';
 import * as foo from './controllers/foocontroller';
 import { crudInterface } from './data/Interface/crudInterface';
 import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
+import { ContactController } from './controllers/contact_controller';
+import { ContactBusinessService } from './business/service/contact_business_service';
+import { ContactSQLCrud } from './data/Interface/contact_sql_crud';
+import { ContactDataModel } from './data/models/contact_data_model';
 
 const app = express();
 
@@ -32,6 +36,14 @@ app.get("/foo/:id", (req, res) => {
   let fooService:business.ServiceFoo = new business.ServiceFoo(mysql);
   let fooController: foo.FooController = new foo.FooController(fooService);
   fooController.getFooById(req, res);
+});
+
+app.get("/contact/prefill", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).getPrefillData(req, res);
 });
 
 // set port, listen for requests
