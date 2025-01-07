@@ -7,3 +7,7 @@ export interface AdminLoginData {
 export interface settingsDescriptionData {
     description: string;
 }
+
+export interface settingsDescriptionUpdate {
+    succes: boolean
+}

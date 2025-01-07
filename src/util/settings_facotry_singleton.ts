@@ -1,5 +1,5 @@
-import { settingsDescriptionBusiness } from "../business/model/settings_business_model";
-import { settingsDescriptionData } from "./json_objects";
+import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../business/model/settings_business_model";
+import { settingsDescriptionData, settingsDescriptionUpdate } from "./json_objects";
 
 export class SingletonSettingsDescription {
 
@@ -19,4 +19,10 @@ export class SingletonSettingsDescription {
         let returnValue: settingsDescriptionBusiness = new settingsDescriptionBusiness(settingsDescriptionDatabaseRow.description);
         return returnValue;
     }
+
+    public returnUpdateDescription(success: boolean): updateDescriptionBusiness {
+        let returnValue: updateDescriptionBusiness = new updateDescriptionBusiness(success);
+        return returnValue;
+    }
+
 }

@@ -12,3 +12,9 @@ export class postDescriptionBusiness {
     ) {
     }
 }
+
+export class updateDescriptionBusiness {
+    constructor(
+        public succes: boolean
+    ){}
+}

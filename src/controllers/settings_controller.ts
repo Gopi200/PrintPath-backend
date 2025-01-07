@@ -1,4 +1,4 @@
-import { settingsDescriptionBusiness } from "../business/model/settings_business_model";
+import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../business/model/settings_business_model";
 import { settingsInterface } from "../data/models/Interface/settingsInterface";
 import { SettingsBusinessService } from "../business/service/settings_business_service";
 
@@ -26,11 +26,11 @@ export class settingsController {
     }
 
     public async updateDescription(email: string, updatedDesc: string, req : express.Request, res: express.Response){
-        let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(email);
+        let settingsDescription: updateDescriptionBusiness | null = await this.SettingsBusinessService.UpdateDescriptionByUser(email, updatedDesc);
         console.log("SettingsDescription in controller: ",settingsDescription)
-        if(settingsDescription && settingsDescription.description){
+        if(settingsDescription && updatedDesc){
             res.status(200).json({
-                "description" : settingsDescription.description
+                "description" : updatedDesc
             })
         }
         if(settingsDescription == null){
