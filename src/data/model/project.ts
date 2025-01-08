@@ -1,0 +1,108 @@
+import { pool } from "../../util/database";
+import { ProjectData, ProjectModel } from "../../business/model/project";
+import { RowDataPacket } from "mysql2";
+
+function createProjectModel(projectData: ProjectData): ProjectModel {
+  return new ProjectModel(
+    projectData.name,
+    +projectData.deadline,
+    +projectData.goal,
+    +projectData.raised,
+    projectData.frontImagePath,
+    projectData.projectPublic,
+    projectData.story,
+    projectData.backers,
+    projectData.username,
+    projectData.profilePicturePath,
+    projectData.faq,
+    projectData.updates,
+    projectData.tiers,
+    projectData.commentAmount
+  );
+}
+
+export class ProjectDataModel {
+  public async getProjectDetails(
+    username: string,
+    createdAt: number
+  ): Promise<ProjectModel | null> {
+    try {
+      const [rows] = await pool.promise().execute<RowDataPacket[]>(
+        `
+SELECT 
+    Project.name,
+    UNIX_TIMESTAMP(Project.deadline) AS deadline,
+    Project.goal,
+    Project.raised,
+    Project.frontImagePath,
+    Project.public AS projectPublic,
+    Project.story,
+    Project.backers,
+    User.username,
+    User.profilePicturePath,
+    (SELECT 
+            JSON_ARRAYAGG(JSON_OBJECT('name',
+                                ProjectFaq.name,
+                                'answer',
+                                ProjectFaq.answer))
+        FROM
+            ProjectFaq
+        WHERE
+            Project.User_email = ProjectFaq.Project_User_email
+                AND Project.createdAt = ProjectFaq.Project_createdAt) AS faq,
+    (SELECT 
+            JSON_ARRAYAGG(JSON_OBJECT('name',
+                                ProjectUpdate.name,
+                                'body',
+                                ProjectUpdate.body))
+        FROM
+            ProjectUpdate
+        WHERE
+            Project.User_email = ProjectUpdate.Project_User_email
+                AND Project.createdAt = ProjectUpdate.Project_createdAt) AS updates,
+    (SELECT 
+            JSON_ARRAYAGG(JSON_OBJECT('name',
+                                ProjectTier.name,
+                                'price',
+                                ProjectTier.price,
+                                'description',
+                                ProjectTier.description,
+                                'imagePath',
+                                ProjectTier.imagePath,
+                                'rewards',
+                                (SELECT 
+                                        JSON_ARRAYAGG(TierReward.name)
+                                    FROM
+                                        TierReward
+                                    WHERE
+                                        ProjectTier.createdAt = TierReward.ProjectTier_createdAt
+                                            AND ProjectTier.Project_createdAt = TierReward.ProjectTier_Project_createdAt
+                                            AND ProjectTier.Project_User_email = TierReward.ProjectTier_Project_User_email)))
+        FROM
+            ProjectTier
+        WHERE
+            Project.User_email = ProjectTier.Project_User_email
+                AND Project.createdAt = ProjectTier.Project_createdAt) AS tiers,
+	(SELECT COUNT(sentAt)
+    FROM ProjectComment
+    WHERE
+		Project.User_email = ProjectComment.Project_User_email
+                AND Project.createdAt = ProjectComment.Project_createdAt) AS commentAmount
+FROM
+    Project
+        INNER JOIN
+    User ON Project.User_email = User.email
+WHERE
+    User.username = ?
+        AND Project.createdAt = FROM_UNIXTIME(?);
+`,
+        [username, createdAt]
+      );
+      return createProjectModel(rows[0] as ProjectData);
+    } catch (err) {
+      console.log(err);
+    }
+
+    return null;
+  }
+}
