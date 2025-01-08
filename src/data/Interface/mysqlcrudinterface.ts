@@ -4,12 +4,13 @@ import { mysqlData } from "../models/foo";
 import { faqData } from "../models/faq";
 import { crudInterface } from "./crudInterface";
 import { BusinessModelTopic } from "../../business/model/topic";
+import { businessmodelQuestion } from "../../business/model/question";
 
-export class MysqlCrudInterface implements crudInterface{
+export class MysqlCrudInterface implements crudInterface {
 
     private foo!: mysqlData.Foo;
-    private faq!: faqData.Faq ;
-    
+    private faq!: faqData.Faq;
+
     public constructor() {
         this.foo = new mysqlData.Foo();
         this.faq = new faqData.Faq();
@@ -23,17 +24,17 @@ export class MysqlCrudInterface implements crudInterface{
      * @param id 
      * @returns 
      */
-    public async readFoo(id:string):Promise<businessmodel.Foo | null> {
-        let returnValue:businessmodel.Foo | null = null;
-        returnValue = await this.foo.getFooById(id).then((result)=>{
+    public async readFoo(id: string): Promise<businessmodel.Foo | null> {
+        let returnValue: businessmodel.Foo | null = null;
+        returnValue = await this.foo.getFooById(id).then((result) => {
             return result;
         });
         return returnValue;
     }
 
-    public async readFaqs():Promise <businessmodelFaq.Faq[] | null>{
-        let returnValue:businessmodelFaq.Faq[] | null = null;
-        returnValue = await this.faq.getFaqs().then((result)=>{
+    public async readFaqs(): Promise<businessmodelFaq.Faq[] | null> {
+        let returnValue: businessmodelFaq.Faq[] | null = null;
+        returnValue = await this.faq.getFaqs().then((result) => {
             return result;
         })
 
@@ -41,9 +42,19 @@ export class MysqlCrudInterface implements crudInterface{
 
     }
 
-    public async readTopic(topic:string):Promise<BusinessModelTopic.Topic | null>{
-        let returnValue:BusinessModelTopic.Topic | null = null;
-        returnValue = await this.faq.getFaqsByTopic(topic).then((result)=>{
+    public async updateQuestion(question: any): Promise<businessmodelQuestion.Question | null> {
+        console.log("crudinterface")
+        let returnValue: businessmodelQuestion.Question | null = null;
+        returnValue = await this.faq.updateQuestion(question).then((result) => {
+            return result;
+
+        })
+        return returnValue;
+    }
+
+    public async readTopic(topic: string): Promise<BusinessModelTopic.Topic | null> {
+        let returnValue: BusinessModelTopic.Topic | null = null;
+        returnValue = await this.faq.getFaqsByTopic(topic).then((result) => {
             return result;
         })
         return returnValue;

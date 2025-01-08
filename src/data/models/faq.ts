@@ -4,6 +4,7 @@ import { businessmodelFaq } from "../../business/model/faq";
 import { SingletonFaq } from "../../util/singletonfaq";
 import { FaqQuestionData } from "../../util/JSONObjects";
 import { BusinessModelTopic } from "../../business/model/topic";
+import { businessmodelQuestion } from "../../business/model/question";
 
 export namespace faqData {
 
@@ -28,15 +29,15 @@ export namespace faqData {
         // }
 
 
-        public async getFaqs(): Promise<businessmodelFaq.Faq[] | null > {
+        public async getFaqs(): Promise<businessmodelFaq.Faq[] | null> {
 
             let returnValueArray: businessmodelFaq.Faq[] | null = null;
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>     // pool is de verbinding met de DB , RowDataPacket is specifiek voor READ, andere functies hebben andere datatypes
-                ("SELECT name, answer, FaqTopic_name FROM `Faq` ORDER BY FaqTopic_name");
+                    ("SELECT name, answer, FaqTopic_name FROM `Faq` ORDER BY FaqTopic_name");
                 returnValueArray = SingletonFaq.initializer().createFaqs(results as FaqQuestionData[]);     // het kan gebeuren  dat hij niets teruggeeft, dit wordt afgehandeld door andere functies in andere bestanden
-            } catch(error) {
+            } catch (error) {
                 console.log(error);
                 // const error:MysqlError 
                 // maak een nieuwe type MySqlError aan zodat we bij het errornummer kunnen
@@ -45,15 +46,34 @@ export namespace faqData {
             return returnValueArray;
         }
 
-        public async getFaqsByTopic(topic:string): Promise <BusinessModelTopic.Topic
-         | null > {
+        public async updateQuestion(questionData: any) {
+            console.log("faq.ts")
+            console.log(questionData)
+            let returnValue: businessmodelQuestion.Question | null | any = null;
+
+            try {
+                const [results, _field] = await pool.promise().execute<RowDataPacket[]>(`
+                    update Faq SET name = '${questionData.name}',
+                    answer = '${questionData.answer}', 
+                    FaqTopic_name = '${questionData.topic}' 
+                    WHERE name = '${questionData.id}';`)
+                returnValue = results;
+            } catch (error) {
+                console.log(error);
+            }
+
+            console.log(returnValue);
+            return returnValue;
+        }
+
+        public async getFaqsByTopic(topic: string): Promise<BusinessModelTopic.Topic | null> {
             let returnValueArray: BusinessModelTopic.Topic | null = null;
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>
-                ("SELECT name, answer AS answer FROM `Faq` WHERE FaqTopic_name = '" + topic + "'");
+                    ("SELECT name, answer AS answer FROM `Faq` WHERE FaqTopic_name = '" + topic + "'");
                 returnValueArray = SingletonFaq.initializer().createTopic(results as FaqQuestionData[])
-            }catch(error){
+            } catch (error) {
                 console.log(error)
             }
 

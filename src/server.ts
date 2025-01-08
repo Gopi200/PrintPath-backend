@@ -14,7 +14,8 @@ app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
   res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
   res.setHeader('Access-Control-Allow-Credentials', "true");
-  next();});
+  next();
+});
 
 // parse requests of content-type - application/json
 app.use(express.json());
@@ -25,30 +26,39 @@ app.use(express.urlencoded({ extended: true }));
 // simple route
 app.get("/", (req, res) => {
   res.status(200).json(
-    {"Reply":"Hello world!"}
+    { "Reply": "Hello world!" }
   );
 });
 
 app.get("/foo/:id", (req, res) => {
   //TODO: het aanmaken van deze objecten moet je niet bij elke request doen. Oplossing is om een singleton te gebruiken.
-  let mysql:crudInterface = new MysqlCrudInterface();
-  let fooService:business.ServiceFoo = new business.ServiceFoo(mysql);
+  let mysql: crudInterface = new MysqlCrudInterface();
+  let fooService: business.ServiceFoo = new business.ServiceFoo(mysql);
   let fooController: foo.FooController = new foo.FooController(fooService);
   fooController.getFooById(req, res);
 });
 
 app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt. 
 
-  let mysql:crudInterface = new MysqlCrudInterface();     //maak een nieuwe instance van het crudInterface class
-  let faqService:businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);    //maak een nieuwe instance van de Service class
+  let mysql: crudInterface = new MysqlCrudInterface();     //maak een nieuwe instance van het crudInterface class
+  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);    //maak een nieuwe instance van de Service class
   let faqController: faq.faqController = new faq.faqController(faqService);   // maak een nieuwe instance van de faqcontroller class
   faqController.getFaqs(req, res);    //roep de functie getFaqs aan. Deze functie heeft alle hiervoor aangeroepen objecten nodig
 
 });
 
-app.get("/topic/:topic", (req, res) =>{
-  let mysql:crudInterface = new MysqlCrudInterface();
-  let faqService:businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+// edit question ????
+app.put("/faq", (req, res) => {
+  console.log("server.ts")
+  let mysql: crudInterface = new MysqlCrudInterface();
+  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+  let faqController: faq.faqController = new faq.faqController(faqService);
+  faqController.editQuestion(req, res);
+})
+
+app.get("/topic/:topic", (req, res) => {
+  let mysql: crudInterface = new MysqlCrudInterface();
+  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.getFaqsByTopic(req, res);
 })

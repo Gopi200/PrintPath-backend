@@ -22,8 +22,8 @@ export class SingletonFaq {
     //    return returnValue;
     // }
 
-    public createFaqs(DatabaseRows:FaqQuestionData[]):businessmodelFaq.Faq[] | null {
-        let returnValueArray:businessmodelFaq.Faq[] = [];
+    public createFaqs(DatabaseRows: FaqQuestionData[]): businessmodelFaq.Faq[] | null {
+        let returnValueArray: businessmodelFaq.Faq[] = [];
         const accountQuestions = [];
         const projectQuestions = [];
         const purchaseQuestions = [];
@@ -33,20 +33,20 @@ export class SingletonFaq {
         const purchaseAnswers = [];
 
         for (let index = 0; index < DatabaseRows.length; index++) {
-            if(DatabaseRows[index].FaqTopic_name == "Accounts") {
+            if (DatabaseRows[index].FaqTopic_name == "Accounts") {
                 accountQuestions.push(DatabaseRows[index].name);
                 accountAnswers.push(DatabaseRows[index].answer);
             }
-            else if(DatabaseRows[index].FaqTopic_name == "Projects") {
+            else if (DatabaseRows[index].FaqTopic_name == "Projects") {
                 projectQuestions.push(DatabaseRows[index].name);
                 projectAnswers.push(DatabaseRows[index].answer);
             }
-            else if(DatabaseRows[index].FaqTopic_name == "Purchases") {
+            else if (DatabaseRows[index].FaqTopic_name == "Purchases") {
                 purchaseQuestions.push(DatabaseRows[index].name);
                 purchaseAnswers.push(DatabaseRows[index].answer);
             }
         }
-        
+
         returnValueArray.push(new businessmodelFaq.Faq("Accounts", accountQuestions, accountAnswers));
         returnValueArray.push(new businessmodelFaq.Faq("Projects", projectQuestions, projectAnswers));
         returnValueArray.push(new businessmodelFaq.Faq("Purchases", purchaseQuestions, purchaseAnswers));
@@ -54,7 +54,17 @@ export class SingletonFaq {
         return returnValueArray;
     }
 
-    public createTopic(DatabaseRows:FaqQuestionData[]):BusinessModelTopic.Topic | null {
+    public createQuestion(DatabaseRows: FaqQuestionData) {
+        const question: FaqQuestionData[] = [];
+
+        question.push(DatabaseRows);
+
+        return question;
+
+
+    }
+
+    public createTopic(DatabaseRows: FaqQuestionData[]): BusinessModelTopic.Topic | null {
         const questions = [];
         const answers = [];
         for (let i = 0; i < DatabaseRows.length; i++) {

@@ -2,6 +2,7 @@ import * as express from 'express';
 import { businessFaq } from '../business/service/serviceFaq';
 import { businessmodelFaq } from '../business/model/faq';
 import { BusinessModelTopic } from "../business/model/topic";
+import { businessmodelQuestion } from '../business/model/question';
 
 export class faqController {
     public constructor(private faqService: businessFaq.ServiceFaq) {
@@ -18,7 +19,17 @@ export class faqController {
         }
     }
 
-    public async getFaqsByTopic(req: express.Request, res: express.Response):Promise<void> {
+    public async editQuestion(req: express.Request, res: express.Response): Promise<void> {
+        console.log("faqconroller")
+        let question: businessmodelQuestion.Question | null = await this.faqService.editQuestion(req.body);
+        if (question == null) {
+            res.statusCode = 404;
+        } else {
+            res.status(201).json(question)
+        }
+    }
+
+    public async getFaqsByTopic(req: express.Request, res: express.Response): Promise<void> {
         let faq: BusinessModelTopic.Topic | null = await this.faqService.getFaqsByTopic(req.params.topic);
         if (faq == null) {
             res.statusCode = 404;
