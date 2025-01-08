@@ -1,5 +1,5 @@
 import { businessmodel } from "../../business/model/foo";
-import { mysqlData } from "../models/foo";
+import { mysqlData } from "../model/foo";
 import { crudInterface } from "./crudInterface";
 
 export class MysqlCrudInterface implements crudInterface {

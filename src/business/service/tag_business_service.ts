@@ -1,4 +1,4 @@
-import { TagSQLCrud } from "../../data/Interface/tag_SQL_crud";
+import { TagSQLCrud } from "../../data/interface/tag_SQL_crud";
 import { TagModel } from "../model/tag";
 
 export class TagBusinessService {
