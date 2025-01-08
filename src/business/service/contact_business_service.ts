@@ -9,4 +9,12 @@ export class ContactBusinessService {
     public getPrefillData(userEmail: string): Promise<ContactPrefillModel | null> {
         return this.contactSQLCrud.read(userEmail);
     }
+
+    public sendQuestion(
+        name: string,
+        email: string,
+        question: string
+    ): Promise<void> {
+        return this.contactSQLCrud.create(name, email, question);
+    }
 }

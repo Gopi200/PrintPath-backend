@@ -46,6 +46,14 @@ app.get("/contact/prefill", (req, res) => {
   ).getPrefillData(req, res);
 });
 
+app.post("/contact", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).sendQuestion(req, res);
+})
+
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
 app.listen(PORT, () => {

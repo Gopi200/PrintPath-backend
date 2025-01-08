@@ -17,4 +17,14 @@ export class ContactController {
             res.status(200).json(prefillData);
         }
     }
+
+    async sendQuestion(req: Request, res: Response) {
+        this.contactBusinessService.sendQuestion(
+            req.body.name,
+            req.body.email,
+            req.body.question
+        );
+
+        res.sendStatus(200);
+    }
 }

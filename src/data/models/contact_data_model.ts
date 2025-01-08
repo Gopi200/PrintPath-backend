@@ -1,7 +1,7 @@
 import { pool } from "../../util/database";
 import { ContactPrefillData } from "../../util/JSONObjects";
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
-import { RowDataPacket } from "mysql2";
+import { OkPacket,RowDataPacket } from "mysql2";
 
 function createContactPrefillModel(contactPrefillData: ContactPrefillData): ContactPrefillModel {
     return new ContactPrefillModel(
@@ -33,5 +33,21 @@ export class ContactDataModel {
         }
 
         return null;
+    }
+
+    public async sendQuestion(
+        name: string,
+        email: string,
+        question: string
+    ): Promise<void> {
+        try {
+            pool.promise().execute<OkPacket>(
+                "INSERT INTO `Question` (`name`, `email`, `question`) VALUES (?, ?, ?);",
+                [name, email, question]
+            );
+        } catch (err)  {
+            console.log(err);
+        }
+
     }
 }

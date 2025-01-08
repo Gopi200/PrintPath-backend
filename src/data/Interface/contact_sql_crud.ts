@@ -7,8 +7,12 @@ export class ContactSQLCrud implements ContactCrudInterface {
         private contactDataModel: ContactDataModel
     ) {}
 
-    create(): void {
-        throw new Error("Method not implemented.");
+    create(
+        name: string,
+        email: string,
+        question: string
+    ): Promise<void> {
+        return this.contactDataModel.sendQuestion(name, email, question);
     }
 
     read(userEmail: string): Promise<ContactPrefillModel | null> {
