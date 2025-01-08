@@ -95,3 +95,7 @@ projectRouter.get("/tags", (req, res) => {
     )
   ).getTags(req, res)
 })
+
+projectRouter.get("/owned", (req:express.Request, res:express.Response) => {
+  
+})

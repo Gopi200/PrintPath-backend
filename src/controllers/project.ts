@@ -32,7 +32,11 @@ export class ProjectController {
     const goal:number = req.body.goal
     const deadline:number = req.body.deadline
     const frontImagePath:string = req.body.frontImagePath
-    const createdAt = await this.projectBusinessService.createProject(User_email, name, description, goal, deadline, frontImagePath)
-    res.status(200).json(createdAt)
+    if (name !== null && description !== null && goal !== null && deadline !== null && frontImagePath !== null) {
+      const createdAt = await this.projectBusinessService.createProject(User_email, name, description, goal, deadline, frontImagePath)
+      res.status(201).json(createdAt)
+    } else {
+      res.sendStatus(400)
+    }
   }
 }
