@@ -1,4 +1,4 @@
-import { ProjectCardSQLCrud } from "../../data/Interface/project_card_SQL_crud";
+import { ProjectCardSQLCrud } from "../../data/interface/project_card_SQL_crud";
 import { ProjectCardModel } from "../model/project_card";
 
 export class ProjectCardBusinessService {

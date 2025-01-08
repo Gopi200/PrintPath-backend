@@ -1,4 +1,4 @@
-import { CommentReplySQLCrud } from "../../data/Interface/commentReplySQLCrud";
+import { CommentReplySQLCrud } from "../../data/interface/commentReplySQLCrud";
 
 export class CommentReplyBusinessService {
   constructor(private commentReplySQLCrud: CommentReplySQLCrud) {}

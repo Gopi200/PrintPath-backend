@@ -1,4 +1,4 @@
-import { ProjectSQLCrud } from "../../data/Interface/projectSQLCrud";
+import { ProjectSQLCrud } from "../../data/interface/projectSQLCrud";
 import { ProjectModel } from "../model/project";
 
 export class ProjectBusinessService {
