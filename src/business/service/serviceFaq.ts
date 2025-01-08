@@ -27,8 +27,15 @@ export namespace businessFaq {
             //
         }
 
+        public async getQuestionById(question: string) {
+            let result: businessmodelQuestion.Question | null =
+                await this.mysqlCrudInterface.readQuestion(question).then((Faqs: businessmodelQuestion.Question | null) => {
+                    return Faqs;
+                })
+            return result;
+        }
+
         public async editQuestion(question: businessmodelQuestion.Question) {
-            console.log("servicefaq")
             let result: businessmodelQuestion.Question | null =
                 await this.mysqlCrudInterface.updateQuestion(question).then((question: businessmodelQuestion.Question | null) => {
                     return question;

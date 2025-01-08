@@ -2,6 +2,7 @@ import { businessmodelFaq } from "../business/model/faq";
 import { businessmodel } from "../business/model/foo";
 import { FaqQuestionData } from "./JSONObjects";
 import { BusinessModelTopic } from "../business/model/topic"
+import { businessmodelQuestion } from "../business/model/question";
 
 export class SingletonFaq {
 
@@ -54,12 +55,20 @@ export class SingletonFaq {
         return returnValueArray;
     }
 
-    public createQuestion(DatabaseRows: FaqQuestionData) {
-        const question: FaqQuestionData[] = [];
+    public createQuestion(DatabaseRow: businessmodelQuestion.Question[]) {
+        // const question: FaqQuestionData[] = [];
 
-        question.push(DatabaseRows);
+        // question.push();
 
-        return question;
+        // return question;
+        // let returnValue: businessmodelQuestion.Question = new businessmodelQuestion.Question(DatabaseRow.name, DatabaseRow.answer, DatabaseRow.topic, DatabaseRow.name);
+        const returnValue: any = [];
+        // returnValue.push(new businessmodelQuestion.Question(DatabaseRow.name, DatabaseRow.answer, DatabaseRow.topic, DatabaseRow.name))
+
+        for (let i = 0; i < DatabaseRow.length; i++) {
+            returnValue.push(new businessmodelQuestion.Question(DatabaseRow[i].name, DatabaseRow[i].answer, DatabaseRow[i].topic, DatabaseRow[i].name))
+        }
+        return returnValue;
 
 
     }

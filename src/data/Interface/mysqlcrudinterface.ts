@@ -42,8 +42,15 @@ export class MysqlCrudInterface implements crudInterface {
 
     }
 
+    public async readQuestion(question: string): Promise<businessmodelQuestion.Question | null> {
+        let returnValue: businessmodelQuestion.Question | null = null;
+        returnValue = await this.faq.getQuestionById(question).then((result) => {
+            return result;
+        })
+        return returnValue;
+    }
+
     public async updateQuestion(question: any): Promise<businessmodelQuestion.Question | null> {
-        console.log("crudinterface")
         let returnValue: businessmodelQuestion.Question | null = null;
         returnValue = await this.faq.updateQuestion(question).then((result) => {
             return result;

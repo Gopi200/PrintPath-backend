@@ -4,10 +4,10 @@ export namespace businessmodelQuestion {
     export class Question {
 
         constructor(
-            private name: string,
-            private answer: string,
-            private topic: string,
-            private id: string
+            public name: string,
+            public answer: string,
+            public topic: string,
+            public id: string
         ) {
 
         }

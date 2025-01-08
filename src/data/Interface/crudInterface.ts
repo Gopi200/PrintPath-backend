@@ -8,6 +8,7 @@ export interface crudInterface {
     readFoo(id: string): Promise<businessmodel.Foo | null>;
     readFaqs(): Promise<businessmodelFaq.Faq[] | null>;
     readTopic(topic: string): Promise<BusinessModelTopic.Topic | null>;
+    readQuestion(question: string | null): Promise<businessmodelQuestion.Question | null>;
     updateQuestion(question: businessmodelQuestion.Question | null): Promise<businessmodelQuestion.Question | null>;
     deleteFoo(): void;
 }

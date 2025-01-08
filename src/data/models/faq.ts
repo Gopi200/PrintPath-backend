@@ -46,9 +46,21 @@ export namespace faqData {
             return returnValueArray;
         }
 
+        public async getQuestionById(question: string): Promise<businessmodelQuestion.Question | null> {
+            let returnValueArray: businessmodelQuestion.Question | null = null;
+
+            try {
+                const [result, _field] = await pool.promise().execute<RowDataPacket[]>
+                    (`SELECT name, answer, FaqTopic_name AS topic FROM Faq WHERE name = "${question}";`);
+                returnValueArray = SingletonFaq.initializer().createQuestion(result as any);
+            } catch (error) {
+                console.log(error)
+            }
+
+            return returnValueArray;
+        }
+
         public async updateQuestion(questionData: any) {
-            console.log("faq.ts")
-            console.log(questionData)
             let returnValue: businessmodelQuestion.Question | null | any = null;
 
             try {
@@ -62,7 +74,7 @@ export namespace faqData {
                 console.log(error);
             }
 
-            console.log(returnValue);
+            // console.log(returnValue);
             return returnValue;
         }
 

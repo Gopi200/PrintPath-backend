@@ -19,8 +19,16 @@ export class faqController {
         }
     }
 
+    public async getQuestionById(req: express.Request, res: express.Response): Promise<void> {
+        let faq: businessmodelQuestion.Question | null = await this.faqService.getQuestionById(req.params.question + "?");
+        if (faq == null) {
+            res.statusCode = 404;
+        } else {
+            res.status(201).json(faq);
+        }
+    }
+
     public async editQuestion(req: express.Request, res: express.Response): Promise<void> {
-        console.log("faqconroller")
         let question: businessmodelQuestion.Question | null = await this.faqService.editQuestion(req.body);
         if (question == null) {
             res.statusCode = 404;
