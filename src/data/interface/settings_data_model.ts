@@ -1,8 +1,8 @@
-import { pool } from "../../../util/database";
+import { pool } from "../../util/database";
 import { ResultSetHeader, RowDataPacket } from "mysql2";
-import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../../../business/model/settings_business_model";
-import { settingsDescriptionData, settingsDescriptionUpdate } from "../../../util/json_objects";
-import { SingletonSettingsDescription } from "../../../util/settings_facotry_singleton";
+import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../../business/model/settings_business_model";
+import { settingsDescriptionData, settingsDescriptionUpdate } from "../../util/json_objects";
+import { SingletonSettingsDescription } from "../../util/settings_facotry_singleton";
 
 
 export class SettingsDataModel {
@@ -27,11 +27,11 @@ export class SettingsDataModel {
         try {
             const [results, _field] = await pool.promise().execute<ResultSetHeader>(`UPDATE User SET description = ? WHERE email = ?`, [updatedDesc, email]);
             console.log("Direct db query result in data model:", results);
-            if(results.affectedRows > 0){
+            if (results.affectedRows > 0) {
                 console.log('return value is true')
-                returnValue =SingletonSettingsDescription.initializer().returnUpdateDescription(true)
+                returnValue = SingletonSettingsDescription.initializer().returnUpdateDescription(true)
             }
-            else{
+            else {
                 console.log('return value is false')
             }
 

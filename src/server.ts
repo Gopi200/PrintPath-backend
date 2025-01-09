@@ -1,17 +1,17 @@
 import express from 'express';
-import { crudInterface } from './data/models/Interface/crudInterface';
-import { MysqlCrudInterface } from './data/models/Interface/adminlogin_data_interface';
+import { crudInterface } from './data/interface/crudInterface';
+import { MysqlCrudInterface } from './data/interface/adminlogin_data_interface';
 import * as AdminLogin from './controllers/adminlogin_controller';
 import { AdminLoginService } from './business/service/AdminLogin_business_service';
 import { ImageController } from './controllers/image_controller';
 import { settingsController } from './controllers/settings_controller';
-import { settingsInterface } from './data/models/Interface/settingsInterface';
+import { settingsInterface } from './data/interface/settingsInterface';
 import { SettingsBusinessService } from './business/service/settings_business_service';
-import { MysqlCrudSettingsInterface } from './data/models/Interface/settings_data_interface';
+import { MysqlCrudSettingsInterface } from './data/interface/settings_data_interface';
 import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
-import { CarouselDataInterface } from './data/Interface/carousel_data_interface';
-import { CarouselDataModel } from './data/models/carousel_data_model';
+import { CarouselDataInterface } from './data/interface/carousel_data_interface';
+import { CarouselDataModel } from './data/model/carousel_data_model';
 
 const app = express(); //creates an express application. Exported from express module.
 

@@ -1,5 +1,5 @@
-import { AdminLoginBusiness } from "../../../business/model/adminlogin_business_model";
-import { AdminLoginDataModel } from "../adminlogin_data_model";
+import { AdminLoginBusiness } from "../../business/model/adminlogin_business_model";
+import { AdminLoginDataModel } from "../model/adminlogin_data_model";
 import { crudInterface } from "./crudInterface";
 
 export class MysqlCrudInterface implements crudInterface {

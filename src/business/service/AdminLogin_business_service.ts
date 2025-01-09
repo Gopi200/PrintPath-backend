@@ -1,4 +1,4 @@
-import { crudInterface } from "../../data/models/Interface/crudInterface";
+import { crudInterface } from "../../data/interface/crudInterface";
 import { AdminLoginBusiness } from "../model/adminlogin_business_model";
 
 
