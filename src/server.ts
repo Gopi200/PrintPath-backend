@@ -7,8 +7,12 @@ import { ContactController } from './controllers/contact_controller';
 import { ContactBusinessService } from './business/service/contact_business_service';
 import { ContactSQLCrud } from './data/Interface/contact_sql_crud';
 import { ContactDataModel } from './data/models/contact_data_model';
+import { CarouselController } from './controllers/carousel_controller';
+import { CarouselBusinessService } from './business/service/carousel_business_service';
+import { CarouselDataInterface } from './data/Interface/carousel_data_interface';
+import { CarouselDataModel } from './data/models/carousel_data_model';
 
-const app = express();
+const app = express(); //creates an express application. Exported from express module.
 
 app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
@@ -30,7 +34,7 @@ app.get("/", (req, res) => {
   );
 });
 
-app.get("/foo/:id", (req, res) => {
+app.get("/foo/:id", (req, res) => { 
   //TODO: het aanmaken van deze objecten moet je niet bij elke request doen. Oplossing is om een singleton te gebruiken.
   let mysql:crudInterface = new MysqlCrudInterface();
   let fooService:business.ServiceFoo = new business.ServiceFoo(mysql);
@@ -53,6 +57,14 @@ app.post("/contact", (req, res) => {
     )
   ).sendQuestion(req, res);
 })
+
+app.get("/carousel", (req:express.Request, res:express.Response) => {
+  const carouselDataModel:CarouselDataModel = new CarouselDataModel();
+  const carouselDataInterface:CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
+  const carouselBusinessService:CarouselBusinessService = new CarouselBusinessService(carouselDataInterface);
+  const carouselController:CarouselController = new CarouselController(carouselBusinessService);
+  carouselController.getProjects(req, res);
+});
 
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
