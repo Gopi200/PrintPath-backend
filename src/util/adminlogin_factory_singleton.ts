@@ -16,7 +16,7 @@ export class SingletonAdminLogin {
     }
 
     public returnAdminLogin(AdminLoginDatabaseRow: AdminLoginData): AdminLoginBusiness {
-        let returnValue: AdminLoginBusiness = new AdminLoginBusiness(AdminLoginDatabaseRow.username, AdminLoginDatabaseRow.email, AdminLoginDatabaseRow.role);
+        let returnValue: AdminLoginBusiness = new AdminLoginBusiness(AdminLoginDatabaseRow.username, AdminLoginDatabaseRow.email, AdminLoginDatabaseRow.UserRole_name);
         return returnValue;
     }
 }

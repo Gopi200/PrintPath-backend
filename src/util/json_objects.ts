@@ -1,7 +1,7 @@
 export interface AdminLoginData {
     username: string;
     email: string;
-    role: string;
+    UserRole_name: string;
 }
 
 export interface settingsDescriptionData {

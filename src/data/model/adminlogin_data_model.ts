@@ -17,7 +17,7 @@ export class AdminLoginDataModel {
         let returnValue: AdminLoginBusiness | null = null;
 
         try {
-            const [results, _field] = await pool.promise().execute<RowDataPacket[]>(`SELECT user.username, user.email, user.role, password.Password FROM user JOIN password ON user.Email = password.UserEmail WHERE user.Username = ? AND password.Password = ?;`, [username, password]);
+            const [results, _field] = await pool.promise().execute<RowDataPacket[]>(`SELECT User.username, User.email, User.UserRole_name, Password.password FROM User JOIN Password ON User.email = Password.User_email WHERE User.username = ? AND Password.password = ?;`, [username, password]);
             console.log("Direct db query result in data model:", results);
             returnValue = SingletonAdminLogin.initializer().returnAdminLogin(results[0] as AdminLoginData);
         } catch (error) {
