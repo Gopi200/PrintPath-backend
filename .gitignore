@@ -2,6 +2,5 @@
 node_modules
 **/*/*.js
 src/util/database.ts
-Printpath.code-workspace
-src/util/database.ts
 images/*
+sqlcred.env

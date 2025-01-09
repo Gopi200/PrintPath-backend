@@ -8,8 +8,12 @@ import { settingsController } from './controllers/settings_controller';
 import { settingsInterface } from './data/models/Interface/settingsInterface';
 import { SettingsBusinessService } from './business/service/settings_business_service';
 import { MysqlCrudSettingsInterface } from './data/models/Interface/settings_data_interface';
+import { CarouselController } from './controllers/carousel_controller';
+import { CarouselBusinessService } from './business/service/carousel_business_service';
+import { CarouselDataInterface } from './data/Interface/carousel_data_interface';
+import { CarouselDataModel } from './data/models/carousel_data_model';
 
-const app = express();
+const app = express(); //creates an express application. Exported from express module.
 
 app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
@@ -25,14 +29,11 @@ app.use(express.json());
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
-
 app.post("/admin/login", async (req, res) => {
-
   // make new instance of mysql interface and service / controllers.
   let mysql: crudInterface = new MysqlCrudInterface();
   let ServiceAdminLogin: AdminLoginService = new AdminLoginService(mysql);
   let adminLoginController: AdminLogin.AdminLoginController = new AdminLogin.AdminLoginController(ServiceAdminLogin);
-
 
   // get username and password from request body and store in variables.
   let password = req.body.password;
@@ -44,13 +45,11 @@ app.post("/admin/login", async (req, res) => {
   console.log("Result: " + JSON.stringify(result));
 });
 
-
 app.post("/images", (req, res) => {
   let imageController = new ImageController(); // maak een nieuwe instantie van de imagecontroller.
   imageController.postImage(req, res);
 
 });
-
 
 app.get("/images/:imageID", (req, res) => {
   let imageController = new ImageController(); // maak een nieuwe instantie van de imagecontroller.
@@ -79,11 +78,18 @@ app.post("/settings/:userID/description", (req, res) => {
 
   const email = req.params.userID
   const description = req.body.description
-  settingscontroller.updateDescription(email, description, req, res).then((result) =>{
+  settingscontroller.updateDescription(email, description, req, res).then((result) => {
     console.log("Result in server.ts: " + JSON.stringify(result))
   })
 })
 
+app.get("/carousel", (req: express.Request, res: express.Response) => {
+  const carouselDataModel: CarouselDataModel = new CarouselDataModel();
+  const carouselDataInterface: CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
+  const carouselBusinessService: CarouselBusinessService = new CarouselBusinessService(carouselDataInterface);
+  const carouselController: CarouselController = new CarouselController(carouselBusinessService);
+  carouselController.getProjects(req, res);
+});
 
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
