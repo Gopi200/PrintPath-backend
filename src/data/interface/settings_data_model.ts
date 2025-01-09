@@ -2,7 +2,7 @@ import { pool } from "../../util/database";
 import { ResultSetHeader, RowDataPacket } from "mysql2";
 import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../../business/model/settings_business_model";
 import { settingsDescriptionData, settingsDescriptionUpdate } from "../../util/json_objects";
-import { SingletonSettingsDescription } from "../../util/settings_facotry_singleton";
+import { SingletonSettingsDescription } from "../../util/settings_factory_singleton";
 
 
 export class SettingsDataModel {

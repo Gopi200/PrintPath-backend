@@ -5,7 +5,7 @@ import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../../bu
 import { SettingsDataModel } from "./settings_data_model";
 import { pool } from "../../util/database";
 import { RowDataPacket } from "mysql2";
-import { SingletonSettingsDescription } from "../../util/settings_facotry_singleton";
+import { SingletonSettingsDescription } from "../../util/settings_factory_singleton";
 import { settingsDescriptionData } from "../../util/json_objects";
 
 export class MysqlCrudSettingsInterface implements settingsInterface {
