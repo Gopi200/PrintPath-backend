@@ -1,5 +1,5 @@
 import { pool } from "../../util/database";
-import { TagData, TagModel } from "../../business/model/tag";
+import { TagData, TagModel } from "../../business/model/tag_business_model";
 import { RowDataPacket } from "mysql2";
 
 function createTagModel(tagData: TagData[]): TagModel[] {

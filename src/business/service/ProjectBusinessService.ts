@@ -1,5 +1,5 @@
-import { ProjectSQLCrud } from "../../data/interface/projectSQLCrud";
-import { ProjectModel } from "../model/project";
+import { ProjectSQLCrud } from "../../data/interface/project_data_interface";
+import { ProjectModel } from "../model/project_business_model";
 
 export class ProjectBusinessService {
   constructor(private projectSQLCrud: ProjectSQLCrud) {}

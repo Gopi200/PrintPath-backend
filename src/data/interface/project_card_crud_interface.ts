@@ -1,4 +1,4 @@
-import { ProjectCardModel } from "../../business/model/project_card";
+import { ProjectCardModel } from "../../business/model/project_card_business_model";
 
 export interface ProjectCardCrudInterface {
   create(): void;

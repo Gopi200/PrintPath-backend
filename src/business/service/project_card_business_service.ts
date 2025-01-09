@@ -1,5 +1,5 @@
-import { ProjectCardSQLCrud } from "../../data/interface/project_card_SQL_crud";
-import { ProjectCardModel } from "../model/project_card";
+import { ProjectCardSQLCrud } from "../../data/interface/project_card_data_interface";
+import { ProjectCardModel } from "../model/project_card_business_model";
 
 export class ProjectCardBusinessService {
   constructor(private projectCardSQLCrud: ProjectCardSQLCrud) {}

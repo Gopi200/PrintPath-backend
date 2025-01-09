@@ -1,6 +1,6 @@
-import { ProjectCommentsModel } from "../../business/model/projectComment";
-import { ProjectCommentDataModel } from "../model/projectComment";
-import { ProjectCommentsCrudInterface } from "./projectCommentCrudInterface";
+import { ProjectCommentsModel } from "../../business/model/project_comment_business_model";
+import { ProjectCommentDataModel } from "../model/project_comment_data_model";
+import { ProjectCommentsCrudInterface } from "./project_comment_crud_interface";
 
 export class ProjectCommentSQLCrud implements ProjectCommentsCrudInterface {
   constructor(private projectCommentDataModel: ProjectCommentDataModel) {}

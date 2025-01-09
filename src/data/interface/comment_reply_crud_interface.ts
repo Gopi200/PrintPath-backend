@@ -1,4 +1,4 @@
-import { CommentRepliesModel } from "../../business/model/commentReplies";
+import { CommentRepliesModel } from "../../business/model/comment_reply_business_model";
 
 export interface CommentRepliesCrudInterface {
   create(

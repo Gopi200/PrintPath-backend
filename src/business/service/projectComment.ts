@@ -1,4 +1,4 @@
-import { ProjectCommentSQLCrud } from "../../data/interface/projectCommentSQLCrud";
+import { ProjectCommentSQLCrud } from "../../data/interface/project_comment_data_interface";
 
 export class ProjectCommentBusinessService {
   constructor(private projectCommentSQLCrud: ProjectCommentSQLCrud) {}

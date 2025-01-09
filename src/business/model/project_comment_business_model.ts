@@ -1,4 +1,4 @@
-import { ReplyData } from "./commentReplies";
+import { ReplyData } from "./comment_reply_business_model";
 
 export interface ProjectCommentData {
   content: string;

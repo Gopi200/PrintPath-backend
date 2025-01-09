@@ -2,7 +2,7 @@ import { pool } from "../../util/database";
 import {
   ProjectCardsData,
   ProjectCardModel,
-} from "../../business/model/project_card";
+} from "../../business/model/project_card_business_model";
 import { RowDataPacket } from "mysql2";
 
 function createProjectCardModel(

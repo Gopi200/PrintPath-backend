@@ -1,6 +1,6 @@
-import { CommentRepliesModel } from "../../business/model/commentReplies";
-import { CommentRepliesDataModel } from "../model/commentReplies";
-import { CommentRepliesCrudInterface } from "./commentRepliesCrudInterface";
+import { CommentRepliesModel } from "../../business/model/comment_reply_business_model";
+import { CommentRepliesDataModel } from "../model/comment_reply_data_model";
+import { CommentRepliesCrudInterface } from "./comment_reply_crud_interface";
 
 export class CommentReplySQLCrud implements CommentRepliesCrudInterface {
   constructor(private commentRepliesDataModel: CommentRepliesDataModel) {}

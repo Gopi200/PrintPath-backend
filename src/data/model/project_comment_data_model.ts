@@ -2,7 +2,7 @@ import { pool } from "../../util/database";
 import {
   ProjectCommentData,
   ProjectCommentsModel,
-} from "../../business/model/projectComment";
+} from "../../business/model/project_comment_business_model";
 import { OkPacket, RowDataPacket } from "mysql2";
 
 function createProjectCommentsModels(rows: ProjectCommentData[]) {

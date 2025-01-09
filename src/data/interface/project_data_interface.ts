@@ -1,6 +1,6 @@
-import { ProjectModel } from "../../business/model/project";
-import { ProjectDataModel } from "../model/project";
-import { ProjectCrudInterface } from "./projectCrudInterface";
+import { ProjectModel } from "../../business/model/project_business_model";
+import { ProjectDataModel } from "../model/project_data_model";
+import { ProjectCrudInterface } from "./project_crud_interface";
 
 export class ProjectSQLCrud implements ProjectCrudInterface {
   constructor(private projectDataModel: ProjectDataModel) {}

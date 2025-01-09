@@ -1,4 +1,4 @@
-import { ProjectCommentsModel } from "../../business/model/projectComment";
+import { ProjectCommentsModel } from "../../business/model/project_comment_business_model";
 
 export interface ProjectCommentsCrudInterface {
   create(

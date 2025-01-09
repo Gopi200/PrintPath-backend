@@ -2,7 +2,7 @@ import { pool } from "../../util/database";
 import {
   ReplyData,
   CommentRepliesModel,
-} from "../../business/model/commentReplies";
+} from "../../business/model/comment_reply_business_model";
 import { OkPacket, RowDataPacket } from "mysql2";
 
 function createCommentRepliesModels(rows: ReplyData[]) {

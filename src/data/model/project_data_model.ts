@@ -1,5 +1,5 @@
 import { pool } from "../../util/database";
-import { ProjectData, ProjectModel } from "../../business/model/project";
+import { ProjectData, ProjectModel } from "../../business/model/project_business_model";
 import { RowDataPacket } from "mysql2";
 
 function createProjectModel(projectData: ProjectData): ProjectModel {

@@ -1,4 +1,4 @@
-import { TagModel } from "../../business/model/tag";
+import { TagModel } from "../../business/model/tag_business_model";
 
 export interface TagCrudInterface {
   create(): void;

@@ -1,4 +1,4 @@
-import { ProjectModel } from "../../business/model/project";
+import { ProjectModel } from "../../business/model/project_business_model";
 
 export interface ProjectCrudInterface {
   create(): void;
