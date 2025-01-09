@@ -48,7 +48,6 @@ app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
 });
 
 app.get("/question/:question", (req, res) => {
-  console.log("connection made");
   let mysql: crudInterface = new MysqlCrudInterface();
   let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);

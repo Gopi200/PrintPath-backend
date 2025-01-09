@@ -56,19 +56,14 @@ export class SingletonFaq {
     }
 
     public createQuestion(DatabaseRow: businessmodelQuestion.Question[]) {
-        // const question: FaqQuestionData[] = [];
-
-        // question.push();
-
-        // return question;
-        // let returnValue: businessmodelQuestion.Question = new businessmodelQuestion.Question(DatabaseRow.name, DatabaseRow.answer, DatabaseRow.topic, DatabaseRow.name);
         const returnValue: any = [];
-        // returnValue.push(new businessmodelQuestion.Question(DatabaseRow.name, DatabaseRow.answer, DatabaseRow.topic, DatabaseRow.name))
-
+        /*
+        Dit is in een for-loop die maar één keer draait. anders werkt hij niet
+        */
         for (let i = 0; i < DatabaseRow.length; i++) {
             returnValue.push(new businessmodelQuestion.Question(DatabaseRow[i].name, DatabaseRow[i].answer, DatabaseRow[i].topic, DatabaseRow[i].name))
         }
-        return returnValue;
+        return returnValue[0];
 
 
     }
