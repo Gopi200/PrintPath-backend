@@ -1,4 +1,4 @@
-import { UserCredentialsBusinessModel } from "../business/model/user_credentials_business_model";
+import { UserBusinessModel } from "../business/model/user_business_model";
 import { UserCredentailsData } from "./json_objects";
 
 export class UserCredentialSingleton {
@@ -14,16 +14,16 @@ export class UserCredentialSingleton {
         return UserCredentialSingleton.obj;
     }
 
-    public createUserCredential(UserCredentialsDatabaseRow: UserCredentailsData): UserCredentialsBusinessModel {
-        let returnValue: UserCredentialsBusinessModel = new UserCredentialsBusinessModel(UserCredentialsDatabaseRow.username, UserCredentialsDatabaseRow.password);
+    public createUserCredential(UserCredentialsDatabaseRow: UserCredentailsData): UserBusinessModel {
+        let returnValue: UserBusinessModel = new UserBusinessModel(UserCredentialsDatabaseRow.username, UserCredentialsDatabaseRow.email, UserCredentialsDatabaseRow.password);
         return returnValue;
     }
 
-    public createUserCredentials(UserCredentialsDatabaseRows: UserCredentailsData[]): UserCredentialsBusinessModel[] {
-        let returnValueArray: UserCredentialsBusinessModel[] = [];
+    public createUserCredentials(UserCredentialsDatabaseRows: UserCredentailsData[]): UserBusinessModel[] {
+        let returnValueArray: UserBusinessModel[] = [];
 
         for (let i = 0; i < UserCredentialsDatabaseRows.length; i++) {
-            let userCredential: UserCredentialsBusinessModel = new UserCredentialsBusinessModel(UserCredentialsDatabaseRows[i].username, UserCredentialsDatabaseRows[i].password);
+            let userCredential: UserBusinessModel = new UserBusinessModel(UserCredentialsDatabaseRows[i].username, UserCredentialsDatabaseRows[i].email, UserCredentialsDatabaseRows[i].password);
             returnValueArray.push(userCredential);
         }
 

@@ -5,6 +5,7 @@ export interface FooData {
 
 export interface UserCredentailsData {
     username: string;
+    email: string;
     password: string;
 }
 

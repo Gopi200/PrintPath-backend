@@ -41,7 +41,7 @@ app.post("/user/login", (req, res) => {
   const userCrud: UserCrudInterface = new UserCrud();
   const loginService: LoginService = new LoginService(userCrud);
   const loginController: foo.LoginController = new foo.LoginController(loginService);
-  loginController.getUserCredentials(req, res);
+  loginController.checkUserCredentials(req, res);
 });
 
 // TODO: Add comments to all newly made functions.

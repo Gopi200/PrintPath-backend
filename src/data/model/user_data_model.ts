@@ -1,12 +1,14 @@
 import { pool } from "../../util/database";
 import { FieldPacket, RowDataPacket } from "mysql2";
-import { UserCredentialsBusinessModel } from "../../business/model/user_credentials_business_model";
-import { UserCredentailsData } from "../../util/json_objects";
-import { UserCredentialSingleton } from "../../util/user_factory_singleton";
+import { UserBusinessModel } from "../../business/model/user_business_model";
+import { UserCredentailsData as UserData } from "../../util/json_objects";
+import { UserCredentialSingleton as UserSingleton } from "../../util/user_factory_singleton";
 
 
 export class UserDataModel {
-    async createUser(username: string, password: string, email: string, firstName: string, lastName: string, country: string, street: string, houseNumber: string, city: string, postalCode: string): Promise<void> {
+    async createUser(username: string, password: string, email: string, firstName: string, lastName: string, country: string, street: string, houseNumber: string, city: string, postalCode: string): Promise<boolean> {
+        let returnValue: boolean = true;
+
         try {
             // Pool.query() allows multiple queries, the standard Pool.execute() does not.
             // The result is an array of the results of the multiple queries.
@@ -24,43 +26,51 @@ INSERT INTO Password (User_email, salt, password) VALUES (?, ?, ?);
                 ]);
         } catch (error) {
             console.log(error);
-
+            returnValue = false;
         }
+
+        return returnValue;
     }
 
-    public async getUserPassword(user: string): Promise<UserCredentialsBusinessModel | null> {
+    public async getUserPassword(user: string): Promise<UserBusinessModel | null> {
         // TODO: Add error handling for when there is no user.
         // TODO: This line doesn't do anything, remove or integrate.
-        let returnValue: UserCredentialsBusinessModel | null = null;
+        let returnValue: UserBusinessModel | null = null;
 
-        //TODO Split into new functions getUserPasswordUsername and getUserPasswordEmail.
-        return RegExp(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,5})+$/, 'g').exec(user) ? this.getUserPasswordEmail(user)
-            : this.getUserPasswordUsername(user);
+        // TODO: Find another solution that isn't RegEx.
+        if (RegExp(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,5})+$/, 'g').exec(user)) {
+            return this.getUserPasswordEmail(user)
+        } else {
+            return this.getUserPasswordUsername(user);
+        }
     }
 
     // TODO: Below functions have repeating code, see if that can be avoided.
-    public async getUserPasswordUsername(username: string): Promise<UserCredentialsBusinessModel | null> {
-        let returnValue: UserCredentialsBusinessModel | null = null;
+    public async getUserPasswordUsername(username: string): Promise<UserBusinessModel | null> {
+        let returnValue: UserBusinessModel | null = null;
 
         try {
-            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.username, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;", [username]);
-            returnValue = UserCredentialSingleton.initializer().createUserCredential(results[0] as UserCredentailsData);
+            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.email, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;", [username]);
+            let userData: UserData = results[0] as UserData;
+            userData.username = username;
+            returnValue = UserSingleton.initializer().createUserCredential(userData);
         } catch (error) {
-            console.log(error);
+            returnValue = null;
         }
 
-        return returnValue
+        return returnValue;
     }
 
-    public async getUserPasswordEmail(email: string): Promise<UserCredentialsBusinessModel | null> {
-        let returnValue: UserCredentialsBusinessModel | null = null;
+    public async getUserPasswordEmail(email: string): Promise<UserBusinessModel | null> {
+        let returnValue: UserBusinessModel | null = null;
 
         try {
             const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.username, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.email = ?;", [email]);
-            returnValue = UserCredentialSingleton.initializer().createUserCredential(results[0] as UserCredentailsData);
+            let userData: UserData = results[0] as UserData;
+            userData.email = email;
+            returnValue = UserSingleton.initializer().createUserCredential(userData);
         } catch (error) {
-            // TODO: Better error handling so the frontend is aware of the error instead of getting no response.
-            console.log(error);
+            returnValue = null;
         }
 
         return returnValue;
