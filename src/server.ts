@@ -8,8 +8,12 @@ import { CountriesService } from './business/service/countries_service';
 import { CountriesCrud } from './data/interface/countries_crud';
 import { RegisterService } from './business/service/register_service';
 import { RegisterController } from './controllers/register_controller';
+import { CarouselController } from './controllers/carousel_controller';
+import { CarouselBusinessService } from './business/service/carousel_business_service';
+import { CarouselDataInterface } from './data/interface/carousel_data_interface';
+import { CarouselDataModel } from './data/model/carousel_data_model';
 
-const app = express();
+const app = express(); //creates an express application. Exported from express module.
 
 app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
@@ -53,6 +57,14 @@ app.post("/user/register", (req, res) => {
   const registerService: RegisterService = new RegisterService(registerCrud);
   const registerController: RegisterController = new RegisterController(registerService);
   registerController.createUser(req, res);
+});
+
+app.get("/carousel", (req: express.Request, res: express.Response) => {
+  const carouselDataModel: CarouselDataModel = new CarouselDataModel();
+  const carouselDataInterface: CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
+  const carouselBusinessService: CarouselBusinessService = new CarouselBusinessService(carouselDataInterface);
+  const carouselController: CarouselController = new CarouselController(carouselBusinessService);
+  carouselController.getProjects(req, res);
 });
 
 // set port, listen for requests

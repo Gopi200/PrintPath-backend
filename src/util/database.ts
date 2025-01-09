@@ -1,12 +1,13 @@
-import * as mysql2 from 'mysql2';
+import * as mysql2 from "mysql2";
 
 // Create the connection pool. The pool-specific settings are the defaults
 export const pool = mysql2.createPool({
-  host: '',
-  user: '',
-  password: '',
-  database: 'PrintPath',
+  host: process.env.SQLHost,
+  user: process.env.SQLUser,
+  password: process.env.SQLPassword,
+  database: "PrintPath",
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0
+  queueLimit: 0,
+  multipleStatements: true
 });
