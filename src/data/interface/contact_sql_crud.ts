@@ -1,11 +1,11 @@
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
-import { ContactDataModel } from "../models/contact_data_model";
+import { ContactDataModel } from "../model/contact_data_model";
 import { ContactCrudInterface } from "./contact_crud_interface";
 
 export class ContactSQLCrud implements ContactCrudInterface {
     constructor(
         private contactDataModel: ContactDataModel
-    ) {}
+    ) { }
 
     create(
         name: string,
