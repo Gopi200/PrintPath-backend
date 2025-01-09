@@ -2,7 +2,7 @@ import { pool } from "../../util/database";
 import { RowDataPacket } from "mysql2";
 import { businessmodel } from "../../business/model/Foo";
 import { SingletonFoo } from "../../util/SingletonFoo";
-import { FooData } from "../../util/JSONObjects";
+import { FooData } from "../../util/json_objects";
 import { Bar } from "./Bar";
 
 export namespace mysqlData {
@@ -29,15 +29,15 @@ export namespace mysqlData {
         }
 
 
-        public async getFoos(): Promise<businessmodel.Foo[] | null > {
+        public async getFoos(): Promise<businessmodel.Foo[] | null> {
 
             let returnValueArray: businessmodel.Foo[] | null = null;
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>
-                ("SELECT * FROM `Foo`");
+                    ("SELECT * FROM `Foo`");
                 returnValueArray = SingletonFoo.initializer().createFoos(results as FooData[]);
-            } catch(error) {
+            } catch (error) {
 
             }
             return returnValueArray;

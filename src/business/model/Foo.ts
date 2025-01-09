@@ -1,10 +1,10 @@
-import { FooData } from "../../util/JSONObjects";
+import { FooData } from "../../util/json_objects";
 
 export namespace businessmodel {
-    export class Foo{
+    export class Foo {
 
-        constructor(private id:string,
-            private description:string) {
+        constructor(private id: string,
+            private description: string) {
         }
     }
 }

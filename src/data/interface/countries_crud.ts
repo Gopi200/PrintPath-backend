@@ -1,6 +1,6 @@
 import { CountryNameBusinessModel } from "../../business/model/country_name_business_model";
 import { CountriesDataModel } from "../model/countries_data_model";
-import { CountriesCrudInterface } from "./crudInterface"
+import { CountriesCrudInterface } from "./crud_interface"
 
 export class CountriesCrud implements CountriesCrudInterface {
     private countriesDataModel!: CountriesDataModel;

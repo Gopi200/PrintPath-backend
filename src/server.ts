@@ -2,11 +2,10 @@ import express from 'express';
 import { LoginService } from './business/service/login_service'
 import * as foo from './controllers/login_controller';
 import { UserCrud } from './data/interface/user_crud';
-import { CountriesCrudInterface, UserCrudInterface } from './data/interface/crudInterface';
+import { CountriesCrudInterface, UserCrudInterface } from './data/interface/crud_interface';
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_service';
 import { CountriesCrud } from './data/interface/countries_crud';
-import { RegisterCrud } from './data/interface/register_crud';
 import { RegisterService } from './business/service/register_service';
 import { RegisterController } from './controllers/register_controller';
 
@@ -50,7 +49,7 @@ app.get("/countries", (req, res) => {
 });
 
 app.post("/user/register", (req, res) => {
-  const registerCrud: RegisterCrud = new RegisterCrud();
+  const registerCrud: UserCrudInterface = new UserCrud();
   const registerService: RegisterService = new RegisterService(registerCrud);
   const registerController: RegisterController = new RegisterController(registerService);
   registerController.createUser(req, res);

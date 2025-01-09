@@ -2,7 +2,7 @@ import { pool } from "../../util/database";
 import { FieldPacket, RowDataPacket } from "mysql2";
 import { CountryNameBusinessModel } from "../../business/model/country_name_business_model"
 import { CountryFactorySingleton } from "../../util/country_factory_singleton";
-import { CountryName } from "../../util/JSONObjects";
+import { CountryName } from "../../util/json_objects";
 
 export class CountriesDataModel {
     public async getCountryNames(): Promise<CountryNameBusinessModel[] | null> {

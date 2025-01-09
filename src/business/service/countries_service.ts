@@ -1,4 +1,4 @@
-import { CountriesCrudInterface } from "../../data/interface/crudInterface";
+import { CountriesCrudInterface } from "../../data/interface/crud_interface";
 import { CountryNameBusinessModel } from "../model/country_name_business_model";
 
 export class CountriesService {

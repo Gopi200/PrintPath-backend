@@ -1,5 +1,5 @@
 import { CountryNameBusinessModel } from "../business/model/country_name_business_model";
-import { CountryName } from "./JSONObjects";
+import { CountryName } from "./json_objects";
 
 export class CountryFactorySingleton {
     private static obj: CountryFactorySingleton | null = null;

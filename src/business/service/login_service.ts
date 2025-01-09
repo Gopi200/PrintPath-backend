@@ -1,4 +1,4 @@
-import { UserCrudInterface } from "../../data/interface/crudInterface";
+import { UserCrudInterface } from "../../data/interface/crud_interface";
 import { UserCredentialsBusinessModel } from "../model/user_credentials_business_model";
 
 export class LoginService {
