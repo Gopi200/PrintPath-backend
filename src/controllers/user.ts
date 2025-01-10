@@ -41,9 +41,6 @@ export class UserController {
     public async createUser(req: express.Request, res: express.Response): Promise<void> {
         // TODO: Here you can catch errors that happened in the lower function calls. Based on the catched error message, we can decide what to give to the client.
 
-        // TODO: Make funtion.
-        let password = bcrypt.hashSync(req.body.password, 10);
-
         let succes: boolean = await this.userService.createUser(req.body as UserData);
         if (succes) {
             // TODO: Currently copied from logincontroller.

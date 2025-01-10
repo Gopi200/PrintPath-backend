@@ -1,3 +1,4 @@
+import * as bcrypt from 'bcryptjs';
 import { pool } from "../../util/database";
 import { FieldPacket, RowDataPacket } from "mysql2";
 import { UserBusinessModel } from "../../business/model/user";
@@ -14,6 +15,7 @@ export class UserDataModel {
 
     async createUser(userData: UserData): Promise<boolean> {
         let returnValue: boolean = true;
+        const password = bcrypt.hashSync(userData.password, 10);
 
         try {
             // Pool.query() allows multiple queries, the standard Pool.execute() does not.
@@ -28,7 +30,7 @@ INSERT INTO Password (User_email, salt, password) VALUES (?, ?, ?);
                 [
                     userData.country, "", userData.street, userData.houseNumber, userData.city, userData.postalCode,
                     userData.username, userData.email, userData.firstName, userData.lastName, userData.houseNumber, userData.postalCode,
-                    userData.email, "", userData.password // TODO: Needs salt/hash.
+                    userData.email, "", password
                 ]);
         } catch (error) {
             console.log(error);
