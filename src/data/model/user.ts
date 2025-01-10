@@ -13,6 +13,15 @@ export class UserDataModel {
         this.users = [];
     }
 
+    private cacheUser(userData: UserData): void {
+        for (let i = 0; i < this.users.length; i++) {
+            if (this.users[i].getEmail() == userData.email) {
+                return;
+            }
+        }
+        this.users.push(UserSingleton.initializer().createUserBusinessModel(userData));
+    }
+
     async createUser(userData: UserData): Promise<boolean> {
         let returnValue: boolean = true;
         const password = bcrypt.hashSync(userData.password, 10);
@@ -32,6 +41,8 @@ INSERT INTO Password (User_email, salt, password) VALUES (?, ?, ?);
                     userData.username, userData.email, userData.firstName, userData.lastName, userData.houseNumber, userData.postalCode,
                     userData.email, "", password
                 ]);
+
+            this.cacheUser(userData);
         } catch (error) {
             console.log(error);
             returnValue = false;
@@ -58,10 +69,13 @@ INSERT INTO Password (User_email, salt, password) VALUES (?, ?, ?);
         let returnValue: UserBusinessModel | null = null;
 
         try {
-            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.email, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;", [username]);
+            // TODO: Get more data out of the query.
+            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;", [username]);
             let userData: UserData = results[0] as UserData;
-            userData.username = username;
-            returnValue = UserSingleton.initializer().createUserCredential(userData);
+            // TODO: Optimize below.
+            this.cacheUser(userData);
+            console.log(this.users);
+            returnValue = UserSingleton.initializer().createUserBusinessModel(userData);
         } catch (error) {
             returnValue = null;
         }
@@ -73,10 +87,13 @@ INSERT INTO Password (User_email, salt, password) VALUES (?, ?, ?);
         let returnValue: UserBusinessModel | null = null;
 
         try {
-            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.username, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.email = ?;", [email]);
+            // TODO: Get more data out of the query.
+            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.email = ?;", [email]);
             let userData: UserData = results[0] as UserData;
-            userData.email = email;
-            returnValue = UserSingleton.initializer().createUserCredential(userData);
+            // TODO: Optimize below.
+            this.cacheUser(userData);
+            console.log(this.users);
+            returnValue = UserSingleton.initializer().createUserBusinessModel(userData);
         } catch (error) {
             returnValue = null;
         }
