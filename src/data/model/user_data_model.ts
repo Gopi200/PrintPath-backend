@@ -6,6 +6,12 @@ import { UserCredentialSingleton as UserSingleton } from "../../util/user_factor
 
 
 export class UserDataModel {
+    users: UserBusinessModel[];
+
+    constructor() {
+        this.users = [];
+    }
+
     async createUser(username: string, password: string, email: string, firstName: string, lastName: string, country: string, street: string, houseNumber: string, city: string, postalCode: string): Promise<boolean> {
         let returnValue: boolean = true;
 
