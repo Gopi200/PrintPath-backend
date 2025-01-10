@@ -6,12 +6,10 @@ import { UserCrudInterface } from '../data/interface/crud_interface';
 import { UserCrud } from '../data/interface/user';
 import { UserService } from '../business/service/user';
 import { IncomingHttpHeaders } from 'http';
-import { LoggedInUser } from '../util/json_objects'
+import { LoggedInUser, UserData } from '../util/json_objects'
 
 export class UserController {
     static obj: UserController | null;
-    // TODO: Currently these are two hashmaps with the same data. Which means we have the data stored twice.
-    // There's a definite better way to do this. Probably just an array of JSON objects which we iterate through.
     private loggedInUsers: Array<LoggedInUser>;
 
     private constructor(private userService: UserService) {
@@ -41,14 +39,12 @@ export class UserController {
     }
 
     public async createUser(req: express.Request, res: express.Response): Promise<void> {
-        // TODO: You can make a class out of the request body.
         // TODO: Here you can catch errors that happened in the lower function calls. Based on the catched error message, we can decide what to give to the client.
 
         // TODO: Make funtion.
         let password = bcrypt.hashSync(req.body.password, 10);
-        console.log(password);
 
-        let succes: boolean = await this.userService.createUser(req.body.username, password, req.body.email, req.body.firstName, req.body.lastName, req.body.country, req.body.street, req.body.houseNumber, req.body.city, req.body.postalCode);
+        let succes: boolean = await this.userService.createUser(req.body as UserData);
         if (succes) {
             // TODO: Currently copied from logincontroller.
             // TODO: Make function and actually save it in the factorysingleton along with the UserBusinessModel.
@@ -81,8 +77,7 @@ export class UserController {
                     // TODO: Make function and actually save it in the factorysingleton along with the UserBusinessModel.
                     // TODO: Change name of authToken on frontend to autherizationToken.
                     const authorizationToken = jwt.sign(userCredentials.getUsername()!, process.env.AuthPrivateKey as string); // TODO: Check for remember me.
-                    const email: string = userCredentials.getEmail()!;
-                    this.loggedInUsers.push({ authorizationToken, email });
+                    this.loggedInUsers.push({ authorizationToken, email: userCredentials.getEmail()! });
                     console.log(`AuthToken: ${authorizationToken}`);
 
                     if (RegExp(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,5})+$/, 'g').exec(req.body.user)) {

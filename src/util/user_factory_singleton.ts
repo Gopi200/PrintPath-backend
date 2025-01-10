@@ -1,5 +1,5 @@
 import { UserBusinessModel } from "../business/model/user";
-import { UserCredentailsData } from "./json_objects";
+import { UserData } from "./json_objects";
 
 export class UserCredentialSingleton {
 
@@ -14,12 +14,12 @@ export class UserCredentialSingleton {
         return UserCredentialSingleton.obj;
     }
 
-    public createUserCredential(UserCredentialsDatabaseRow: UserCredentailsData): UserBusinessModel {
+    public createUserCredential(UserCredentialsDatabaseRow: UserData): UserBusinessModel {
         let returnValue: UserBusinessModel = new UserBusinessModel(UserCredentialsDatabaseRow.username, UserCredentialsDatabaseRow.email, UserCredentialsDatabaseRow.password);
         return returnValue;
     }
 
-    public createUserCredentials(UserCredentialsDatabaseRows: UserCredentailsData[]): UserBusinessModel[] {
+    public createUserCredentials(UserCredentialsDatabaseRows: UserData[]): UserBusinessModel[] {
         let returnValueArray: UserBusinessModel[] = [];
 
         for (let i = 0; i < UserCredentialsDatabaseRows.length; i++) {

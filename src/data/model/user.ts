@@ -1,7 +1,7 @@
 import { pool } from "../../util/database";
 import { FieldPacket, RowDataPacket } from "mysql2";
 import { UserBusinessModel } from "../../business/model/user";
-import { UserCredentailsData as UserData } from "../../util/json_objects";
+import { UserData as UserData } from "../../util/json_objects";
 import { UserCredentialSingleton as UserSingleton } from "../../util/user_factory_singleton";
 
 
@@ -12,23 +12,23 @@ export class UserDataModel {
         this.users = [];
     }
 
-    async createUser(username: string, password: string, email: string, firstName: string, lastName: string, country: string, street: string, houseNumber: string, city: string, postalCode: string): Promise<boolean> {
+    async createUser(userData: UserData): Promise<boolean> {
         let returnValue: boolean = true;
 
         try {
             // Pool.query() allows multiple queries, the standard Pool.execute() does not.
             // The result is an array of the results of the multiple queries.
             const [results, _field]: [RowDataPacket[][], FieldPacket[]] = await pool.promise().query<RowDataPacket[][]>(
-                // SELECT 1 could also be SELECT *, but is an optimization for older databases.
+                // TODO: See if you can leave out fields that aren't being passed data.
                 `
 INSERT INTO Address (Country_abbreviation, countrySpecification, street, houseNumber, city, postalCode) VALUES ((SELECT abbreviation FROM Country WHERE name = ?), ?, ?, ?, ?, ?);
 INSERT INTO User (username, email, firstName, lastName, shippingHouseNumber, shippingPostalCode) VALUES (?, ?, ?, ?, ?, ?);
 INSERT INTO Password (User_email, salt, password) VALUES (?, ?, ?);
 `,
                 [
-                    country, "", street, houseNumber, city, postalCode,
-                    username, email, firstName, lastName, houseNumber, postalCode,
-                    email, "", password // TODO: Needs salt/hash.
+                    userData.country, "", userData.street, userData.houseNumber, userData.city, userData.postalCode,
+                    userData.username, userData.email, userData.firstName, userData.lastName, userData.houseNumber, userData.postalCode,
+                    userData.email, "", userData.password // TODO: Needs salt/hash.
                 ]);
         } catch (error) {
             console.log(error);
@@ -51,7 +51,7 @@ INSERT INTO Password (User_email, salt, password) VALUES (?, ?, ?);
         }
     }
 
-    // TODO: Below functions have repeating code, see if that can be avoided.
+    // TODO: Below functions have repeating code, see how much that can be avoided.
     public async getUserPasswordUsername(username: string): Promise<UserBusinessModel | null> {
         let returnValue: UserBusinessModel | null = null;
 

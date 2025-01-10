@@ -1,4 +1,5 @@
 import { UserBusinessModel } from "../../business/model/user";
+import { UserData } from "../../util/json_objects";
 import { UserDataModel } from "../model/user";
 import { UserCrudInterface } from "./crud_interface";
 
@@ -10,8 +11,8 @@ export class UserCrud implements UserCrudInterface {
         this.userDataModel = new UserDataModel();
     }
 
-    async createUser(username: string, password: string, email: string, firstName: string, lastName: string, country: string, street: string, houseNumber: string, city: string, postalCode: string): Promise<boolean> {
-        const succes: boolean = await this.userDataModel.createUser(username, password, email, firstName, lastName, country, street, houseNumber, city, postalCode);
+    async createUser(userData: UserData): Promise<boolean> {
+        const succes: boolean = await this.userDataModel.createUser(userData);
 
         // TODO: User still needs to be made and stored as a businessmodel.
         return succes;

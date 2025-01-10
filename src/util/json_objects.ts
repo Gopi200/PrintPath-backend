@@ -3,10 +3,17 @@ export interface FooData {
     description: string;
 }
 
-export interface UserCredentailsData {
+export interface UserData {
     username: string;
     email: string;
     password: string;
+    firstName: string;
+    lastName: string;
+    country: string;
+    city: string;
+    street: string;
+    houseNumber: string;
+    postalCode: string;
 }
 
 export interface CountryName {
