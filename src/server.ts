@@ -7,7 +7,8 @@ import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
 import { CarouselDataModel } from './data/model/carousel_data_model';
-import { UserController } from './controllers/user_controller';
+import { UserController } from './controllers/user';
+import { PrivateController } from './controllers/private';
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -46,6 +47,10 @@ app.get("/countries", (req, res) => {
 
 app.post("/user/register", (req, res) => {
   UserController.initializer().createUser(req, res);
+});
+
+app.get("/private-resource", (req, res) => {
+  PrivateController.initializer().getPrivateResource(req, res);
 });
 
 app.get("/carousel", (req: express.Request, res: express.Response) => {

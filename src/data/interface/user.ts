@@ -1,5 +1,5 @@
 import { UserBusinessModel } from "../../business/model/user";
-import { UserDataModel } from "../model/user_data_model";
+import { UserDataModel } from "../model/user";
 import { UserCrudInterface } from "./crud_interface";
 
 // export class LoginDataModelCRUD implements crudInterface {
