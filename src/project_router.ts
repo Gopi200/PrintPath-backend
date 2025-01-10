@@ -63,20 +63,20 @@ projectRouter.post("/comment", (req: express.Request) => {
   ).placeComment(req);
 });
 
-projectRouter.patch("/comment", async (req, res) => {
+projectRouter.patch("/comment", (req) => {
   new ProjectCommentController(
     new ProjectCommentBusinessService(
       new ProjectCommentSQLCrud(new ProjectCommentDataModel())
     )
-  ).editComment(req, res);
+  ).editComment(req);
 });
 
-projectRouter.delete("/comment", async (req, res) => {
+projectRouter.delete("/comment", (req) => {
   new ProjectCommentController(
     new ProjectCommentBusinessService(
       new ProjectCommentSQLCrud(new ProjectCommentDataModel())
     )
-  ).removeComment(req, res);
+  ).removeComment(req);
 });
 
 projectRouter.get("/replies", (req: express.Request, res: express.Response) => {
@@ -95,20 +95,20 @@ projectRouter.post("/reply", (req: express.Request) => {
   ).placeReply(req);
 });
 
-projectRouter.patch("/reply", (req, res) => {
+projectRouter.patch("/reply", (req) => {
   new CommentReplyController(
     new CommentReplyBusinessService(
       new CommentReplySQLCrud(new CommentRepliesDataModel())
     )
-  ).editReply(req, res);
+  ).editReply(req);
 });
 
-projectRouter.delete("/reply", (req, res) => {
+projectRouter.delete("/reply", (req) => {
   new CommentReplyController(
     new CommentReplyBusinessService(
       new CommentReplySQLCrud(new CommentRepliesDataModel())
     )
-  ).removeReply(req, res);
+  ).removeReply(req);
 });
 
 projectRouter.get("/tags", (req: express.Request, res: express.Response) => {

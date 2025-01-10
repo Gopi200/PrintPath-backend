@@ -72,7 +72,12 @@ export class CommentReplyController {
     );
   }
 
-  async editReply(req: Request, res: Response) {
+  /**
+   * Handles a request for editing a reply
+   * @author Robin Walthuis
+   * @param req The express request object
+   */
+  async editReply(req: Request): Promise<void> {
     const authToken: string = req.body.authToken;
     //TODONTS Check who the authToken belongs to
     const User_email: string = authToken;
@@ -83,13 +88,15 @@ export class CommentReplyController {
     );
   }
 
-  async removeReply(req: Request, res: Response) {
+  /**
+   * Handles a request to remove a reply
+   * @author Robin Walthuis
+   * @param req The express request object
+   */
+  async removeReply(req: Request): Promise<void> {
     const authToken: string = req.body.authToken;
     //TODONTS Check who the authToken belongs to
     const User_email: string = authToken;
-    this.commentReplyBusinessService.removeReply(
-      User_email,
-      req.body.sentAt
-    );
+    this.commentReplyBusinessService.removeReply(User_email, req.body.sentAt);
   }
 }

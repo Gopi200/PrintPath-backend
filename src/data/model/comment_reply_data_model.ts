@@ -118,12 +118,15 @@ LIMIT ? OFFSET ?;
       );
   }
 
-  public async editReply(
-    User_email: string,
-    sentAt: string,
-    content: string
-  ): Promise<void> {
-    pool
+  /**
+   * Edits a reply in the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the reply was originally sent
+   * @param content The new content of the reply
+   */
+  public editReply(User_email: string, sentAt: string, content: string): void {
+    void pool
       .promise()
       .execute<OkPacket>(
         "UPDATE PrintPath.ProjectReply SET ProjectReply.content = ? WHERE ProjectReply.User_email = ? AND ProjectReply.sentAt = FROM_UNIXTIME(?);",
@@ -131,11 +134,14 @@ LIMIT ? OFFSET ?;
       );
   }
 
-  public async removeReply(
-    User_email: string,
-    sentAt: string
-  ): Promise<void> {
-    pool
+  /**
+   * Removes a reply in the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the reply was originally sent
+   */
+  public removeReply(User_email: string, sentAt: string): void {
+    void pool
       .promise()
       .execute<OkPacket>(
         "DELETE FROM PrintPath.ProjectReply WHERE ProjectReply.User_email = ? AND ProjectReply.sentAt = FROM_UNIXTIME(?);",

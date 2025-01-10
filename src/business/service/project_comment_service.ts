@@ -53,11 +53,28 @@ export class ProjectCommentBusinessService {
     );
   }
 
-  public editComment(User_email: string, sentAt: string, content: string) {
-    return this.projectCommentSQLCrud.update(User_email, sentAt, content);
+  /**
+   * Edits a comment on this project
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the comment was originally sent
+   * @param content The new content of the comment
+   */
+  public editComment(
+    User_email: string,
+    sentAt: string,
+    content: string
+  ): void {
+    this.projectCommentSQLCrud.update(User_email, sentAt, content);
   }
 
-  public removeComment(User_email: string, sentAt: string) {
-    return this.projectCommentSQLCrud.delete(User_email, sentAt);
+  /**
+   * Removes a comment on this project
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the comment was originally sent
+   */
+  public removeComment(User_email: string, sentAt: string): void {
+    this.projectCommentSQLCrud.delete(User_email, sentAt);
   }
 }

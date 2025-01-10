@@ -54,11 +54,24 @@ export class CommentReplyBusinessService {
     );
   }
 
-  public editReply(User_email: string, sentAt: string, content: string) {
-    return this.commentReplySQLCrud.update(User_email, sentAt, content);
+  /**
+   * Edits a reply on a comment
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the reply was originally sent
+   * @param content The new content of the reply
+   */
+  public editReply(User_email: string, sentAt: string, content: string): void {
+    this.commentReplySQLCrud.update(User_email, sentAt, content);
   }
 
+  /**
+   * Removes a reply on a comment
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the reply was originally sent
+   */
   public removeReply(User_email: string, sentAt: string) {
-    return this.commentReplySQLCrud.delete(User_email, sentAt);
+    this.commentReplySQLCrud.delete(User_email, sentAt);
   }
 }

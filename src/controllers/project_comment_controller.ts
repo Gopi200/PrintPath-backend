@@ -72,7 +72,12 @@ export class ProjectCommentController {
     );
   }
 
-  async editComment(req: Request, res: Response) {
+  /**
+   * Handles a request to edit a comment
+   * @author Robin Walthuis
+   * @param req The express request object
+   */
+  async editComment(req: Request): Promise<void> {
     const authToken: string = req.body.authToken;
     //TODONTS Check who the authToken belongs to
     const User_email: string = authToken;
@@ -83,7 +88,12 @@ export class ProjectCommentController {
     );
   }
 
-  async removeComment(req: Request, res: Response) {
+  /**
+   * Handles a request to delete a comment
+   * @author Robin Walthuis
+   * @param req The express request object
+   */
+  async removeComment(req: Request): Promise<void> {
     const authToken: string = req.body.authToken;
     //TODONTS Check who the authToken belongs to
     const User_email: string = authToken;

@@ -168,12 +168,19 @@ LIMIT ? OFFSET ?;
       );
   }
 
-  public async editComment(
+  /**
+   * Edits a comment in the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the comment was originally sent
+   * @param content The new content of the comment
+   */
+  public editComment(
     User_email: string,
     sentAt: string,
     content: string
-  ): Promise<void> {
-    pool
+  ): void {
+    void pool
       .promise()
       .execute<OkPacket>(
         "UPDATE PrintPath.ProjectComment SET ProjectComment.content = ? WHERE ProjectComment.User_email = ? AND ProjectComment.sentAt = FROM_UNIXTIME(?);",
@@ -181,11 +188,14 @@ LIMIT ? OFFSET ?;
       );
   }
 
-  public async removeComment(
-    User_email: string,
-    sentAt: string
-  ): Promise<void> {
-    pool
+  /**
+   * Removes a comment in the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the comment was originally sent
+   */
+  public removeComment(User_email: string, sentAt: string): void {
+    void pool
       .promise()
       .execute<OkPacket>(
         "DELETE FROM PrintPath.ProjectComment WHERE ProjectComment.User_email = ? AND ProjectComment.sentAt = FROM_UNIXTIME(?);",
