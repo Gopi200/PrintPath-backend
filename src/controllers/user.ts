@@ -5,11 +5,17 @@ import { UserBusinessModel } from '../business/model/user';
 import { UserCrudInterface } from '../data/interface/crud_interface';
 import { UserCrud } from '../data/interface/user';
 import { UserService } from '../business/service/user';
+import { IncomingHttpHeaders } from 'http';
+import { LoggedInUser } from '../util/json_objects'
 
 export class UserController {
     static obj: UserController | null;
+    // TODO: Currently these are two hashmaps with the same data. Which means we have the data stored twice.
+    // There's a definite better way to do this. Probably just an array of JSON objects which we iterate through.
+    private loggedInUsers: Array<LoggedInUser>;
 
     private constructor(private userService: UserService) {
+        this.loggedInUsers = [];
     }
 
     public static initializer(): UserController {
@@ -22,8 +28,16 @@ export class UserController {
         return UserController.obj;
     }
 
-    public async checkAuth(): Promise<boolean> {
-
+    public checkAuthorization(requestHeaders: IncomingHttpHeaders): boolean {
+        if (requestHeaders.authorization == undefined) {
+            return false;
+        }
+        for (let i = 0; i < this.loggedInUsers.length; i++) {
+            if (this.loggedInUsers[i].authorizationToken as string == requestHeaders.authorization!) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public async createUser(req: express.Request, res: express.Response): Promise<void> {
@@ -38,10 +52,12 @@ export class UserController {
         if (succes) {
             // TODO: Currently copied from logincontroller.
             // TODO: Make function and actually save it in the factorysingleton along with the UserBusinessModel.
-            const authToken = jwt.sign(req.body.username!, process.env.AuthPrivateKey as string); // TODO: Check for remember me.
+            const authorizationToken: string = jwt.sign(req.body.username as string, process.env.AuthPrivateKey as string); // TODO: Check for remember me.
+            const email: string = req.body.email!;
+            this.loggedInUsers.push({ authorizationToken, email });
 
             // TODO: Why are we sending this back and not just grabbing it from the frontend?
-            res.status(201).json(JSON.stringify({ "authToken": authToken, "email": req.body.email })); // TODO: Check for the best HTTP code.
+            res.status(201).json(JSON.stringify({ "authToken": authorizationToken, "email": req.body.email })); // TODO: Check for the best HTTP code.
         } else {
             res.status(400).send("Can't create user.")
         }
@@ -63,12 +79,16 @@ export class UserController {
                 if (bcrypt.compareSync(req.body.password, saltedAndHashedPassword)) {
                     console.log(JSON.stringify(userCredentials)); // TODO: Remove line.
                     // TODO: Make function and actually save it in the factorysingleton along with the UserBusinessModel.
-                    const authToken = jwt.sign(userCredentials.getUsername()!, process.env.AuthPrivateKey as string); // TODO: Check for remember me.
+                    // TODO: Change name of authToken on frontend to autherizationToken.
+                    const authorizationToken = jwt.sign(userCredentials.getUsername()!, process.env.AuthPrivateKey as string); // TODO: Check for remember me.
+                    const email: string = userCredentials.getEmail()!;
+                    this.loggedInUsers.push({ authorizationToken, email });
+                    console.log(`AuthToken: ${authorizationToken}`);
 
                     if (RegExp(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,5})+$/, 'g').exec(req.body.user)) {
-                        res.status(201).json({ "authToken": authToken, "username": userCredentials.getUsername() }); // TODO: Check for the best HTTP code.
+                        res.status(201).json({ "authToken": authorizationToken, "username": userCredentials.getUsername() }); // TODO: Check for the best HTTP code.
                     } else {
-                        res.status(201).json({ "authToken": authToken, "email": userCredentials.getEmail() }); // TODO: Check for the best HTTP code.
+                        res.status(201).json({ "authToken": authorizationToken, "email": userCredentials.getEmail() }); // TODO: Check for the best HTTP code.
                     }
                 } else {
                     res.status(404).send("Password is incorrect."); // TODO: Check for the best HTTP code.
