@@ -3,12 +3,11 @@ import { CountriesCrudInterface, UserCrudInterface } from './data/interface/crud
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_service';
 import { CountriesCrud } from './data/interface/countries_crud';
-import { RegisterController } from './controllers/register_controller';
 import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
 import { CarouselDataModel } from './data/model/carousel_data_model';
-import { LoginController } from './controllers/login_controller';
+import { UserController } from './controllers/user_controller';
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -34,7 +33,7 @@ app.get("/", (req, res) => {
 });
 
 app.post("/user/login", (req, res) => {
-  LoginController.initializer().checkUserCredentials(req, res);
+  UserController.initializer().checkUserCredentials(req, res);
 });
 
 // TODO: Add comments to all newly made functions.
@@ -46,7 +45,7 @@ app.get("/countries", (req, res) => {
 });
 
 app.post("/user/register", (req, res) => {
-  RegisterController.initializer().createUser(req, res);
+  UserController.initializer().createUser(req, res);
 });
 
 app.get("/carousel", (req: express.Request, res: express.Response) => {
