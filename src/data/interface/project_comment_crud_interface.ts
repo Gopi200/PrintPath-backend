@@ -1,10 +1,13 @@
 import { ProjectCommentsModel } from "../../business/model/project_comment_business_model";
 
+/**
+ * @author Robin Walthuis
+ */
 export interface ProjectCommentsCrudInterface {
   create(
     User_email: string,
     content: string,
-    Project_User_email: string,
+    Project_username: string,
     Project_createdAt: number
   ): void;
   read(

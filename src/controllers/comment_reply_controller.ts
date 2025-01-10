@@ -1,12 +1,27 @@
 import { Request, Response } from "express";
-import { CommentReplyBusinessService } from "../business/service/commentReply";
+import { CommentReplyBusinessService } from "../business/service/comment_reply_service";
 
+/**
+ * The comment reply controller class
+ * @author Robin Walthuis
+ */
 export class CommentReplyController {
+  /**
+   * Creates an object of the comment reply controller class
+   * @author Robin Walthuis
+   * @param commentReplyBusinessService A comment reply business service object
+   */
   constructor(
     private commentReplyBusinessService: CommentReplyBusinessService
   ) {}
 
-  async getCommentReplies(req: Request, res: Response) {
+  /**
+   * Takes a request for comment replies and sends the result back
+   * @author Robin Walthuis
+   * @param req The express request object
+   * @param res The express response object
+   */
+  async getCommentReplies(req: Request, res: Response): Promise<void> {
     if (req.query.User_email !== undefined && req.query.sentAt !== undefined) {
       let limit = req.query.LIMIT;
       let offset = req.query.OFFSET;
@@ -34,15 +49,26 @@ export class CommentReplyController {
     }
   }
 
-  async placeReply(req: Request, res: Response) {
-    const authToken = req.body.authToken;
+  /**
+   * Takes a request for creating a reply
+   * @author Robin Walthuis
+   * @param req The express request object
+   */
+  placeReply(req: Request): void {
+    const requestBody = req.body as {
+      authToken: string;
+      content: string;
+      Comment_User_email: string;
+      Comment_sentAt: string;
+    };
+    const authToken: string = requestBody.authToken;
     //TODONTS Check who the authToken belongs to
     const User_email = authToken;
     this.commentReplyBusinessService.placeReply(
       User_email,
-      req.body.content,
-      req.body.Comment_User_email,
-      +req.body.Comment_sentAt
+      requestBody.content,
+      requestBody.Comment_User_email,
+      +requestBody.Comment_sentAt
     );
   }
 }

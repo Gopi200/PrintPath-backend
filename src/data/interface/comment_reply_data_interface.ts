@@ -2,6 +2,9 @@ import { CommentRepliesModel } from "../../business/model/comment_reply_business
 import { CommentRepliesDataModel } from "../model/comment_reply_data_model";
 import { CommentRepliesCrudInterface } from "./comment_reply_crud_interface";
 
+/**
+ * @author Robin Walthuis
+ */
 export class CommentReplySQLCrud implements CommentRepliesCrudInterface {
   constructor(private commentRepliesDataModel: CommentRepliesDataModel) {}
 

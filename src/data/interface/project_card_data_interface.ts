@@ -2,6 +2,9 @@ import { ProjectCardModel } from "../../business/model/project_card_business_mod
 import { ProjectCardDataModel } from "../model/project_card_data_model";
 import { ProjectCardCrudInterface } from "./project_card_crud_interface";
 
+/**
+ * @author Robin Walthuis
+ */
 export class ProjectCardSQLCrud implements ProjectCardCrudInterface {
   constructor(private projectDataModel: ProjectCardDataModel) {}
 

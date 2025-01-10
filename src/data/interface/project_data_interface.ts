@@ -2,6 +2,9 @@ import { ProjectModel } from "../../business/model/project_business_model";
 import { ProjectDataModel } from "../model/project_data_model";
 import { ProjectCrudInterface } from "./project_crud_interface";
 
+/**
+ * @author Robin Walthuis
+ */
 export class ProjectSQLCrud implements ProjectCrudInterface {
   constructor(private projectDataModel: ProjectDataModel) {}
 

@@ -5,10 +5,18 @@ import {
 } from "../../business/model/project_card_business_model";
 import { RowDataPacket } from "mysql2";
 
+/**
+ * Creates a project card business model object from project cards data
+ * @author Robin Walthuis
+ * @param projectCardData The data of the project cards and the amount
+ * @returns A project card business model
+ */
 function createProjectCardModel(
   projectCardData: ProjectCardsData
 ): ProjectCardModel {
-  if (projectCardData.projectData === null) {projectCardData.projectData = []}
+  if (projectCardData.projectData === null) {
+    projectCardData.projectData = [];
+  }
   projectCardData.projectData.map((projectData) => {
     projectData.raised = +projectData.raised;
     projectData.tiers = +projectData.tiers;
@@ -21,6 +29,16 @@ function createProjectCardModel(
   );
 }
 
+/**
+ * Creates the filters for the where clause in the database query
+ * @author Robin Walthuis
+ * @param offset The offset of project cards in the database
+ * @param name The name of the project that is being filtered for
+ * @param username The username of the user that is being filtered for
+ * @param finished Whether or not the finished filter is enabled
+ * @param tags The tags that are being filtered for
+ * @returns An array with the filters formatted for the database query and the parameters that should be added to it
+ */
 function createFilters(
   offset: string,
   name: string,
@@ -28,8 +46,8 @@ function createFilters(
   finished: boolean,
   tags: string[]
 ): [string, string[]] {
-  let filters: Array<string> = [];
-  let params: Array<string> = [offset];
+  const filters: Array<string> = [];
+  const params: Array<string> = [offset];
   if (name !== "") {
     filters.push("Project.name = ?");
     params.push(name);
@@ -39,9 +57,13 @@ function createFilters(
     params.push(username);
   }
   if (finished) {
-    filters.push(`UNIX_TIMESTAMP(Project.deadline) < ${Math.floor(Date.now()/1000)}`);
+    filters.push(
+      `UNIX_TIMESTAMP(Project.deadline) < ${Math.floor(Date.now() / 1000)}`
+    );
   } else {
-    filters.push(`UNIX_TIMESTAMP(Project.deadline) > ${Math.floor(Date.now()/1000)}`);
+    filters.push(
+      `UNIX_TIMESTAMP(Project.deadline) > ${Math.floor(Date.now() / 1000)}`
+    );
   }
   tags.forEach((tag) => {
     if (tag !== "") {
@@ -58,7 +80,21 @@ function createFilters(
   return [filters.join(" AND "), params];
 }
 
+/**
+ * The project card data model class
+ * @author Robin Walthuis
+ */
 export class ProjectCardDataModel {
+  /**
+   * Gets project cards from the database
+   * @author Robin Walthuis
+   * @param offset The offset of project cards in the database
+   * @param name The name of the project that is being filtered for
+   * @param username The username of the user that is being filtered for
+   * @param finished Whether or not the finished filter is enabled
+   * @param tags The tags that are being filtered for
+   * @returns Either the project card business model object or null
+   */
   public async getProjectCards(
     offset: string,
     name: string,
