@@ -1,7 +1,16 @@
 import { pool } from "../../util/database";
-import { ProjectData, ProjectModel } from "../../business/model/project";
+import {
+  ProjectData,
+  ProjectModel,
+} from "../../business/model/project_business_model";
 import { RowDataPacket } from "mysql2";
 
+/**
+ * Creates a project business model from project data
+ * @author Robin Walthuis
+ * @param projectData The project data as received from the database
+ * @returns A project business model object
+ */
 function createProjectModel(projectData: ProjectData): ProjectModel {
   return new ProjectModel(
     projectData.name,
@@ -21,7 +30,18 @@ function createProjectModel(projectData: ProjectData): ProjectModel {
   );
 }
 
+/**
+ * The project data model class
+ * @author Robin Walthuis
+ */
 export class ProjectDataModel {
+  /**
+   * Gets the project details from the database
+   * @author Robin Walthuis
+   * @param username The username of the user who created the project
+   * @param createdAt The timestamp at which the project was created
+   * @returns Either a project business model or null
+   */
   public async getProjectDetails(
     username: string,
     createdAt: number

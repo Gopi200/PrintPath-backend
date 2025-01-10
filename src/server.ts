@@ -3,7 +3,7 @@ import { business } from "./business/service/ServiceFoo";
 import * as foo from "./controllers/foocontroller";
 import { crudInterface } from "./data/interface/crudInterface";
 import { MysqlCrudInterface } from "./data/interface/mysqlcrudinterface";
-import { projectRouter } from "./project";
+import { projectRouter } from "./project_router";
 
 const app = express();
 
@@ -17,7 +17,7 @@ app.use(function (req, res, next) {
     "X-Requested-With,content-type"
   );
   res.setHeader("Access-Control-Allow-Credentials", "true");
-  const corsWhitelist = ["http://localhost:8080", "http://127.0.0.1:8080"];
+  const corsWhitelist = ["http://127.0.0.1:8080", "http://localhost:8080"];
   if (
     req.headers.origin !== undefined &&
     corsWhitelist.includes(req.headers.origin)
