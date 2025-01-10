@@ -1,5 +1,5 @@
 import { UserCrudInterface } from "../../data/interface/crud_interface";
-import { UserBusinessModel } from "../model/user_business_model";
+import { UserBusinessModel } from "../model/user";
 
 export class UserService {
     public constructor(private userCrud: UserCrudInterface) {

@@ -1,5 +1,5 @@
 import { businessmodel } from "../../business/model/Foo";
-import { UserBusinessModel } from "../../business/model/user_business_model";
+import { UserBusinessModel } from "../../business/model/user";
 import { CountryNameBusinessModel } from "../../business/model/country_name_business_model";
 
 export interface crudInterface {

@@ -1,4 +1,4 @@
-import { UserBusinessModel } from "../../business/model/user_business_model";
+import { UserBusinessModel } from "../../business/model/user";
 import { UserDataModel } from "../model/user_data_model";
 import { UserCrudInterface } from "./crud_interface";
 

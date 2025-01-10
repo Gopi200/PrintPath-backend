@@ -1,7 +1,7 @@
 import * as express from 'express';
 import * as bcrypt from 'bcryptjs';
 import * as jwt from 'jsonwebtoken';
-import { UserBusinessModel } from '../business/model/user_business_model';
+import { UserBusinessModel } from '../business/model/user';
 import { UserCrudInterface } from '../data/interface/crud_interface';
 import { UserCrud } from '../data/interface/user_crud';
 import { UserService } from '../business/service/user_service';

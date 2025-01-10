@@ -1,4 +1,4 @@
-import { UserBusinessModel } from "../business/model/user_business_model";
+import { UserBusinessModel } from "../business/model/user";
 import { UserCredentailsData } from "./json_objects";
 
 export class UserCredentialSingleton {
