@@ -8,4 +8,8 @@ export class UserBusinessModel {
     public getSaltedAndHashedPassword(): string | undefined {
         return this.password
     }
+
+    public getEmail(): string | undefined {
+        return this.email;
+    }
 }
