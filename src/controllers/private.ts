@@ -21,7 +21,7 @@ export class PrivateController {
     }
 
     public async getPrivateResource(req: express.Request, res: express.Response): Promise<void> {
-        if (UserController.initializer().checkAuth()) {
+        if (await UserController.initializer().checkAuth(req.headers)) {
             res.status(200).json(JSON.stringify({ "Private": "Hello World!" })); // TODO: Check for the best HTTP code.
         } else {
             res.status(401).send("Unauthorized.")
