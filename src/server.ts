@@ -3,6 +3,10 @@ import { business } from './business/service/ServiceFoo';
 import * as foo from './controllers/foocontroller';
 import { crudInterface } from './data/Interface/crudInterface';
 import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
+import { ShoppingCartDataModel } from './data/models/shoppingcart_data_model';
+import { ShoppingCartDataInterface } from './data/Interface/shoppingcart_data_interface';
+import { ShoppingCartBusinessService } from './business/service/shoppingcart_business_service';
+import { ShoppingCartController } from './controllers/shoppingcart_controller';
 
 const app = express();
 
@@ -11,7 +15,8 @@ app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
   res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
   res.setHeader('Access-Control-Allow-Credentials', "true");
-  next();});
+  next();
+});
 
 // parse requests of content-type - application/json
 app.use(express.json());
@@ -22,17 +27,25 @@ app.use(express.urlencoded({ extended: true }));
 // simple route
 app.get("/", (req, res) => {
   res.status(200).json(
-    {"Reply":"Hello world!"}
+    { "Reply": "Hello world!" }
   );
 });
 
 app.get("/foo/:id", (req, res) => {
   //TODO: het aanmaken van deze objecten moet je niet bij elke request doen. Oplossing is om een singleton te gebruiken.
-  let mysql:crudInterface = new MysqlCrudInterface();
-  let fooService:business.ServiceFoo = new business.ServiceFoo(mysql);
+  let mysql: crudInterface = new MysqlCrudInterface();
+  let fooService: business.ServiceFoo = new business.ServiceFoo(mysql);
   let fooController: foo.FooController = new foo.FooController(fooService);
   fooController.getFooById(req, res);
 });
+
+app.get("/shoppingcart/:useremail", (req: express.Request, res: express.Response) => {
+  const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
+  const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
+  const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
+  const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
+  shoppingCartController.getShoppingCartProducts(req, res);
+})
 
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
