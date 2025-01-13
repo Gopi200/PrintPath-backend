@@ -3,6 +3,13 @@ import { ContactPrefillData } from "../../util/JSONObjects";
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
 import { OkPacket,RowDataPacket } from "mysql2";
 
+/**
+ * Function to create a new contact prefill model
+ *
+ * @author Jordy Mol
+ * @param contactPrefillData Data used to create the contact prefill model
+ * @returns { ContactPrefillModel }
+ */
 function createContactPrefillModel(contactPrefillData: ContactPrefillData): ContactPrefillModel {
     return new ContactPrefillModel(
         contactPrefillData.name,
@@ -10,7 +17,19 @@ function createContactPrefillModel(contactPrefillData: ContactPrefillData): Cont
     );
 }
 
+/**
+ * Contact data model class
+ *
+ * @author Jordy Mol
+ */
 export class ContactDataModel {
+    /**
+     * Get prefill data for contact form from database
+     *
+     * @author Jordy Mol
+     * @param userEmail Email of the user to get the prefill data from
+     * @returns { Promise<ContactPrefillModel | null> }
+     */
     public async getPrefillData(
         userEmail: string
     ): Promise<ContactPrefillModel | null> {
@@ -35,6 +54,15 @@ export class ContactDataModel {
         return null;
     }
 
+    /**
+     * Inserts question into the database
+     *
+     * @author Jordy Mol
+     * @param name Name of the person
+     * @param email Email of the person
+     * @param question Question of the person
+     * @returns { Promise<void> }
+     */
     public async sendQuestion(
         name: string,
         email: string,
