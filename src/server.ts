@@ -47,6 +47,14 @@ app.get("/shoppingcart/:useremail", (req: express.Request, res: express.Response
   shoppingCartController.getShoppingCartProducts(req, res);
 })
 
+app.delete("/shoppingcart/:useremail/:project_tier_created_at", (req: express.Request, res: express.Response) => {
+  const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
+  const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
+  const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
+  const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
+  shoppingCartController.deleteShoppingCartProduct(req, res);
+})
+
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
 app.listen(PORT, () => {

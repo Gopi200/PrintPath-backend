@@ -19,7 +19,7 @@ export class ShoppingCartDataInterface implements ShoppingCartCrudInterface {
     update(): void {
         throw new Error("Method not implemented.");
     }
-    delete(): void {
-        throw new Error("Method not implemented.");
+    delete(User_email: string, ProjectTier_createdAt: string):Promise<void> {
+        return this.shoppingCartDataModel.deleteProduct(User_email, ProjectTier_createdAt);
     }
 }

@@ -26,4 +26,26 @@ WHERE
         });
         return shoppingCartBusinessModel;
     }
+
+    async deleteProduct(User_email: string, ProjectTier_createdAt: string): Promise<void> {
+        try {
+            // Voer de DELETE query uit
+            const [result]: any[] = await pool.promise().execute(
+                `DELETE FROM PrintPath.ShoppingCartEntry 
+                WHERE User_email = ? AND ProjectTier_createdAt = FROM_UNIXTIME(?)`, 
+                [User_email, ProjectTier_createdAt]
+            );
+
+            if (result && result.affectedRows > 0) {
+                console.log(`Product deleted: ${result.affectedRows} row affected.`);
+            } else {
+                console.log('Product not found.');
+            }
+        } catch (error) {
+            console.error('Something went wrong:', error);
+            throw error;
+        }
+    }
+    
+    
 }

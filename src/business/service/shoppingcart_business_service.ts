@@ -10,4 +10,8 @@ export class ShoppingCartBusinessService {
     getShoppingCartProducts(User_email:String) : Promise<ShoppingCartBusinessModel[]> {
         return this.shoppingCartDataInterface.read(User_email);
     }
+
+    deleteShoppingCartProduct(User_email:string, ProjectTier_createdAt:string) : Promise<void> {
+        return this.shoppingCartDataInterface.delete(User_email, ProjectTier_createdAt);
+    }
 }
