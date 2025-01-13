@@ -8,6 +8,7 @@ import { projectRouter } from "./project_router";
 const app = express();
 
 app.use(function (req, res, next) {
+  res.setHeader("Access-Control-Allow-Origin", "http://localhost:8080");
   res.setHeader(
     "Access-Control-Allow-Methods",
     "GET, POST, OPTIONS, PUT, PATCH, DELETE"
@@ -17,13 +18,6 @@ app.use(function (req, res, next) {
     "X-Requested-With,content-type"
   );
   res.setHeader("Access-Control-Allow-Credentials", "true");
-  const corsWhitelist = ["http://127.0.0.1:8080", "http://localhost:8080"];
-  if (
-    req.headers.origin !== undefined &&
-    corsWhitelist.includes(req.headers.origin)
-  ) {
-    res.setHeader("Access-Control-Allow-Origin", req.headers.origin);
-  }
   next();
 });
 
