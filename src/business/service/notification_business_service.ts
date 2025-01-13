@@ -8,7 +8,7 @@ import { NotificationModel } from "../model/notification_business_model";
  */
 export class NotificationBusinessService {
     /**
-     * Creates an object of the comment reply business service class
+     * Creates an object of the notification business service class
      *
      * @author Jordy Mol
      * @param notificationSQLCrud An object of the notifications sql crud class
