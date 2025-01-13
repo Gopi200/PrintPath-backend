@@ -50,16 +50,6 @@ app.get("/notifications", (req, res) => {
     )
   ).getNotifications(req, res);
 });
-/**
- * deze endpoint is geschreven door: Melissa Blankenburgh
- */
-app.get("/notificationCount", (req, res) => {
-  new NotificationController(
-    new NotificationBusinessService(
-      new NotificationSQLCrud(new NotificationDataModel)
-    )
-  ).countNotifications(req, res);
-});
 
 app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselDataModel: CarouselDataModel = new CarouselDataModel();
