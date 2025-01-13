@@ -37,7 +37,9 @@ app.get("/foo/:id", (req, res) => {
   let fooController: foo.FooController = new foo.FooController(fooService);
   fooController.getFooById(req, res);
 });
-
+/**
+ * deze endpoint is volledig geschreven door: Melissa Blankenburgh
+ */
 app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt. 
 
   let mysql: crudInterface = new MysqlCrudInterface();     //maak een nieuwe instance van het crudInterface class
@@ -46,7 +48,9 @@ app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
   faqController.getFaqs(req, res);    //roep de functie getFaqs aan. Deze functie heeft alle hiervoor aangeroepen objecten nodig
 
 });
-
+/**
+ * deze endpoint is volledig geschreven door: Melissa Blankenburgh
+ */
 app.get("/question/:question", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
   let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
@@ -54,14 +58,18 @@ app.get("/question/:question", (req, res) => {
   faqController.getQuestionById(req, res);
 })
 
-// edit question ????
+/**
+ * deze endpoint is volledig geschreven door: Melissa Blankenburgh
+ */
 app.put("/faq", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
   let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.editQuestion(req, res);
 })
-
+/**
+ * deze endpoint is volledig geschreven door: Melissa Blankenburgh
+ */
 app.get("/topic/:topic", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
   let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
