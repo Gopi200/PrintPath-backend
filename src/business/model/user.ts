@@ -21,6 +21,6 @@ export class UserBusinessModel {
     }
 
     public getEmail(): string | undefined {
-        return this.email;
-    }
+            return this.email;
+        }
 }

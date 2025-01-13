@@ -9,6 +9,8 @@ import { CarouselDataInterface } from './data/interface/carousel_data_interface'
 import { CarouselDataModel } from './data/model/carousel_data_model';
 import { UserController } from './controllers/user';
 import { PrivateController } from './controllers/private';
+import { UserService } from './business/service/user';
+import { UserCrud } from './data/interface/user';
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -34,7 +36,9 @@ app.get("/", (req, res) => {
 });
 
 app.post("/user/login", (req, res) => {
-  UserController.initializer().checkUserCredentials(req, res);
+  const userCrud: UserCrudInterface = new UserCrud();
+  const userService: UserService = new UserService(userCrud);
+  UserController.initializer(userService).checkUserCredentials(req, res);
 });
 
 // TODO: Add comments to all newly made functions.
@@ -46,7 +50,9 @@ app.get("/countries", (req, res) => {
 });
 
 app.post("/user/register", (req, res) => {
-  UserController.initializer().createUser(req, res);
+  const userCrud: UserCrudInterface = new UserCrud();
+  const userService: UserService = new UserService(userCrud);
+  UserController.initializer(userService).createUser(req, res);
 });
 
 app.get("/private-resource", (req, res) => {

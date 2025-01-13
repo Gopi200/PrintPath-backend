@@ -16,14 +16,16 @@ export class UserController {
         this.loggedInUsers = [];
     }
 
-    public static initializer(): UserController {
-        if (UserController.obj == null) {
-            const userCrud: UserCrudInterface = new UserCrud();
-            const userService: UserService = new UserService(userCrud);
+    public static initializer(userService?: UserService): UserController {
+        if (UserController.obj != null) {
+            return UserController.obj;
+        } else if (userService) {
             const userController: UserController = new UserController(userService);
             UserController.obj = userController;
+            return UserController.obj;
+        } else {
+            throw Error("UserService is undefined, please pass in a UserService if UserController.obj is undefined.");
         }
-        return UserController.obj;
     }
 
     public checkAuthorization(requestHeaders: IncomingHttpHeaders): boolean {
