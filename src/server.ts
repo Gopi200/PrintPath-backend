@@ -42,7 +42,7 @@ app.post("/admin/login", async (req, res) => {
   // send data to controller.
   let loginResult = await adminLoginController.getAdminLoginByUserController({ username, password, req, res });
   let result = typeof loginResult === 'string' ? JSON.parse(loginResult) : loginResult;
-  console.log("Result: " + JSON.stringify(result));
+
 });
 
 app.post("/images", (req, res) => {
@@ -58,20 +58,16 @@ app.get("/images/:imageID", (req, res) => {
 });
 
 app.get("/settings/:userID/description", (req, res) => {
-  console.log("Request received");
+
   let mysql: settingsInterface = new MysqlCrudSettingsInterface(); // maak een nieuwe instantie van de mysql interface.
   let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
   let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
 
   let email = req.params.userID; // haal de email uit de request parameters.
-  settingscontroller.GetDescriptionByUser(email, req, res).then((result) => {
-    console.log("Result in server.ts: " + JSON.stringify(result));
-
-  });
+  settingscontroller.GetDescriptionByUser(email, req, res).then((result) => {});
 })
 
 app.post("/settings/:userID/description", (req, res) => {
-  console.log('Request received on POST settings/userid/description')
   let mysql: settingsInterface = new MysqlCrudSettingsInterface(); // maak een nieuwe instantie van de mysql interface.
   let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
   let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
@@ -79,7 +75,6 @@ app.post("/settings/:userID/description", (req, res) => {
   const email = req.params.userID
   const description = req.body.description
   settingscontroller.updateDescription(email, description, req, res).then((result) => {
-    console.log("Result in server.ts: " + JSON.stringify(result))
   })
 })
 

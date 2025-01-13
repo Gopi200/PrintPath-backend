@@ -20,7 +20,6 @@ export class ImageController {
             let filePath = path.join(__dirname, '../../images/', fileName); // pad om de image op te slaan.
             fs.writeFile(filePath, buffer, (err) => {
                 if (err) {
-                    console.error("Error bij het schrijven van de foto", err);
                     res.status(500).send("Er is iets fout gegaan bij het opslaan van de foto");
                 } else {
                     res.status(200).send({
@@ -57,7 +56,6 @@ export class ImageController {
     // Checkt of de folder images bestaat. Zo niet, maakt hem aan
     private async checkImageFolder(): Promise<void> {
         if (!fs.existsSync("images")) {
-            console.log("Folder bestaat niet. Word aangemaakt.");
             fs.mkdirSync("images"); // Maakt de folder images aan.
         }
     }

@@ -13,13 +13,11 @@ export class AdminLoginController {
 
         // send response to client
         if (adminlogin && adminlogin.username === username && adminlogin.role === "ADMIN") {
-            console.log("Login successful!");
             res.status(200).json(
                 { "Reply": "Login successful!", "user": adminlogin }
             );
         }
         else {
-            console.log("Invalid username or password.");
             res.status(404).json(
                 { "Reply": "Acces denied" }
 

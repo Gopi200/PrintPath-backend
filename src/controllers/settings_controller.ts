@@ -17,7 +17,6 @@ export class settingsController {
         let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(email);
 
         // send response to client
-        console.log(settingsDescription)
         res.status(200).json(
             settingsDescription
         )

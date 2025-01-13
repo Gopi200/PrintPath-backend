@@ -16,10 +16,8 @@ export class MysqlCrudInterface implements crudInterface {
     async readAdminLogin(username: string, password: string): Promise<AdminLoginBusiness | null> {
         let returnValue: AdminLoginBusiness | null = null;
         returnValue = await this.AdminLoginDataModel.CheckAdminLoginByUser(username, password).then((result: AdminLoginBusiness | null) => {
-            console.log("mysqlinterface result:", result);
             return result;
         });
-        console.log("mysqlinterface returnValue:", returnValue);
         return returnValue;
     }
 

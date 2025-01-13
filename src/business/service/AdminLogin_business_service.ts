@@ -13,10 +13,8 @@ export class AdminLoginService {
         let result: AdminLoginBusiness | null =
             // send to business model
             await this.mysqlCrudInterface.readAdminLogin(username, password).then((adminlogin: AdminLoginBusiness | null) => {
-                console.log("Busnisses service result:", adminlogin);
                 return adminlogin;
             });
-        console.log("Busnisses service result:", result);
         return result;
     }
 
