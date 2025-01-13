@@ -1,8 +1,23 @@
 import { businessmodel } from "../../business/model/foo";
+import { NotificationModel } from "../../business/model/notification_business_model";
 
 export interface crudInterface {
     createFoo(): string;
     readFoo(id:string):Promise<businessmodel.Foo | null>;
     updateFoo(): void;
     deleteFoo(): void;
+}
+
+/**
+ * Crud interface for notifications
+ *
+ * @author Jordy Mol
+ */
+export interface NotificationCrudInterface {
+    create(): void;
+    read(
+        userEmail: string
+    ): Promise<NotificationModel | null>;
+    update(): void;
+    delete(): void;
 }

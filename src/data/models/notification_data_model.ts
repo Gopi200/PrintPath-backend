@@ -3,6 +3,13 @@ import { NotificationsData } from "../../util/JSONObjects";
 import { NotificationModel } from "../../business/model/notification_business_model";
 import { RowDataPacket } from "mysql2";
 
+/**
+ * Function to create a new notification model
+ *
+ * @author Jordy Mol
+ * @param notificationsData the data to used to create the notification model
+ * @returns { NotificationModel }
+ */
 function createNotificationModel(notificationsData: NotificationsData): NotificationModel {
     if (notificationsData.notificationData === null) {
         notificationsData.notificationData = [];
@@ -18,7 +25,19 @@ function createNotificationModel(notificationsData: NotificationsData): Notifica
     );
 }
 
+/**
+ * Notification data model class
+ *
+ * @author Jordy Mol
+ */
 export class NotificationDataModel {
+    /**
+     * Get notifications from the database
+     *
+     * @author Jordy Mol
+     * @param userEmail Email of the user to get the notifications from
+     * @returns { Promise<NotificationModel | null> }
+     */
     public async getNotifications(
         userEmail: string
     ): Promise<NotificationModel | null> {
