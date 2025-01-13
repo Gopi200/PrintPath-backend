@@ -50,9 +50,10 @@ app.get("/notifications", (req, res) => {
     )
   ).getNotifications(req, res);
 });
-
+/**
+ * deze endpoint is geschreven door: Melissa Blankenburgh
+ */
 app.get("/notificationCount", (req, res) => {
-  //    all temporary
   new NotificationController(
     new NotificationBusinessService(
       new NotificationSQLCrud(new NotificationDataModel)

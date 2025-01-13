@@ -25,7 +25,7 @@ export class NotificationController {
             res.sendStatus(404);
         } else {
             res.status(200).json(notificationData.notificationAmount);
-            // De bestaande functie telt al alle niet-gearchiveerde notificaties. Ik pak dit stukje data uit de bestaande query om tijd te besparen, tijd die we hard nodig hebben.
+            // De bestaande functie telt al alle niet-gearchiveerde notificaties. Ik pak dit stukje data uit de bestaande query om tijd te besparen, tijd die we hard nodig hebben. -Melissa
         }
     }
 }
