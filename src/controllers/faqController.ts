@@ -8,7 +8,12 @@ export class faqController {
     public constructor(private faqService: businessFaq.ServiceFaq) {
 
     }
-
+    /**
+     * wacht op getFaqs(), checkt of alles ok is, stuurt het resultaat terug aan de frontend
+     * @author Melissa
+     * @param req de request die wordt meegegeven uit de frontend
+     * @param res de response die wordt teruggegeven aan de frontend
+     */
     public async getFaqs(req: express.Request, res: express.Response): Promise<void> {
 
         let faq: businessmodelFaq.Faq[] | null = await this.faqService.getFaqs();   //deze variabele is de response
@@ -19,6 +24,12 @@ export class faqController {
         }
     }
 
+    /**
+     * wacht op getQuestionById(req.body), checkt of alles ok is, stuurt het resultaat terug aan de frontend
+     * @author Melissa
+     * @param req de request die wordt meegegeven uit de frontend
+     * @param res de response die wordt teruggegeven aan de frontend
+     */
     public async getQuestionById(req: express.Request, res: express.Response): Promise<void> {
         let faq: businessmodelQuestion.Question | null = await this.faqService.getQuestionById(req.params.question + "?");
         if (faq == null) {
@@ -28,6 +39,12 @@ export class faqController {
         }
     }
 
+    /**
+     * wacht op editQuestion(req.body), checkt of alles ok is, laat zien dat alles ok is met de http status code (?)
+     * @author Melissa
+     * @param req de request die wordt meegegeven uit de frontend
+     * @param res de response die wordt teruggegeven aan de frontend
+     */
     public async editQuestion(req: express.Request, res: express.Response): Promise<void> {
         let question: businessmodelQuestion.Question | null = await this.faqService.editQuestion(req.body);
         if (question == null) {

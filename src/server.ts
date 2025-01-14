@@ -38,7 +38,7 @@ app.get("/foo/:id", (req, res) => {
   fooController.getFooById(req, res);
 });
 /**
- * deze endpoint is volledig geschreven door: Melissa Blankenburgh
+ * @author Melissa
  */
 app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt. 
 
@@ -49,7 +49,7 @@ app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
 
 });
 /**
- * deze endpoint is volledig geschreven door: Melissa Blankenburgh
+ * @author Melissa
  */
 app.get("/question/:question", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
@@ -59,7 +59,8 @@ app.get("/question/:question", (req, res) => {
 })
 
 /**
- * deze endpoint is volledig geschreven door: Melissa Blankenburgh
+ * update statement voor FAQ-vragen
+ * @author Melissa
  */
 app.put("/faq", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
@@ -68,7 +69,7 @@ app.put("/faq", (req, res) => {
   faqController.editQuestion(req, res);
 })
 /**
- * deze endpoint is volledig geschreven door: Melissa Blankenburgh
+ * @author Melissa
  */
 app.get("/topic/:topic", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
