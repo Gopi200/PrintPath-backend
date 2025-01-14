@@ -2,10 +2,19 @@ import { pool } from "../../util/database";
 import {
   ProjectCommentData,
   ProjectCommentsModel,
-} from "../../business/model/projectComment";
+} from "../../business/model/project_comment_business_model";
 import { OkPacket, RowDataPacket } from "mysql2";
+import { createCommentRepliesModels } from "./comment_reply_data_model";
 
-function createProjectCommentsModels(rows: ProjectCommentData[]) {
+/**
+ * Creates project comment business models from comment data
+ * @author Robin Walthuis
+ * @param rows The project comment data as received from the database
+ * @returns An array of project comment business model objects
+ */
+function createProjectCommentsModels(
+  rows: ProjectCommentData[]
+): ProjectCommentsModel[] {
   return rows.map(
     (row) =>
       new ProjectCommentsModel(
@@ -13,15 +22,28 @@ function createProjectCommentsModels(rows: ProjectCommentData[]) {
         +row.sentAt,
         row.username,
         row.profilePicturePath,
-        row.isBacker,
+        row.isBacker == 1,
         row.User_email,
         row.replyAmount,
-        row.replies
+        row.replies !== null ? createCommentRepliesModels(row.replies) : null
       )
   );
 }
 
+/**
+ * The project comment data model class
+ * @author Robin Walthuis
+ */
 export class ProjectCommentDataModel {
+  /**
+   * Requests project comments from the database
+   * @author Robin Walthuis
+   * @param username The name of the user who created the project
+   * @param createdAt The timestamp at which the project was created
+   * @param limit The limit of the amount of comments requested from the database
+   * @param offset The offset of the comments in the database
+   * @returns Either an array of project comment business model objects or null
+   */
   public async getProjectComments(
     username: string,
     createdAt: number,
@@ -29,7 +51,7 @@ export class ProjectCommentDataModel {
     offset: string
   ): Promise<ProjectCommentsModel[] | null> {
     try {
-      let [rows] = await pool.promise().execute<RowDataPacket[]>(
+      const [rows] = await pool.promise().execute<RowDataPacket[]>(
         `
 SELECT 
     ProjectComment.content,
@@ -124,17 +146,25 @@ LIMIT ? OFFSET ?;
     return null;
   }
 
-  public async placeComment(
+  /**
+   * Places a new comment in the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user who wrote the comment
+   * @param content The content of the comment
+   * @param Project_username The username of the user who created the project
+   * @param Project_createdAt The timestamp at which the project was created
+   */
+  public placeComment(
     User_email: string,
     content: string,
-    Project_User_email: string,
+    Project_username: string,
     Project_createdAt: number
-  ) {
-    pool
+  ): void {
+    void pool
       .promise()
       .execute<OkPacket>(
-        "INSERT INTO `PrintPath`.`ProjectComment` (`User_email`, `content`, `Project_User_email`, `Project_createdAt`) VALUES (?, ?, ?, FROM_UNIXTIME(?));",
-        [User_email, content, Project_User_email, Project_createdAt]
+        "INSERT INTO `PrintPath`.`ProjectComment` (`User_email`, `content`, `Project_User_email`, `Project_createdAt`) VALUES (?, ?, (SELECT email FROM PrintPath.User WHERE username=?), FROM_UNIXTIME(?));",
+        [User_email, content, Project_username, Project_createdAt]
       );
   }
 }

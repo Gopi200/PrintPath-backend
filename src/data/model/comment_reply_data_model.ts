@@ -2,10 +2,18 @@ import { pool } from "../../util/database";
 import {
   ReplyData,
   CommentRepliesModel,
-} from "../../business/model/commentReplies";
+} from "../../business/model/comment_reply_business_model";
 import { OkPacket, RowDataPacket } from "mysql2";
 
-function createCommentRepliesModels(rows: ReplyData[]) {
+/**
+ * Creates comment reply business model objects from an array of reply data
+ * @author Robin Walthuis
+ * @param rows The data of the replies as returned from the database
+ * @returns An array of comment reply business models
+ */
+export function createCommentRepliesModels(
+  rows: ReplyData[]
+): CommentRepliesModel[] {
   return rows.map(
     (row) =>
       new CommentRepliesModel(
@@ -13,13 +21,26 @@ function createCommentRepliesModels(rows: ReplyData[]) {
         +row.sentAt,
         row.username,
         row.profilePicturePath,
-        row.isBacker,
+        row.isBacker == 1,
         row.User_email
       )
   );
 }
 
+/**
+ * The comment reply data model class
+ * @author Robin Walthuis
+ */
 export class CommentRepliesDataModel {
+  /**
+   * Gets comment replies from the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user who sent the parent comment
+   * @param sentAt The timestamp at which the parent comment was sent
+   * @param limit The limit to the amount of comment replies will be requested from the database
+   * @param offset The offset of the comment replies in the database
+   * @returns Either an array of comment reply business models or null
+   */
   public async getCommentReplies(
     User_email: string,
     sentAt: number,
@@ -75,13 +96,21 @@ LIMIT ? OFFSET ?;
     return null;
   }
 
-  public async placeReply(
+  /**
+   * Places a comment reply in the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user who sent the reply
+   * @param content The content of the reply
+   * @param Comment_User_email The email of the user who sent the parent comment
+   * @param Comment_sentAt The timestamp at which the parent comment was sent
+   */
+  public placeReply(
     User_email: string,
     content: string,
     Comment_User_email: string,
     Comment_sentAt: number
-  ) {
-    pool
+  ): void {
+    void pool
       .promise()
       .execute<OkPacket>(
         "INSERT INTO `PrintPath`.`ProjectReply` (`User_email`, `content`, `ProjectComment_User_email`, `ProjectComment_sentAt`) VALUES (?, ?, ?, FROM_UNIXTIME(?));",

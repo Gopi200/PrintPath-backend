@@ -1,17 +1,22 @@
-import express from "express";
-import { business } from "./business/service/ServiceFoo";
-import * as foo from "./controllers/foocontroller";
-import { crudInterface } from "./data/interface/crudInterface";
-import { MysqlCrudInterface } from "./data/interface/mysqlcrudinterface";
-import { projectRouter } from "./project";
+import express from 'express';
+import { business } from './business/service/ServiceFoo';
+import * as foo from './controllers/foocontroller';
+import { crudInterface } from './data/interface/crudInterface';
+import { MysqlCrudInterface } from './data/interface/mysqlcrudinterface';
+import { CarouselController } from './controllers/carousel_controller';
+import { CarouselBusinessService } from './business/service/carousel_business_service';
+import { CarouselDataInterface } from './data/interface/carousel_data_interface';
+import { CarouselDataModel } from './data/model/carousel_data_model';
+import { projectRouter } from "./project_router";
 import { ImageController } from "./controllers/image_controller";
 import { ImageBusinessService } from "./business/service/image_business_service";
 import { ImageDataInterface } from "./data/interface/image_data_interface";
 import { ImageDataModel } from "./data/model/image_data_model";
 
-const app = express();
+const app = express(); //creates an express application. Exported from express module.
 
 app.use(function (req, res, next) {
+  res.setHeader("Access-Control-Allow-Origin", "http://localhost:8080");
   res.setHeader(
     "Access-Control-Allow-Methods",
     "GET, POST, OPTIONS, PUT, PATCH, DELETE"
@@ -21,13 +26,6 @@ app.use(function (req, res, next) {
     "X-Requested-With,content-type"
   );
   res.setHeader("Access-Control-Allow-Credentials", "true");
-  const corsWhitelist = ["http://localhost:8080", "http://127.0.0.1:8080"];
-  if (
-    req.headers.origin !== undefined &&
-    corsWhitelist.includes(req.headers.origin)
-  ) {
-    res.setHeader("Access-Control-Allow-Origin", req.headers.origin);
-  }
   next();
 });
 
@@ -44,7 +42,7 @@ app.get("/", (req, res) => {
   res.status(200).json({ Reply: "Hello world!" });
 });
 
-app.get("/foo/:id", (req, res) => {
+app.get("/foo/:id", (req, res) => { 
   //TODO: het aanmaken van deze objecten moet je niet bij elke request doen. Oplossing is om een singleton te gebruiken.
   let mysql: crudInterface = new MysqlCrudInterface();
   let fooService: business.ServiceFoo = new business.ServiceFoo(mysql);
@@ -52,9 +50,12 @@ app.get("/foo/:id", (req, res) => {
   fooController.getFooById(req, res);
 });
 
-app.post("/user/login", (req, res, next) => {
-  console.log(req.body);
-  res.json(req.body);
+app.get("/carousel", (req:express.Request, res:express.Response) => {
+  const carouselDataModel:CarouselDataModel = new CarouselDataModel();
+  const carouselDataInterface:CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
+  const carouselBusinessService:CarouselBusinessService = new CarouselBusinessService(carouselDataInterface);
+  const carouselController:CarouselController = new CarouselController(carouselBusinessService);
+  carouselController.getProjects(req, res);
 });
 
 app.get("/images/:imageID", (req: express.Request, res: express.Response) => {
