@@ -18,11 +18,12 @@ export class SingletonFaq {
         return SingletonFaq.obj;
     }
 
-    // public createFoo(fooDatabaseRow:FooData):businessmodel.Foo {
-    //     let returnValue:businessmodel.Foo = new businessmodel.Foo(fooDatabaseRow.id, fooDatabaseRow.description);
-    //    return returnValue;
-    // }
-
+    /**
+     * verandert het resultaat van de database query in bruikbaardere JSON data
+     * @param DatabaseRows het resultaat van de database query
+     * @returns alle FAQ-vragen, gesorteerd op topic
+     * @author Melissa Blankenburgh
+     */
     public createFaqs(DatabaseRows: FaqQuestionData[]): businessmodelFaq.Faq[] | null {
         let returnValueArray: businessmodelFaq.Faq[] = [];
         const accountQuestions = [];
@@ -55,6 +56,12 @@ export class SingletonFaq {
         return returnValueArray;
     }
 
+    /**
+     * verander het resultaat van de sql query in bruikbare JSON data
+     * @param DatabaseRow het resultaat van de sql query
+     * @returns bruibare JSON data
+     * @author Melissa Blankenburgh
+     */
     public createQuestion(DatabaseRow: businessmodelQuestion.Question[]) {
         const returnValue: any = [];
         /*
@@ -68,6 +75,12 @@ export class SingletonFaq {
 
     }
 
+    /**
+     * verander het resultaat van de sql query in bruikbare JSON data
+     * @param DatabaseRow het resultaat van de sql query
+     * @returns bruibare JSON data
+     * @author Melissa Blankenburgh
+     */
     public createTopic(DatabaseRows: FaqQuestionData[]): BusinessModelTopic.Topic | null {
         const questions = [];
         const answers = [];

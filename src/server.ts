@@ -38,6 +38,7 @@ app.get("/foo/:id", (req, res) => {
   fooController.getFooById(req, res);
 });
 /**
+ * De endpoint voor alle Faq vragen ophalen
  * @author Melissa
  */
 app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt. 
@@ -49,6 +50,7 @@ app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
 
 });
 /**
+ * De endpoint voor een specifieke vraag ophalen
  * @author Melissa
  */
 app.get("/question/:question", (req, res) => {
@@ -59,7 +61,7 @@ app.get("/question/:question", (req, res) => {
 })
 
 /**
- * update statement voor FAQ-vragen
+ * endpoint voor het aanpassen van een vraag
  * @author Melissa
  */
 app.put("/faq", (req, res) => {
@@ -69,6 +71,7 @@ app.put("/faq", (req, res) => {
   faqController.editQuestion(req, res);
 })
 /**
+ * endpoint voor alle vragen binnen een topic ophalen
  * @author Melissa
  */
 app.get("/topic/:topic", (req, res) => {

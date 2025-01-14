@@ -54,6 +54,12 @@ export class faqController {
         }
     }
 
+    /**
+     * wacht op getFaqsByTopic(), checkt of alles ok is, stuurt het resultaat terug aan de frontend
+     * @author Melissa
+     * @param req de request die wordt meegegeven uit de frontend
+     * @param res de response die wordt teruggegeven aan de frontend
+     */
     public async getFaqsByTopic(req: express.Request, res: express.Response): Promise<void> {
         let faq: BusinessModelTopic.Topic | null = await this.faqService.getFaqsByTopic(req.params.topic);
         if (faq == null) {

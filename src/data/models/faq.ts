@@ -14,38 +14,31 @@ export namespace faqData {
 
         }
 
-        // public async getFaqById(id: string): Promise<businessmodel.Faq | null> {
-
-        //     let returnValue: businessmodel.Faq | null = null;
-
-        //     try {
-        //         const [results, _field] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM `Faq` where id = ?", [id]);
-        //         returnValue = SingletonFaq.initializer().createFaq(results[0] as FaqData);
-        //     } catch (error) {
-        //         console.log(error);
-        //     }
-
-        //     return returnValue;
-        // }
-
-
+        /**
+         * de functie die de FAQ-vragen daadwerkelijk ophaalt
+         * @returns de Faq-vragen die opgehaald moesten worden
+         * @author Melissa Blankenburgh
+         */
         public async getFaqs(): Promise<businessmodelFaq.Faq[] | null> {
 
             let returnValueArray: businessmodelFaq.Faq[] | null = null;
 
             try {
-                const [results, _field] = await pool.promise().execute<RowDataPacket[]>     // pool is de verbinding met de DB , RowDataPacket is specifiek voor READ, andere functies hebben andere datatypes
+                const [results, _field] = await pool.promise().execute<RowDataPacket[]>     // pool is de verbinding met de DB
                     ("SELECT name, answer, FaqTopic_name FROM `Faq` ORDER BY FaqTopic_name");
                 returnValueArray = SingletonFaq.initializer().createFaqs(results as FaqQuestionData[]);     // het kan gebeuren  dat hij niets teruggeeft, dit wordt afgehandeld door andere functies in andere bestanden
             } catch (error) {
                 console.log(error);
-                // const error:MysqlError 
-                // maak een nieuwe type MySqlError aan zodat we bij het errornummer kunnen
-                //kijk ook wat een generic type precies is
             }
             return returnValueArray;
         }
 
+        /**
+         * De functie die daadwerkelijk de specifieke vraag ophaalt
+         * @param question De vraag waarvan de data opgehaald moet worden
+         * @returns De complete data van die vraag
+         * @author Melissa Blankenburgh
+         */
         public async getQuestionById(question: string): Promise<businessmodelQuestion.Question | null> {
             let returnValueArray: businessmodelQuestion.Question | null = null;
 
@@ -60,11 +53,17 @@ export namespace faqData {
             return returnValueArray;
         }
 
+        /**
+         * De functie die daadwerkelijk een faq-vraag aanpast
+         * @param questionData de data van de vraag die aangepast moet worden
+         * @returns het signaal dat het is gelukt om de vraag aan te passen
+         * @author Melissa Blankenburgh
+         */
         public async updateQuestion(questionData: any) {
             let returnValue: businessmodelQuestion.Question | null | any = null;
 
             try {
-                const [results, _field] = await pool.promise().execute<RowDataPacket[]>(`
+                const [results, _field] = await pool.promise().execute(`
                     update Faq SET name = '${questionData.name}',
                     answer = '${questionData.answer}', 
                     FaqTopic_name = '${questionData.topic}' 
@@ -78,6 +77,12 @@ export namespace faqData {
             return returnValue;
         }
 
+        /**
+         * de functie die daadwerkelijk alle vragen binnen een topic ophaalt
+         * @param topic de topic waarbinnen we zoeken
+         * @returns alle vragen en bijbehorende antwoorden binnen een topic
+         * @author Melissa Blankenburgh
+         */
         public async getFaqsByTopic(topic: string): Promise<BusinessModelTopic.Topic | null> {
             let returnValueArray: BusinessModelTopic.Topic | null = null;
 
