@@ -24,8 +24,8 @@ export class SingletonFaq {
      * @returns alle FAQ-vragen, gesorteerd op topic
      * @author Melissa Blankenburgh
      */
-    public createFaqs(DatabaseRows: FaqQuestionData[]): businessmodelFaq.Faq[] | null {
-        let returnValueArray: businessmodelFaq.Faq[] = [];
+    public createFaqs(DatabaseRows: FaqQuestionData[]): businessmodelFaq[] | null {
+        let returnValueArray: businessmodelFaq[] = [];
         const accountQuestions = [];
         const projectQuestions = [];
         const purchaseQuestions = [];
@@ -49,9 +49,9 @@ export class SingletonFaq {
             }
         }
 
-        returnValueArray.push(new businessmodelFaq.Faq("Accounts", accountQuestions, accountAnswers));
-        returnValueArray.push(new businessmodelFaq.Faq("Projects", projectQuestions, projectAnswers));
-        returnValueArray.push(new businessmodelFaq.Faq("Purchases", purchaseQuestions, purchaseAnswers));
+        returnValueArray.push(new businessmodelFaq("Accounts", accountQuestions, accountAnswers));
+        returnValueArray.push(new businessmodelFaq("Projects", projectQuestions, projectAnswers));
+        returnValueArray.push(new businessmodelFaq("Purchases", purchaseQuestions, purchaseAnswers));
 
         return returnValueArray;
     }
@@ -62,13 +62,13 @@ export class SingletonFaq {
      * @returns bruibare JSON data
      * @author Melissa Blankenburgh
      */
-    public createQuestion(DatabaseRow: businessmodelQuestion.Question[]) {
+    public createQuestion(DatabaseRow: businessmodelQuestion[]) {
         const returnValue: any = [];
         /*
         Dit is in een for-loop die maar één keer draait. anders werkt hij niet
         */
         for (let i = 0; i < DatabaseRow.length; i++) {
-            returnValue.push(new businessmodelQuestion.Question(DatabaseRow[i].name, DatabaseRow[i].answer, DatabaseRow[i].topic, DatabaseRow[i].name))
+            returnValue.push(new businessmodelQuestion(DatabaseRow[i].name, DatabaseRow[i].answer, DatabaseRow[i].topic, DatabaseRow[i].name))
         }
         return returnValue[0];
 
@@ -81,14 +81,14 @@ export class SingletonFaq {
      * @returns bruibare JSON data
      * @author Melissa Blankenburgh
      */
-    public createTopic(DatabaseRows: FaqQuestionData[]): BusinessModelTopic.Topic | null {
+    public createTopic(DatabaseRows: FaqQuestionData[]): BusinessModelTopic | null {
         const questions = [];
         const answers = [];
         for (let i = 0; i < DatabaseRows.length; i++) {
             questions.push(DatabaseRows[i].name);
             answers.push(DatabaseRows[i].answer)
         }
-        const returnValueArray = new BusinessModelTopic.Topic(questions, answers)
+        const returnValueArray = new BusinessModelTopic(questions, answers)
         return returnValueArray
     }
 }

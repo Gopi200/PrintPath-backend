@@ -1,14 +1,12 @@
 import { FaqQuestionData } from "../../util/JSONObjects";
 
-export namespace BusinessModelTopic {
-    export class Topic{
+export class BusinessModelTopic {
 
-        constructor(
-            private questions: Array<string>,
-            private answers: Array<string>,
-        ) {
-            
-        }
+    constructor(
+        private questions: Array<string>,
+        private answers: Array<string>,
+    ) {
 
     }
+
 }

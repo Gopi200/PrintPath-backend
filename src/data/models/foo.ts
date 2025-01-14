@@ -22,22 +22,22 @@ export namespace mysqlData {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>("SELECT * FROM `Foo` where id = ?", [id]);
                 returnValue = SingletonFoo.initializer().createFoo(results[0] as FooData);
             } catch (error) {
-                console.log(error);
+                console.error(error);
             }
 
             return returnValue;
         }
 
 
-        public async getFoos(): Promise<businessmodel.Foo[] | null > {
+        public async getFoos(): Promise<businessmodel.Foo[] | null> {
 
             let returnValueArray: businessmodel.Foo[] | null = null;
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>
-                ("SELECT * FROM `Foo`");
+                    ("SELECT * FROM `Foo`");
                 returnValueArray = SingletonFoo.initializer().createFoos(results as FooData[]);
-            } catch(error) {
+            } catch (error) {
 
             }
             return returnValueArray;

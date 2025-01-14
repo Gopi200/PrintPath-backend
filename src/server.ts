@@ -1,9 +1,9 @@
 import express from 'express';
 import { business } from './business/service/ServiceFoo';
-import { businessFaq } from './business/service/serviceFaq';
+import { ServiceFaq } from './business/service/serviceFaq';
 import * as foo from './controllers/foocontroller';
 import * as faq from "./controllers/faqController";
-import { crudInterface } from './data/Interface/crudInterface';
+import { crudInterface } from './data/Interface/faqInterface';
 import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
 import { pool } from './util/database';
 
@@ -44,7 +44,7 @@ app.get("/foo/:id", (req, res) => {
 app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt. 
 
   let mysql: crudInterface = new MysqlCrudInterface();     //maak een nieuwe instance van het crudInterface class
-  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);    //maak een nieuwe instance van de Service class
+  let faqService: ServiceFaq = new ServiceFaq(mysql);    //maak een nieuwe instance van de Service class
   let faqController: faq.faqController = new faq.faqController(faqService);   // maak een nieuwe instance van de faqcontroller class
   faqController.getFaqs(req, res);    //roep de functie getFaqs aan. Deze functie heeft alle hiervoor aangeroepen objecten nodig
 
@@ -55,10 +55,10 @@ app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
  */
 app.get("/question/:question", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
-  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+  let faqService: ServiceFaq = new ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.getQuestionById(req, res);
-})
+});
 
 /**
  * endpoint voor het aanpassen van een vraag
@@ -66,20 +66,20 @@ app.get("/question/:question", (req, res) => {
  */
 app.put("/faq", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
-  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+  let faqService: ServiceFaq = new ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.editQuestion(req, res);
-})
+});
 /**
  * endpoint voor alle vragen binnen een topic ophalen
  * @author Melissa
  */
 app.get("/topic/:topic", (req, res) => {
   let mysql: crudInterface = new MysqlCrudInterface();
-  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+  let faqService: ServiceFaq = new ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.getFaqsByTopic(req, res);
-})
+});
 
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
