@@ -40,7 +40,6 @@ app.post("/user/login", (req, res) => {
   UserController.initializer(userService).checkUserCredentials(req, res);
 });
 
-// TODO: Add comments to all newly made functions.
 app.get("/countries", (req, res) => {
   const countryCrud: CountriesCrudInterface = new CountriesCrud();
   const countryService: CountriesService = new CountriesService(countryCrud);
