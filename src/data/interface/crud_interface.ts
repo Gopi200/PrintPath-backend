@@ -11,8 +11,8 @@ export interface crudInterface {
 }
 
 export interface UserCrudInterface {
-    createUser(userData: UserData): Promise<boolean>;
-    readUser(user: string): Promise<UserBusinessModel | null>
+    createUser(userData: UserData): Promise<UserBusinessModel | null>;
+    readUser(userData: UserData): Promise<UserBusinessModel | null>
     updateUser(): void;
     deleteUser(): void;
 }

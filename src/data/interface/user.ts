@@ -11,20 +11,27 @@ export class UserCrud implements UserCrudInterface {
         this.userDataModel = new UserDataModel();
     }
 
-    async createUser(userData: UserData): Promise<boolean> {
-        const succes: boolean = await this.userDataModel.createUser(userData);
+    /**
+     * Passes the UserData to the UserDataModel.
+     * @param userData UserData gotten from a request.
+     * @returns Returns the UserBusinessModel of the user if creation is succesful, otherwise returns null.
+     */
+    async createUser(userData: UserData): Promise<UserBusinessModel | null> {
+        const userBusinessModel: UserBusinessModel | null = await this.userDataModel.createUser(userData).then((userBusinessModel: UserBusinessModel | null) => {
+            return userBusinessModel;
+        });
 
-        // TODO: User still needs to be made and stored as a businessmodel.
-        return succes;
+        return userBusinessModel;
     }
-    async readUser(user: string): Promise<UserBusinessModel | null> {
-        let returnValue: UserBusinessModel | null = null;
 
-        returnValue = await this.userDataModel.getUserPassword(user).then((userCredentials: UserBusinessModel | null) => {
+    async readUser(userData: UserData): Promise<UserBusinessModel | null> {
+        let userBusinessModel: UserBusinessModel | null = null;
+
+        userBusinessModel = await this.userDataModel.getUserPassword(userData).then((userCredentials: UserBusinessModel | null) => {
             return userCredentials;
         });
 
-        return returnValue;
+        return userBusinessModel;
     }
     updateUser(): void {
         throw new Error("Method not implemented.");

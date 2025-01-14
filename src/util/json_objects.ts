@@ -19,8 +19,3 @@ export interface UserData {
 export interface CountryName {
     name: string;
 }
-
-export interface LoggedInUser {
-    authorizationToken: string;
-    email: string;
-}

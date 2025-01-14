@@ -1,6 +1,4 @@
 import * as express from 'express';
-import * as bcrypt from 'bcryptjs';
-import * as jwt from 'jsonwebtoken';
 import { UserBusinessModel } from '../business/model/user';
 import { UserCrudInterface } from '../data/interface/crud_interface';
 import { UserCrud } from '../data/interface/user';
@@ -21,8 +19,11 @@ export class PrivateController {
     }
 
     public async getPrivateResource(req: express.Request, res: express.Response): Promise<void> {
-        if (await UserController.initializer().checkAuthorization(req.headers)) {
-            res.status(200).json(JSON.stringify({ "Private": "Hello World!" })); // TODO: Check for the best HTTP code.
+        const userCrud: UserCrudInterface = new UserCrud();
+        const userService: UserService = new UserService(userCrud);
+        const email: string | null = UserController.initializer(userService).checkAuthorization(req.headers);
+        if (email != null) {
+            res.status(200).json(JSON.stringify({ "Private": "Hello World!" }));
         } else {
             res.status(401).send("Unauthorized.")
         }

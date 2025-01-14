@@ -7,97 +7,90 @@ import { UserCredentialSingleton as UserSingleton } from "../../util/user_factor
 
 
 export class UserDataModel {
-    users: UserBusinessModel[];
+    constructor() { }
 
-    constructor() {
-        this.users = [];
-    }
-
-    private cacheUser(userData: UserData): void {
-        for (let i = 0; i < this.users.length; i++) {
-            if (this.users[i].getEmail() == userData.email) {
-                return;
-            }
-        }
-        this.users.push(UserSingleton.initializer().createUserBusinessModel(userData));
-    }
-
-    async createUser(userData: UserData): Promise<boolean> {
-        let returnValue: boolean = true;
+    /**
+     * Creates a user along with an corresponding address and password in the database with the given UserData.
+    * @param userData UserData gotten from a request.
+    * @returns Returns the UserBusinessModel of the user if creation is succesful, otherwise returns null.
+    */
+    async createUser(userData: UserData): Promise<UserBusinessModel | null> {
         const password = bcrypt.hashSync(userData.password, 10);
+        let userBusinessModel: UserBusinessModel | null = null;
 
         try {
             // Pool.query() allows multiple queries, the standard Pool.execute() does not.
             // The result is an array of the results of the multiple queries.
             const [results, _field]: [RowDataPacket[][], FieldPacket[]] = await pool.promise().query<RowDataPacket[][]>(
-                // TODO: See if you can leave out fields that aren't being passed data.
                 `
-INSERT INTO Address (Country_abbreviation, countrySpecification, street, houseNumber, city, postalCode) VALUES ((SELECT abbreviation FROM Country WHERE name = ?), ?, ?, ?, ?, ?);
+INSERT INTO Address (Country_abbreviation, street, houseNumber, city, postalCode) VALUES ((SELECT abbreviation FROM Country WHERE name = ?), ?, ?, ?, ?);
 INSERT INTO User (username, email, firstName, lastName, shippingHouseNumber, shippingPostalCode) VALUES (?, ?, ?, ?, ?, ?);
-INSERT INTO Password (User_email, salt, password) VALUES (?, ?, ?);
+INSERT INTO Password (User_email, password) VALUES (?, ?);
 `,
                 [
-                    userData.country, "", userData.street, userData.houseNumber, userData.city, userData.postalCode,
+                    userData.country, userData.street, userData.houseNumber, userData.city, userData.postalCode,
                     userData.username, userData.email, userData.firstName, userData.lastName, userData.houseNumber, userData.postalCode,
-                    userData.email, "", password
+                    userData.email, password
                 ]);
 
-            this.cacheUser(userData);
+            userBusinessModel = UserSingleton.initializer().createUserBusinessModel(userData);
         } catch (error) {
             console.log(error);
-            returnValue = false;
         }
 
-        return returnValue;
+        return userBusinessModel;
     }
 
-    public async getUserPassword(user: string): Promise<UserBusinessModel | null> {
-        // TODO: Add error handling for when there is no user.
-        // TODO: This line doesn't do anything, remove or integrate.
-        let returnValue: UserBusinessModel | null = null;
-
-        // TODO: Find another solution that isn't RegEx.
-        if (RegExp(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,5})+$/, 'g').exec(user)) {
-            return this.getUserPasswordEmail(user)
+    public async getUserPassword(userData: UserData): Promise<UserBusinessModel | null> {
+        if (userData.email != undefined) {
+            return this.getUserPasswordEmail(userData);
+        } else if (userData.username != undefined) {
+            return this.getUserPasswordUsername(userData);
         } else {
-            return this.getUserPasswordUsername(user);
+            return null;
         }
     }
 
-    // TODO: Below functions have repeating code, see how much that can be avoided.
-    public async getUserPasswordUsername(username: string): Promise<UserBusinessModel | null> {
-        let returnValue: UserBusinessModel | null = null;
+    public async getUserPasswordUsername(userData: UserData): Promise<UserBusinessModel | null> {
+        let userBusinessModel: UserBusinessModel | null = null;
 
         try {
             // TODO: Get more data out of the query.
-            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;", [username]);
-            let userData: UserData = results[0] as UserData;
-            // TODO: Optimize below.
-            this.cacheUser(userData);
-            console.log(this.users);
-            returnValue = UserSingleton.initializer().createUserBusinessModel(userData);
+            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>(
+                `
+SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;
+`,
+                [userData.username]
+            );
+
+            const databaseUserData: UserData = results[0] as UserData;
+            if (databaseUserData != undefined) {
+                userBusinessModel = UserSingleton.initializer().createUserBusinessModel(databaseUserData);
+            }
         } catch (error) {
-            returnValue = null;
+            console.log(error);
         }
 
-        return returnValue;
+        return userBusinessModel;
     }
 
-    public async getUserPasswordEmail(email: string): Promise<UserBusinessModel | null> {
-        let returnValue: UserBusinessModel | null = null;
+    public async getUserPasswordEmail(userData: UserData): Promise<UserBusinessModel | null> {
+        let userBusinessModel: UserBusinessModel | null = null;
 
         try {
             // TODO: Get more data out of the query.
-            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.email = ?;", [email]);
-            let userData: UserData = results[0] as UserData;
-            // TODO: Optimize below.
-            this.cacheUser(userData);
-            console.log(this.users);
-            returnValue = UserSingleton.initializer().createUserBusinessModel(userData);
+            const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>(
+                `
+SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.email = ?;
+`,
+                [userData.email]
+            );
+            let databaseUserData: UserData = results[0] as UserData;
+            userBusinessModel = UserSingleton.initializer().createUserBusinessModel(databaseUserData);
         } catch (error) {
-            returnValue = null;
+            console.log(error);
         }
 
-        return returnValue;
+        return userBusinessModel;
     }
 }

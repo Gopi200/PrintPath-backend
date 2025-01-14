@@ -1,93 +1,102 @@
 import * as express from 'express';
-import * as bcrypt from 'bcryptjs';
-import * as jwt from 'jsonwebtoken';
 import { UserBusinessModel } from '../business/model/user';
-import { UserCrudInterface } from '../data/interface/crud_interface';
-import { UserCrud } from '../data/interface/user';
 import { UserService } from '../business/service/user';
 import { IncomingHttpHeaders } from 'http';
-import { LoggedInUser, UserData } from '../util/json_objects'
+import { UserData } from '../util/json_objects'
+import { UserCrud } from '../data/interface/user';
+import { UserCrudInterface } from '../data/interface/crud_interface';
 
+/**
+ * Used to be able to interface with the data of users.
+ * @author Dewin van Zaanen
+ */
 export class UserController {
     static obj: UserController | null;
-    private loggedInUsers: Array<LoggedInUser>;
 
     private constructor(private userService: UserService) {
-        this.loggedInUsers = [];
     }
 
+    /**
+     * Used to be able to interface with UserController.
+     * @param userService The UserService that UserController will use to pass down data for incoming requests. If the parameter is not defined then UserController will use a standard UserService.
+     * @returns Returns the only instance of class UserController.
+     * @author Dewin van Zaanen
+     */
     public static initializer(userService?: UserService): UserController {
         if (UserController.obj != null) {
             return UserController.obj;
-        } else if (userService) {
-            const userController: UserController = new UserController(userService);
-            UserController.obj = userController;
-            return UserController.obj;
-        } else {
-            throw Error("UserService is undefined, please pass in a UserService if UserController.obj is undefined.");
         }
+
+        if (userService == undefined) {
+            const userCrud: UserCrudInterface = new UserCrud();
+            userService = new UserService(userCrud);
+        }
+
+        const userController: UserController = new UserController(userService);
+        UserController.obj = userController;
+        return UserController.obj;
     }
 
-    public checkAuthorization(requestHeaders: IncomingHttpHeaders): boolean {
+    /**
+     * Checks if the authorization header which contains the authToken is cached.
+     * @param requestHeaders Headers of the HTTP request. This is usually req.headers.
+     * @returns Returns the email corresponding to the authToken gotten from the authorization header or null if there is no corresponding email.
+     * @author Dewin van Zaanen
+     */
+    public checkAuthorization(requestHeaders: IncomingHttpHeaders): string | null {
         if (requestHeaders.authorization == undefined) {
-            return false;
+            return null;
         }
-        for (let i = 0; i < this.loggedInUsers.length; i++) {
-            if (this.loggedInUsers[i].authorizationToken as string == requestHeaders.authorization!) {
-                return true;
-            }
-        }
-        return false;
+        const email: string | null = this.userService.checkAuthorization(requestHeaders);
+
+        return email;
     }
 
+    /**
+     * Creates a user with the data give in the request body. Sends back an authToken if it's succesful, otherwise it returns status code 400.
+     * @param req HTTP request being sent by the client.
+     * @param res HTTP request to be sent by the server.
+     * @author Dewin van Zaanen
+     */
     public async createUser(req: express.Request, res: express.Response): Promise<void> {
-        // TODO: Here you can catch errors that happened in the lower function calls. Based on the catched error message, we can decide what to give to the client.
-
-        let succes: boolean = await this.userService.createUser(req.body as UserData);
-        if (succes) {
-            // TODO: Currently copied from logincontroller.
-            // TODO: Make function and actually save it in the factorysingleton along with the UserBusinessModel.
-            const authorizationToken: string = jwt.sign(req.body.username as string, process.env.AuthPrivateKey as string); // TODO: Check for remember me.
-            const email: string = req.body.email!;
-            this.loggedInUsers.push({ authorizationToken, email });
-
-            // TODO: Why are we sending this back and not just grabbing it from the frontend?
-            res.status(201).json(JSON.stringify({ "authToken": authorizationToken, "email": req.body.email })); // TODO: Check for the best HTTP code.
-        } else {
-            res.status(400).send("Can't create user.")
+        try {
+            const userBusinessModel: UserBusinessModel | null = await this.userService.createUser(req.body as UserData);
+            if (userBusinessModel != null) {
+                res.status(201).json(JSON.stringify({ "authToken": userBusinessModel.getAuthToken() }));
+            } else {
+                // If an error occurs in SQL query or the userData doesn't meet the requirements in UserService then userBusinessModel will be null.
+                // We can assume that the error is caused by one of the necessary items in UserData not being defined.
+                res.status(400).send();
+            }
+        } catch (error) {
+            console.log(error);
+            res.status(500).send();
         }
     }
 
+    /**
+     * Checks if the user credentials given in req.body correspond to a user and returns an authToken if so with supplementary data.
+     * @param req HTTP request being sent by the client.
+     * @param res HTTP request to be sent by the server.
+     * @author Dewin van Zaanen
+     */
     public async checkUserCredentials(req: express.Request, res: express.Response): Promise<void> {
-        // req.body.user can be either the username or user email.
-        let userCredentials: UserBusinessModel | null = await this.userService.getUserPassword(req.body.user);
+        try {
+            const userData: UserData = req.body as UserData;
+            let userBusinessModel: UserBusinessModel | null = await this.userService.checkUserCredentials(userData);
 
-        // TODO: Cleanup function.
-        if (userCredentials == null) {
-            res.status(404).send("User not found.");
-        } else {
-            let saltedAndHashedPassword = userCredentials.getSaltedAndHashedPassword()
-            if (saltedAndHashedPassword) {
-                // let salt = bcrypt.getSalt(saltedAndHashedPassword);
-                // console.log(saltedAndHashedPassword);
-                // console.log(salt);
-                if (bcrypt.compareSync(req.body.password, saltedAndHashedPassword)) {
-                    console.log(JSON.stringify(userCredentials)); // TODO: Remove line.
-                    // TODO: Make function and actually save it in the factorysingleton along with the UserBusinessModel.
-                    // TODO: Change name of authToken on frontend to autherizationToken.
-                    const authorizationToken = jwt.sign(userCredentials.getUsername()!, process.env.AuthPrivateKey as string); // TODO: Check for remember me.
-                    this.loggedInUsers.push({ authorizationToken, email: userCredentials.getEmail()! });
-                    console.log(`AuthToken: ${authorizationToken}`);
-
-                    if (RegExp(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,5})+$/, 'g').exec(req.body.user)) {
-                        res.status(201).json({ "authToken": authorizationToken, "username": userCredentials.getUsername() }); // TODO: Check for the best HTTP code.
-                    } else {
-                        res.status(201).json({ "authToken": authorizationToken, "email": userCredentials.getEmail() }); // TODO: Check for the best HTTP code.
-                    }
+            if (userBusinessModel != null) {
+                if (userData.email != undefined) {
+                    res.status(200).json({ "authToken": userBusinessModel.getAuthToken(), "username": userBusinessModel.getUsername() });
                 } else {
-                    res.status(404).send("Password is incorrect."); // TODO: Check for the best HTTP code.
+                    res.status(200).json({ "authToken": userBusinessModel.getAuthToken(), "email": userBusinessModel.getEmail() });
                 }
+            } else {
+                res.status(404).send("Incorrect Credentials");
             }
+        } catch (error) {
+            console.log(error);
+            res.status(500).send();
         }
     }
 }
