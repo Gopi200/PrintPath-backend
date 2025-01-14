@@ -4,7 +4,7 @@ import { ServiceFaq } from './business/service/serviceFaq';
 import * as foo from './controllers/foocontroller';
 import * as faq from "./controllers/faqController";
 import { crudInterface } from './data/Interface/faqInterface';
-import { MysqlCrudInterface } from './data/Interface/faqcrudinterface';
+import { MysqlCrudInterface } from './data/Interface/faqCrudinterface';
 import { pool } from './util/database';
 
 const app = express();
