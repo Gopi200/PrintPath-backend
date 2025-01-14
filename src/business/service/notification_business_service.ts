@@ -22,10 +22,11 @@ export class NotificationBusinessService {
      *
      * @author Jordy Mol
      * @param userEmail Email of the user
+     * @param archived Archived filter
      * @returns { Promise<NotificationModel | null> }
      */
-    public getNotifications(userEmail: string): Promise<NotificationModel | null> {
-        return this.notificationSQLCrud.read(userEmail);
+    public getNotifications(userEmail: string, archived: boolean): Promise<NotificationModel | null> {
+        return this.notificationSQLCrud.read(userEmail, archived);
     }
 
     /**

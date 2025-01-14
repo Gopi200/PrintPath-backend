@@ -16,7 +16,8 @@ export interface crudInterface {
 export interface NotificationCrudInterface {
     create(): void;
     read(
-        userEmail: string
+        userEmail: string,
+        archived: boolean
     ): Promise<NotificationModel | null>;
     update(
         type: string,

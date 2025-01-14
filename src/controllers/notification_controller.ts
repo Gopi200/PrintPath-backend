@@ -24,10 +24,11 @@ export class NotificationController {
      * @author Jordy Mol
      * @param req The express request object
      * @param res The express response object
+     * @param archived Archived filter
      */
-    async getNotifications(req: Request, res: Response) {
+    async getNotifications(req: Request, res: Response, archived: boolean) {
         //TODO: Get email from logged in user
-        const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications('jordy.mol2@hva.nl');
+        const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications('jordy.mol2@hva.nl', archived);
 
         if (notificationData === null) {
             res.sendStatus(404);

@@ -22,12 +22,13 @@ export class NotificationSQLCrud implements NotificationCrudInterface {
     /**
      * Get the notifications for the user
      *
-     * @param userEmail Email of the user
      * @author Jordy Mol
+     * @param userEmail Email of the user
+     * @param archived Archived filter
      * @returns { Promise<NotificationModel | null> }
      */
-    read(userEmail: string): Promise<NotificationModel | null> {
-        return this.notificationDataModel.getNotifications(userEmail);
+    read(userEmail: string, archived: boolean): Promise<NotificationModel | null> {
+        return this.notificationDataModel.getNotifications(userEmail, archived);
     }
 
     /**

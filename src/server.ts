@@ -48,8 +48,16 @@ app.get("/notifications", (req, res) => {
     new NotificationBusinessService(
       new NotificationSQLCrud(new NotificationDataModel)
     )
-  ).getNotifications(req, res);
+  ).getNotifications(req, res, false);
 });
+
+app.get("/notifications/archived", (req, res) => {
+  new NotificationController(
+    new NotificationBusinessService(
+      new NotificationSQLCrud(new NotificationDataModel)
+    )
+  ).getNotifications(req, res, true);
+})
 
 app.patch("/notification/:type", (req, res) => {
   new NotificationController(

@@ -36,10 +36,12 @@ export class NotificationDataModel {
      *
      * @author Jordy Mol
      * @param userEmail Email of the user to get the notifications from
+     * @param archived Archived filter
      * @returns { Promise<NotificationModel | null> }
      */
     public async getNotifications(
-        userEmail: string
+        userEmail: string,
+        archived: boolean
     ): Promise<NotificationModel | null> {
         try {
             const [rows] = await pool.promise().execute<RowDataPacket[]>(
@@ -69,12 +71,12 @@ export class NotificationDataModel {
                 WHERE
                     User.email = ?
                     AND
-                    UserNotification.archived = false
+                    UserNotification.archived = ?
                 ORDER BY
                     Notification.sentAt
                 LIMIT 20
                 `,
-                [userEmail]
+                [userEmail, archived]
             );
             return createNotificationModel(rows[0] as NotificationsData);
         } catch (err) {
