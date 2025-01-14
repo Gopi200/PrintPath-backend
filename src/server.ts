@@ -1,8 +1,12 @@
 import express from 'express';
 import { business } from './business/service/ServiceFoo';
 import * as foo from './controllers/foocontroller';
-import { crudInterface } from './data/Interface/crudInterface';
-import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
+import { crudInterface } from './data/interface/crudInterface';
+import { MysqlCrudInterface } from './data/interface/mysqlcrudinterface';
+import { ContactController } from './controllers/contact_controller';
+import { ContactBusinessService } from './business/service/contact_business_service';
+import { ContactSQLCrud } from './data/interface/contact_sql_crud';
+import { ContactDataModel } from './data/model/contact_data_model';
 import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/Interface/carousel_data_interface';
@@ -38,7 +42,7 @@ app.get("/", (req, res) => {
   res.status(200).json({ Reply: "Hello world!" });
 });
 
-app.get("/foo/:id", (req, res) => { 
+app.get("/foo/:id", (req, res) => {
   //TODO: het aanmaken van deze objecten moet je niet bij elke request doen. Oplossing is om een singleton te gebruiken.
   let mysql: crudInterface = new MysqlCrudInterface();
   let fooService: business.ServiceFoo = new business.ServiceFoo(mysql);
@@ -46,11 +50,27 @@ app.get("/foo/:id", (req, res) => {
   fooController.getFooById(req, res);
 });
 
-app.get("/carousel", (req:express.Request, res:express.Response) => {
-  const carouselDataModel:CarouselDataModel = new CarouselDataModel();
-  const carouselDataInterface:CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
-  const carouselBusinessService:CarouselBusinessService = new CarouselBusinessService(carouselDataInterface);
-  const carouselController:CarouselController = new CarouselController(carouselBusinessService);
+app.get("/contact/prefill", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).getPrefillData(req, res);
+});
+
+app.post("/contact", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).sendQuestion(req, res);
+})
+
+app.get("/carousel", (req: express.Request, res: express.Response) => {
+  const carouselDataModel: CarouselDataModel = new CarouselDataModel();
+  const carouselDataInterface: CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
+  const carouselBusinessService: CarouselBusinessService = new CarouselBusinessService(carouselDataInterface);
+  const carouselController: CarouselController = new CarouselController(carouselBusinessService);
   carouselController.getProjects(req, res);
 });
 
