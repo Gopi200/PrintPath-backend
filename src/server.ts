@@ -8,7 +8,6 @@ import { CarouselBusinessService } from './business/service/carousel_business_se
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
 import { CarouselDataModel } from './data/model/carousel_data_model';
 import { UserController } from './controllers/user';
-import { PrivateController } from './controllers/private';
 import { UserService } from './business/service/user';
 import { UserCrud } from './data/interface/user';
 
@@ -53,10 +52,6 @@ app.post("/user/register", (req, res) => {
   const userCrud: UserCrudInterface = new UserCrud();
   const userService: UserService = new UserService(userCrud);
   UserController.initializer(userService).createUser(req, res);
-});
-
-app.get("/private-resource", (req, res) => {
-  PrivateController.initializer().getPrivateResource(req, res);
 });
 
 app.get("/carousel", (req: express.Request, res: express.Response) => {
