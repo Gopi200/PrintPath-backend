@@ -1,6 +1,6 @@
 export interface FooData {
-    id:string;
-    description:string;
+    id: string;
+    description: string;
 }
 
 export interface NotificationData {
@@ -15,4 +15,10 @@ export interface NotificationData {
 export interface NotificationsData {
     notificationAmount: number;
     notificationData: Array<NotificationData>
+}
+
+export interface FaqQuestionData {
+    name: string;
+    answer: string;
+    topic: string;
 }

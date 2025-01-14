@@ -1,6 +1,8 @@
 import express from 'express';
 import { business } from './business/service/ServiceFoo';
+import { businessFaq } from './business/service/serviceFaq';
 import * as foo from './controllers/foocontroller';
+import * as faq from "./controllers/faqController";
 import { crudInterface } from './data/Interface/crudInterface';
 import { MysqlCrudInterface } from './data/Interface/mysqlcrudinterface';
 import { NotificationController } from './controllers/notification_controller';
@@ -11,11 +13,13 @@ import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/Interface/carousel_data_interface';
 import { CarouselDataModel } from './data/models/carousel_data_model';
+import { pool } from './util/database';
 
 const app = express(); //creates an express application. Exported from express module.
 
 app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
+  res.setHeader('Access-Control-Allow-Origin', 'http://127.0.0.1:8080');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
   res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
   res.setHeader('Access-Control-Allow-Credentials', "true");
@@ -68,6 +72,21 @@ app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselController: CarouselController = new CarouselController(carouselBusinessService);
   carouselController.getProjects(req, res);
 });
+app.get("/faqs", (req, res) => {
+
+  let mysql: crudInterface = new MysqlCrudInterface();
+  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+  let faqController: faq.faqController = new faq.faqController(faqService);
+  faqController.getFaqs(req, res);
+
+});
+
+app.get("/topic/:topic", (req, res) => {
+  let mysql: crudInterface = new MysqlCrudInterface();
+  let faqService: businessFaq.ServiceFaq = new businessFaq.ServiceFaq(mysql);
+  let faqController: faq.faqController = new faq.faqController(faqService);
+  faqController.getFaqsByTopic(req, res);
+})
 
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
