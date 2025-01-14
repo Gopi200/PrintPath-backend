@@ -9,7 +9,7 @@ export interface CommentRepliesCrudInterface {
     content: string,
     Comment_User_email: string,
     Comment_createdAt: number
-  ): void;
+  ): Promise<CommentRepliesModel>;
   read(
     User_email: string,
     sentAt: number,

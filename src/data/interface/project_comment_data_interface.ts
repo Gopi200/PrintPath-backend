@@ -13,8 +13,8 @@ export class ProjectCommentSQLCrud implements ProjectCommentsCrudInterface {
     content: string,
     Project_username: string,
     Project_createdAt: number
-  ): void {
-    this.projectCommentDataModel.placeComment(
+  ): Promise<ProjectCommentsModel> {
+    return this.projectCommentDataModel.placeComment(
       User_email,
       content,
       Project_username,

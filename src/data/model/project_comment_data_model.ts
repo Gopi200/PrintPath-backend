@@ -9,15 +9,13 @@ import { createCommentRepliesModels } from "./comment_reply_data_model";
 /**
  * Creates project comment business models from comment data
  * @author Robin Walthuis
- * @param rows The project comment data as received from the database
+ * @param row The project comment data as received from the database
  * @returns An array of project comment business model objects
  */
-function createProjectCommentsModels(
-  rows: ProjectCommentData[]
-): ProjectCommentsModel[] {
-  return rows.map(
-    (row) =>
-      new ProjectCommentsModel(
+function createProjectCommentsModel(
+  row: ProjectCommentData
+): ProjectCommentsModel {
+  return new ProjectCommentsModel(
         row.content,
         +row.sentAt,
         row.username,
@@ -25,8 +23,7 @@ function createProjectCommentsModels(
         row.isBacker == 1,
         row.User_email,
         row.replyAmount,
-        row.replies !== null ? createCommentRepliesModels(row.replies) : null
-      )
+        row.replies !== null ? row.replies.map((reply) => createCommentRepliesModels(reply)) : null
   );
 }
 
@@ -138,7 +135,7 @@ LIMIT ? OFFSET ?;
 `,
         [username, createdAt, limit, offset]
       );
-      return createProjectCommentsModels(rows as ProjectCommentData[]);
+      return rows.map((row) => createProjectCommentsModel(row as ProjectCommentData))
     } catch (err) {
       console.log(err);
     }
@@ -154,18 +151,47 @@ LIMIT ? OFFSET ?;
    * @param Project_username The username of the user who created the project
    * @param Project_createdAt The timestamp at which the project was created
    */
-  public placeComment(
+  public async placeComment(
     User_email: string,
     content: string,
     Project_username: string,
     Project_createdAt: number
-  ): void {
-    void pool
+  ): Promise<ProjectCommentsModel> {
+    const sentAt = Math.floor(Date.now()/1000)
+    const [rows] = await pool
       .promise()
-      .execute<OkPacket>(
-        "INSERT INTO `PrintPath`.`ProjectComment` (`User_email`, `content`, `Project_User_email`, `Project_createdAt`) VALUES (?, ?, (SELECT email FROM PrintPath.User WHERE username=?), FROM_UNIXTIME(?));",
-        [User_email, content, Project_username, Project_createdAt]
+      .query<RowDataPacket[]>(
+        `INSERT INTO PrintPath.ProjectComment (User_email, content, sentAt, Project_User_email, Project_createdAt) VALUES (?, ?, FROM_UNIXTIME('${sentAt}'), (SELECT email FROM PrintPath.User WHERE username=?), FROM_UNIXTIME(?));
+        SELECT 
+    User.username,
+    User.profilePicturePath,
+    (SELECT 
+            CASE
+                    WHEN Project.name IS NULL THEN FALSE
+                    ELSE TRUE
+                END
+        FROM
+            PrintPath.Order
+                INNER JOIN
+            Order_has_ProjectTier ON PrintPath.Order.User_email = Order_has_ProjectTier.Order_User_email
+                AND PrintPath.Order.orderedAt = Order_has_ProjectTier.Order_orderedAt
+                INNER JOIN
+            Project ON Order_has_ProjectTier.ProjectTier_Project_User_email = Project.User_email
+                AND Order_has_ProjectTier.ProjectTier_Project_createdAt = Project.createdAt
+        WHERE
+            ProjectComment.User_email = PrintPath.Order.User_email
+                AND ProjectComment.Project_User_email = Project.User_email
+                AND ProjectComment.Project_createdAt = Project.createdAt) AS isBacker
+FROM
+    PrintPath.ProjectComment
+        INNER JOIN
+    User ON ProjectComment.User_email = User.email
+WHERE
+    ProjectComment.User_email = ?
+        AND ProjectComment.sentAt = FROM_UNIXTIME('${sentAt}');`,
+        [User_email, content, Project_username, Project_createdAt, User_email]
       );
+      return createProjectCommentsModel(Object.assign(rows[1][0], {content: content, sentAt: sentAt, User_email: User_email, replyAmount: 0, replies: []}) as unknown as ProjectCommentData)
   }
 
   /**

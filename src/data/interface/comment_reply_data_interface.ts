@@ -13,8 +13,8 @@ export class CommentReplySQLCrud implements CommentRepliesCrudInterface {
     content: string,
     Comment_User_email: string,
     Comment_sentAt: number
-  ): void {
-    this.commentRepliesDataModel.placeReply(
+  ): Promise<CommentRepliesModel> {
+    return this.commentRepliesDataModel.placeReply(
       User_email,
       content,
       Comment_User_email,

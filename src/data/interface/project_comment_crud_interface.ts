@@ -9,7 +9,7 @@ export interface ProjectCommentsCrudInterface {
     content: string,
     Project_username: string,
     Project_createdAt: number
-  ): void;
+  ): Promise<ProjectCommentsModel>;
   read(
     User_email: string,
     createdAt: number,

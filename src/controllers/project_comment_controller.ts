@@ -53,8 +53,9 @@ export class ProjectCommentController {
    * Takes a request to place a comment
    * @author Robin Walthuis
    * @param req The express request object
+   * @param res The express response object
    */
-  placeComment(req: Request): void {
+  async placeComment(req: Request, res: Response): Promise<void> {
     const requestBody = req.body as {
       authToken: string;
       content: string;
@@ -64,20 +65,22 @@ export class ProjectCommentController {
     const authToken: string = requestBody.authToken;
     //TODONTS Check who the authToken belongs to
     const User_email = authToken;
-    this.projectCommentBusinessService.placeComment(
+    const projectCommentData = await this.projectCommentBusinessService.placeComment(
       User_email,
       requestBody.content,
       requestBody.Project_username,
       +requestBody.Project_createdAt
     );
+    res.status(201).json(projectCommentData)
   }
 
   /**
    * Handles a request to edit a comment
    * @author Robin Walthuis
    * @param req The express request object
+   * @param res The express response object
    */
-  async editComment(req: Request): Promise<void> {
+  async editComment(req: Request, res: Response): Promise<void> {
     const authToken: string = req.body.authToken;
     //TODONTS Check who the authToken belongs to
     const User_email: string = authToken;
@@ -86,14 +89,16 @@ export class ProjectCommentController {
       req.body.sentAt,
       req.body.content
     );
+    res.sendStatus(200)
   }
 
   /**
    * Handles a request to delete a comment
    * @author Robin Walthuis
    * @param req The express request object
+   * @param res The express response object
    */
-  async removeComment(req: Request): Promise<void> {
+  async removeComment(req: Request, res: Response): Promise<void> {
     const authToken: string = req.body.authToken;
     //TODONTS Check who the authToken belongs to
     const User_email: string = authToken;
@@ -101,5 +106,6 @@ export class ProjectCommentController {
       User_email,
       req.body.sentAt
     );
+    res.sendStatus(200)
   }
 }

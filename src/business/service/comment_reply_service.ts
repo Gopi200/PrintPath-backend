@@ -45,7 +45,7 @@ export class CommentReplyBusinessService {
     content: string,
     Comment_User_email: string,
     Comment_sentAt: number
-  ): void {
+  ): Promise<CommentRepliesModel> {
     return this.commentReplySQLCrud.create(
       User_email,
       content,

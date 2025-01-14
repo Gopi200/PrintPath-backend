@@ -44,8 +44,8 @@ export class ProjectCommentBusinessService {
     content: string,
     Project_username: string,
     Project_createdAt: number
-  ): void {
-    this.projectCommentSQLCrud.create(
+  ): Promise<ProjectCommentsModel> {
+    return this.projectCommentSQLCrud.create(
       User_email,
       content,
       Project_username,
