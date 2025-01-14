@@ -1,10 +1,9 @@
 import express from 'express';
-import { business } from './business/service/ServiceFoo';
 import { ServiceFaq } from './business/service/serviceFaq';
 import * as foo from './controllers/foocontroller';
 import * as faq from "./controllers/faqController";
 import { crudInterface } from './data/Interface/faqInterface';
-import { MysqlCrudInterface } from './data/Interface/faqCrudinterface';
+import { MysqlCrudInterface } from './data/Interface/faqcrudinterface';
 import { pool } from './util/database';
 
 const app = express();
@@ -30,13 +29,6 @@ app.get("/", (req, res) => {
   );
 });
 
-app.get("/foo/:id", (req, res) => {
-  //TODO: het aanmaken van deze objecten moet je niet bij elke request doen. Oplossing is om een singleton te gebruiken.
-  let mysql: crudInterface = new MysqlCrudInterface();
-  let fooService: business.ServiceFoo = new business.ServiceFoo(mysql);
-  let fooController: foo.FooController = new foo.FooController(fooService);
-  fooController.getFooById(req, res);
-});
 /**
  * De endpoint voor alle Faq vragen ophalen
  * @author Melissa
