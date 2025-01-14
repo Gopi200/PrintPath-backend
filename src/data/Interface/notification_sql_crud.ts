@@ -31,11 +31,22 @@ export class NotificationSQLCrud implements NotificationCrudInterface {
     }
 
     /**
+     * Update the notification status
+     *
      * @author Jordy Mol
-     * @returns { void }
+     * @param type Read or archived status
+     * @param userEmail Email from the user
+     * @param notificationName Name from the notification
+     * @param notificationSentAt When the notifications was sent
+     * @returns { Promise<void> }
      */
-    update(): void {
-        throw new Error("Method not implemented.");
+    update(
+        type: string,
+        userEmail: string,
+        notificationName: string,
+        notificationSentAt: string
+    ): Promise<void> {
+        return this.notificationDataModel.updateNotification(type, userEmail, notificationName, notificationSentAt);
     }
 
     /**

@@ -51,6 +51,14 @@ app.get("/notifications", (req, res) => {
   ).getNotifications(req, res);
 });
 
+app.patch("/notification/:type", (req, res) => {
+  new NotificationController(
+    new NotificationBusinessService(
+      new NotificationSQLCrud(new NotificationDataModel)
+    )
+  ).updateNotification(req, res);
+});
+
 app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselDataModel: CarouselDataModel = new CarouselDataModel();
   const carouselDataInterface: CarouselDataInterface = new CarouselDataInterface(carouselDataModel);

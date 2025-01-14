@@ -1,7 +1,7 @@
 import { pool } from "../../util/database";
 import { NotificationsData } from "../../util/JSONObjects";
 import { NotificationModel } from "../../business/model/notification_business_model";
-import { RowDataPacket } from "mysql2";
+import { OkPacket, RowDataPacket } from "mysql2";
 
 /**
  * Function to create a new notification model
@@ -82,5 +82,31 @@ export class NotificationDataModel {
         }
 
         return null;
+    }
+
+    /**
+     * Update notification read or archived
+     *
+     * @author Jordy Mol
+     * @param type Read or archived status
+     * @param userEmail Email from the user
+     * @param notificationName Name from the notification
+     * @param notificationSentAt When the notifications was sent
+     * @returns { Promise<void> }
+     */
+    public async updateNotification(
+        type: string,
+        userEmail: string,
+        notificationName: string,
+        notificationSentAt: string
+    ): Promise<void> {
+        try {
+            pool.promise().execute<OkPacket>(
+                "UPDATE `User_has_Notification` SET `" + type + "` = true WHERE `User_email` = ? AND `Notification_name` = ? AND `Notification_sentAt` = FROM_UNIXTIME(?);",
+                [userEmail, notificationName, notificationSentAt]
+            );
+        } catch (err) {
+            console.log(err);
+        }
     }
 }

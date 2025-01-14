@@ -35,4 +35,16 @@ export class NotificationController {
             res.status(200).json(notificationData);
         }
     }
+
+    updateNotification(req: Request, res: Response) {
+        this.notificationBusinessService.updateNotification(
+            req.params.type,
+            //TODO: Get email from authToken
+            "jordy.mol2@hva.nl",
+            req.body.name,
+            req.body.sentAt
+        );
+
+        res.sendStatus(200);
+    }
 }

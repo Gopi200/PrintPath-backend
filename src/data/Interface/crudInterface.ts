@@ -18,6 +18,11 @@ export interface NotificationCrudInterface {
     read(
         userEmail: string
     ): Promise<NotificationModel | null>;
-    update(): void;
+    update(
+        type: string,
+        userEmail: string,
+        notificationName: string,
+        notificationSentAt: string
+    ): Promise<void>;
     delete(): void;
 }
