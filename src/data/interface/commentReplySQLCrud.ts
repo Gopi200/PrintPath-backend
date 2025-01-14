@@ -1,5 +1,5 @@
 import { CommentRepliesModel } from "../../business/model/commentReplies";
-import { CommentRepliesDataModel } from "../models/commentReplies";
+import { CommentRepliesDataModel } from "../model/commentReplies";
 import { CommentRepliesCrudInterface } from "./commentRepliesCrudInterface";
 
 export class CommentReplySQLCrud implements CommentRepliesCrudInterface {

@@ -1,6 +1,6 @@
 import { TagCrudInterface } from "./tag_crud_interface";
 import { TagModel } from "../../business/model/tag";
-import { TagDataModel } from "../models/tag";
+import { TagDataModel } from "../model/tag";
 
 export class TagSQLCrud implements TagCrudInterface {
   constructor(private tagDataModel: TagDataModel) {}

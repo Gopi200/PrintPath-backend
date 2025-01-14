@@ -1,5 +1,5 @@
 import { ProjectCommentsModel } from "../../business/model/projectComment";
-import { ProjectCommentDataModel } from "../models/projectComment";
+import { ProjectCommentDataModel } from "../model/projectComment";
 import { ProjectCommentsCrudInterface } from "./projectCommentCrudInterface";
 
 export class ProjectCommentSQLCrud implements ProjectCommentsCrudInterface {

@@ -1,5 +1,5 @@
 import { ProjectCardModel } from "../../business/model/project_card";
-import { ProjectCardDataModel } from "../models/project_card";
+import { ProjectCardDataModel } from "../model/project_card";
 import { ProjectCardCrudInterface } from "./project_card_crud_interface";
 
 export class ProjectCardSQLCrud implements ProjectCardCrudInterface {

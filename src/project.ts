@@ -1,24 +1,24 @@
 import * as express from "express";
 import { ProjectController } from "./controllers/project";
 import { ProjectBusinessService } from "./business/service/ProjectBusinessService";
-import { ProjectSQLCrud } from "./data/Interface/projectSQLCrud";
+import { ProjectSQLCrud } from "./data/interface/projectSQLCrud";
 import { ProjectCommentBusinessService } from "./business/service/projectComment";
 import { ProjectCommentController } from "./controllers/ProjectCommentController";
-import { ProjectCommentSQLCrud } from "./data/Interface/projectCommentSQLCrud";
+import { ProjectCommentSQLCrud } from "./data/interface/projectCommentSQLCrud";
 import { CommentReplyController } from "./controllers/CommentReply";
 import { CommentReplyBusinessService } from "./business/service/commentReply";
-import { CommentReplySQLCrud } from "./data/Interface/commentReplySQLCrud";
-import { CommentRepliesDataModel } from "./data/models/commentReplies";
-import { ProjectCommentDataModel } from "./data/models/projectComment";
-import { ProjectDataModel } from "./data/models/project";
+import { CommentReplySQLCrud } from "./data/interface/commentReplySQLCrud";
+import { CommentRepliesDataModel } from "./data/model/commentReplies";
+import { ProjectCommentDataModel } from "./data/model/projectComment";
+import { ProjectDataModel } from "./data/model/project";
 import { ProjectCardController } from "./controllers/project_card_controller";
 import { ProjectCardBusinessService } from "./business/service/project_card_business_service";
-import { ProjectCardSQLCrud } from "./data/Interface/project_card_SQL_crud";
-import { ProjectCardDataModel } from "./data/models/project_card";
+import { ProjectCardSQLCrud } from "./data/interface/project_card_SQL_crud";
+import { ProjectCardDataModel } from "./data/model/project_card";
 import { TagController } from "./controllers/tag_controller";
 import { TagBusinessService } from "./business/service/tag_business_service";
-import { TagSQLCrud } from "./data/Interface/tag_SQL_crud";
-import { TagDataModel } from "./data/models/tag";
+import { TagSQLCrud } from "./data/interface/tag_SQL_crud";
+import { TagDataModel } from "./data/model/tag";
 export const projectRouter = express.Router({ mergeParams: true });
 
 projectRouter.use(function (req, res, next) {

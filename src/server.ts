@@ -1,13 +1,13 @@
 import express from "express";
 import { business } from "./business/service/ServiceFoo";
 import * as foo from "./controllers/foocontroller";
-import { crudInterface } from "./data/Interface/crudInterface";
-import { MysqlCrudInterface } from "./data/Interface/mysqlcrudinterface";
+import { crudInterface } from "./data/interface/crudInterface";
+import { MysqlCrudInterface } from "./data/interface/mysqlcrudinterface";
 import { projectRouter } from "./project";
 import { ImageController } from "./controllers/image_controller";
 import { ImageBusinessService } from "./business/service/image_business_service";
-import { ImageDataInterface } from "./data/Interface/image_data_interface";
-import { ImageDataModel } from "./data/models/image_data_model";
+import { ImageDataInterface } from "./data/interface/image_data_interface";
+import { ImageDataModel } from "./data/model/image_data_model";
 
 const app = express();
 

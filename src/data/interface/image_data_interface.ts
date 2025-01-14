@@ -1,4 +1,4 @@
-import { ImageDataModel } from "../models/image_data_model";
+import { ImageDataModel } from "../model/image_data_model";
 import { ImageCrudInterface } from "./image_crud_interface";
 
 export class ImageDataInterface implements ImageCrudInterface {

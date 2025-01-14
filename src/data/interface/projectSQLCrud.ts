@@ -1,5 +1,5 @@
 import { ProjectModel } from "../../business/model/project";
-import { ProjectDataModel } from "../models/project";
+import { ProjectDataModel } from "../model/project";
 import { ProjectCrudInterface } from "./projectCrudInterface";
 
 export class ProjectSQLCrud implements ProjectCrudInterface {

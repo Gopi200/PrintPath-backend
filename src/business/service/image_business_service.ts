@@ -1,4 +1,4 @@
-import { ImageDataInterface } from "../../data/Interface/image_data_interface";
+import { ImageDataInterface } from "../../data/interface/image_data_interface";
 
 export class ImageBusinessService {
 
