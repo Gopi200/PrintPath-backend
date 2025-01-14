@@ -1,4 +1,5 @@
 import * as express from 'express';
+import * as jwt from 'jsonwebtoken';
 import { UserBusinessModel } from '../business/model/user';
 import { UserService } from '../business/service/user';
 import { IncomingHttpHeaders } from 'http';
@@ -13,8 +14,7 @@ import { UserCrudInterface } from '../data/interface/crud_interface';
 export class UserController {
     static obj: UserController | null;
 
-    private constructor(private userService: UserService) {
-    }
+    private constructor(private userService: UserService) { }
 
     /**
      * Used to be able to interface with UserController.
@@ -47,9 +47,13 @@ export class UserController {
         if (requestHeaders.authorization == undefined) {
             return null;
         }
-        const email: string | null = this.userService.checkAuthorization(requestHeaders);
 
-        return email;
+        const userBusinessModel: UserBusinessModel | null = this.userService.checkAuthorization(requestHeaders);
+        if (userBusinessModel != null) {
+            return userBusinessModel!.getEmail()!;
+        } else {
+            return null;
+        }
     }
 
     /**
@@ -75,7 +79,7 @@ export class UserController {
     }
 
     /**
-     * Checks if the user credentials given in req.body correspond to a user and returns an authToken if so with supplementary data.
+     * Checks if the user credentials given in the request body correspond to a user and returns an authToken if so with supplementary data.
      * @param req HTTP request being sent by the client.
      * @param res HTTP request to be sent by the server.
      * @author Dewin van Zaanen
@@ -87,9 +91,9 @@ export class UserController {
 
             if (userBusinessModel != null) {
                 if (userData.email != undefined) {
-                    res.status(200).json({ "authToken": userBusinessModel.getAuthToken(), "username": userBusinessModel.getUsername() });
+                    res.status(200).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!), "username": userBusinessModel.getUsername() });
                 } else {
-                    res.status(200).json({ "authToken": userBusinessModel.getAuthToken(), "email": userBusinessModel.getEmail() });
+                    res.status(200).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!), "email": userBusinessModel.getEmail() });
                 }
             } else {
                 res.status(404).send("Incorrect Credentials");

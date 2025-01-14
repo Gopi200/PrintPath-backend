@@ -3,7 +3,10 @@ import { UserData } from "../../util/json_objects";
 import { UserDataModel } from "../model/user";
 import { UserCrudInterface } from "./crud_interface";
 
-// export class LoginDataModelCRUD implements crudInterface {
+/**
+ * Used to interface with the UserDataModel.
+ * @author Dewin van Zaanen
+ */
 export class UserCrud implements UserCrudInterface {
     private userDataModel: UserDataModel;
 
@@ -15,6 +18,7 @@ export class UserCrud implements UserCrudInterface {
      * Passes the UserData to the UserDataModel.
      * @param userData UserData gotten from a request.
      * @returns Returns the UserBusinessModel of the user if creation is succesful, otherwise returns null.
+     * @author Dewin van Zaanen
      */
     async createUser(userData: UserData): Promise<UserBusinessModel | null> {
         const userBusinessModel: UserBusinessModel | null = await this.userDataModel.createUser(userData).then((userBusinessModel: UserBusinessModel | null) => {
@@ -24,10 +28,16 @@ export class UserCrud implements UserCrudInterface {
         return userBusinessModel;
     }
 
+    /**
+     * Passes the UserData to the UserDataModel.
+     * @param userData UserData gotten from a request.
+     * @returns Returns the UserBusinessModel of the user if the user is found, otherwise returns null.
+     * @author Dewin van Zaanen
+     */
     async readUser(userData: UserData): Promise<UserBusinessModel | null> {
         let userBusinessModel: UserBusinessModel | null = null;
 
-        userBusinessModel = await this.userDataModel.getUserPassword(userData).then((userCredentials: UserBusinessModel | null) => {
+        userBusinessModel = await this.userDataModel.getUserBusinessModel(userData).then((userCredentials: UserBusinessModel | null) => {
             return userCredentials;
         });
 

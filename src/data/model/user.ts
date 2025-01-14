@@ -5,7 +5,10 @@ import { UserBusinessModel } from "../../business/model/user";
 import { UserData as UserData } from "../../util/json_objects";
 import { UserCredentialSingleton as UserSingleton } from "../../util/user_factory_singleton";
 
-
+/**
+ * Used to make database queries about users.
+ * @author Dewin van Zaanen
+ */
 export class UserDataModel {
     constructor() { }
 
@@ -13,24 +16,25 @@ export class UserDataModel {
      * Creates a user along with an corresponding address and password in the database with the given UserData.
     * @param userData UserData gotten from a request.
     * @returns Returns the UserBusinessModel of the user if creation is succesful, otherwise returns null.
+    * @author Dewin van Zaanen
     */
     async createUser(userData: UserData): Promise<UserBusinessModel | null> {
-        const password = bcrypt.hashSync(userData.password, 10);
+        const password = bcrypt.hashSync(userData.password.replace(/ /g, ""), 10);
         let userBusinessModel: UserBusinessModel | null = null;
 
         try {
             // Pool.query() allows multiple queries, the standard Pool.execute() does not.
             // The result is an array of the results of the multiple queries.
-            const [results, _field]: [RowDataPacket[][], FieldPacket[]] = await pool.promise().query<RowDataPacket[][]>(
+            const [_results, _field]: [RowDataPacket[][], FieldPacket[]] = await pool.promise().query<RowDataPacket[][]>(
                 `
 INSERT INTO Address (Country_abbreviation, street, houseNumber, city, postalCode) VALUES ((SELECT abbreviation FROM Country WHERE name = ?), ?, ?, ?, ?);
 INSERT INTO User (username, email, firstName, lastName, shippingHouseNumber, shippingPostalCode) VALUES (?, ?, ?, ?, ?, ?);
 INSERT INTO Password (User_email, password) VALUES (?, ?);
 `,
                 [
-                    userData.country, userData.street, userData.houseNumber, userData.city, userData.postalCode,
-                    userData.username, userData.email, userData.firstName, userData.lastName, userData.houseNumber, userData.postalCode,
-                    userData.email, password
+                    userData.country.trim(), userData.street.trim(), userData.shippingHouseNumber.trim(), userData.city.trim(), userData.shippingPostalCode.trim(),
+                    userData.username.trim(), userData.email.trim(), userData.firstName.trim(), userData.lastName.trim(), userData.shippingHouseNumber.trim(), userData.shippingPostalCode.trim(),
+                    userData.email.trim(), password
                 ]);
 
             userBusinessModel = UserSingleton.initializer().createUserBusinessModel(userData);
@@ -41,21 +45,32 @@ INSERT INTO Password (User_email, password) VALUES (?, ?);
         return userBusinessModel;
     }
 
-    public async getUserPassword(userData: UserData): Promise<UserBusinessModel | null> {
+    /**
+     * Determines if the userData contains either an email or username and passes the UserData to the right function to retrieve a UserBusinessModel.
+     * @param userData UserData gotten from a request.
+     * @returns Returns the UserBusinessModel of the user if creation is succesful, otherwise returns null.
+     * @author Dewin van Zaanen
+     */
+    public async getUserBusinessModel(userData: UserData): Promise<UserBusinessModel | null> {
         if (userData.email != undefined) {
-            return this.getUserPasswordEmail(userData);
+            return this.getUserBusinessModelFromEmail(userData);
         } else if (userData.username != undefined) {
-            return this.getUserPasswordUsername(userData);
+            return this.getUserBusinessModelFromUsername(userData);
         } else {
             return null;
         }
     }
 
-    public async getUserPasswordUsername(userData: UserData): Promise<UserBusinessModel | null> {
+    /**
+     * Gets a UserBusinessModel from a database query that looks for a user with the given username.
+     * @param userData UserData gotten from a request.
+     * @returns Returns the UserBusinessModel of the user if creation is succesful, otherwise returns null.
+     * @author Dewin van Zaanen
+     */
+    private async getUserBusinessModelFromUsername(userData: UserData): Promise<UserBusinessModel | null> {
         let userBusinessModel: UserBusinessModel | null = null;
 
         try {
-            // TODO: Get more data out of the query.
             const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>(
                 `
 SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;
@@ -74,11 +89,16 @@ SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = P
         return userBusinessModel;
     }
 
-    public async getUserPasswordEmail(userData: UserData): Promise<UserBusinessModel | null> {
+    /**
+     * Gets a UserBusinessModel from a database query that looks for a user with the given email.
+     * @param userData UserData gotten from a request.
+     * @returns Returns the UserBusinessModel of the user if creation is succesful, otherwise returns null.
+     * @author Dewin van Zaanen
+     */
+    private async getUserBusinessModelFromEmail(userData: UserData): Promise<UserBusinessModel | null> {
         let userBusinessModel: UserBusinessModel | null = null;
 
         try {
-            // TODO: Get more data out of the query.
             const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>(
                 `
 SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.email = ?;

@@ -23,7 +23,7 @@ export class PrivateController {
         const userService: UserService = new UserService(userCrud);
         const email: string | null = UserController.initializer(userService).checkAuthorization(req.headers);
         if (email != null) {
-            res.status(200).json(JSON.stringify({ "Private": "Hello World!" }));
+            res.status(200).json(JSON.stringify({ "Private": email }));
         } else {
             res.status(401).send("Unauthorized.")
         }
