@@ -2,10 +2,10 @@ import { ContactPrefillModel } from "../../business/model/contact_prefill_busine
 import { businessmodel } from "../../business/model/foo";
 
 export interface crudInterface {
-    createFoo(): string;
-    readFoo(id: string): Promise<businessmodel.Foo | null>;
-    updateFoo(): void;
-    deleteFoo(): void;
+  create(): string;
+  read(id: string): Promise<businessmodel.Foo | null>;
+  update(): void;
+  delete(): void;
 }
 
 /**

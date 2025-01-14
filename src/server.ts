@@ -9,16 +9,23 @@ import { ContactSQLCrud } from './data/interface/contact_sql_crud';
 import { ContactDataModel } from './data/model/contact_data_model';
 import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
-import { CarouselDataInterface } from './data/interface/carousel_data_interface';
-import { CarouselDataModel } from './data/model/carousel_data_model';
+import { CarouselDataInterface } from './data/Interface/carousel_data_interface';
+import { CarouselDataModel } from './data/models/carousel_data_model';
+import { projectRouter } from "./project_router";
 
 const app = express(); //creates an express application. Exported from express module.
 
 app.use(function (req, res, next) {
-  res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
-  res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
-  res.setHeader('Access-Control-Allow-Credentials', "true");
+  res.setHeader("Access-Control-Allow-Origin", "http://localhost:8080");
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, POST, OPTIONS, PUT, PATCH, DELETE"
+  );
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "X-Requested-With,content-type"
+  );
+  res.setHeader("Access-Control-Allow-Credentials", "true");
   next();
 });
 
@@ -28,11 +35,11 @@ app.use(express.json());
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
+app.use("/projects", projectRouter);
+
 // simple route
 app.get("/", (req, res) => {
-  res.status(200).json(
-    { "Reply": "Hello world!" }
-  );
+  res.status(200).json({ Reply: "Hello world!" });
 });
 
 app.get("/foo/:id", (req, res) => {
