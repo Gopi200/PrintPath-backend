@@ -1,5 +1,5 @@
 // TODO: Haal countries op vanuit DB on startup.
 
-export class CountryNameBusinessModel {
+export class CountryBusinessModel {
     constructor(private countryName: string) { }
 }

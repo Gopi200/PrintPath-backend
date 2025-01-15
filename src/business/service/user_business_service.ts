@@ -2,7 +2,7 @@ import * as bcrypt from 'bcryptjs';
 import * as jwt from 'jsonwebtoken';
 import { UserCrudInterface } from "../../data/interface/crud_interface";
 import { UserData } from "../../util/json_objects";
-import { UserBusinessModel } from "../model/user";
+import { UserBusinessModel } from "../model/user_business_model";
 import { IncomingHttpHeaders, request } from 'http';
 
 /**

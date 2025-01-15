@@ -1,4 +1,4 @@
-import { CountryNameBusinessModel } from "../../business/model/country_name_business_model";
+import { CountryBusinessModel } from "../../business/model/country_business_model";
 import { CountriesDataModel } from "../model/countries_data_model";
 import { CountriesCrudInterface } from "./crud_interface"
 
@@ -12,9 +12,9 @@ export class CountriesCrud implements CountriesCrudInterface {
     createCountries(): void {
         throw new Error("Method not implemented.");
     }
-    async readCountries(): Promise<CountryNameBusinessModel[] | null> {
-        let returnValue: CountryNameBusinessModel[] | null = null;
-        returnValue = await this.countriesDataModel.getCountryNames().then((result: CountryNameBusinessModel[] | null) => {
+    async readCountries(): Promise<CountryBusinessModel[] | null> {
+        let returnValue: CountryBusinessModel[] | null = null;
+        returnValue = await this.countriesDataModel.getCountryNames().then((result: CountryBusinessModel[] | null) => {
             return result;
         });
         return returnValue;

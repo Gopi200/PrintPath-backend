@@ -1,15 +1,15 @@
 import express from 'express';
 import { CountriesCrudInterface, UserCrudInterface } from './data/interface/crud_interface';
 import { CountriesController } from './controllers/countries_controller';
-import { CountriesService } from './business/service/countries_service';
+import { CountriesService } from './business/service/countries_business_service';
 import { CountriesCrud } from './data/interface/countries_crud';
 import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
 import { CarouselDataModel } from './data/model/carousel_data_model';
-import { UserController } from './controllers/user';
-import { UserService } from './business/service/user';
-import { UserCrud } from './data/interface/user';
+import { UserController } from './controllers/user_controller';
+import { UserService } from './business/service/user_business_service';
+import { UserCrud } from './data/interface/user_data_interface';
 
 const app = express(); //creates an express application. Exported from express module.
 

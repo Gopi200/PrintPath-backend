@@ -1,4 +1,4 @@
-import { CountryNameBusinessModel } from "../business/model/country_name_business_model";
+import { CountryBusinessModel } from "../business/model/country_business_model";
 import { CountryName } from "./json_objects";
 
 export class CountryFactorySingleton {
@@ -13,11 +13,11 @@ export class CountryFactorySingleton {
         return CountryFactorySingleton.obj;
     }
 
-    public createCountryNameBusinessModels(countryDatabaseRows: CountryName[]): CountryNameBusinessModel[] {
-        const returnValueArray: CountryNameBusinessModel[] = [];
+    public createCountryNameBusinessModels(countryDatabaseRows: CountryName[]): CountryBusinessModel[] {
+        const returnValueArray: CountryBusinessModel[] = [];
 
         for (let i = 0; i < countryDatabaseRows.length; i++) {
-            let countryNameBusinessModel: CountryNameBusinessModel = new CountryNameBusinessModel(countryDatabaseRows[i].name);
+            let countryNameBusinessModel: CountryBusinessModel = new CountryBusinessModel(countryDatabaseRows[i].name);
             returnValueArray.push(countryNameBusinessModel);
         }
 

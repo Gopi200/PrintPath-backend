@@ -1,10 +1,10 @@
 import * as express from 'express';
 import * as jwt from 'jsonwebtoken';
-import { UserBusinessModel } from '../business/model/user';
-import { UserService } from '../business/service/user';
+import { UserBusinessModel } from '../business/model/user_business_model';
+import { UserService } from '../business/service/user_business_service';
 import { IncomingHttpHeaders } from 'http';
 import { UserData } from '../util/json_objects'
-import { UserCrud } from '../data/interface/user';
+import { UserCrud } from '../data/interface/user_data_interface';
 import { UserCrudInterface } from '../data/interface/crud_interface';
 
 /**

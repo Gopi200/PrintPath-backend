@@ -1,4 +1,4 @@
-import { UserBusinessModel } from "../business/model/user";
+import { UserBusinessModel } from "../business/model/user_business_model";
 import { UserData } from "./json_objects";
 
 /**

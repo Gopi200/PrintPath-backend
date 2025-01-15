@@ -1,6 +1,6 @@
 import { businessmodel } from "../../business/model/Foo";
-import { UserBusinessModel } from "../../business/model/user";
-import { CountryNameBusinessModel } from "../../business/model/country_name_business_model";
+import { UserBusinessModel } from "../../business/model/user_business_model";
+import { CountryBusinessModel } from "../../business/model/country_business_model";
 import { UserData } from "../../util/json_objects";
 
 export interface crudInterface {
@@ -19,7 +19,7 @@ export interface UserCrudInterface {
 
 export interface CountriesCrudInterface {
     createCountries(): void;
-    readCountries(): Promise<CountryNameBusinessModel[] | null>;
+    readCountries(): Promise<CountryBusinessModel[] | null>;
     updateCountries(): void;
     deleteCountries(): void;
 }

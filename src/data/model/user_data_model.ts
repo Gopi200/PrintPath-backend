@@ -1,7 +1,7 @@
 import * as bcrypt from 'bcryptjs';
 import { pool } from "../../util/database";
 import { FieldPacket, RowDataPacket } from "mysql2";
-import { UserBusinessModel } from "../../business/model/user";
+import { UserBusinessModel } from "../../business/model/user_business_model";
 import { UserData as UserData } from "../../util/json_objects";
 import { UserCredentialSingleton as UserSingleton } from "../../util/user_factory_singleton";
 

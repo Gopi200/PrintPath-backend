@@ -1,6 +1,6 @@
-import { UserBusinessModel } from "../../business/model/user";
+import { UserBusinessModel } from "../../business/model/user_business_model";
 import { UserData } from "../../util/json_objects";
-import { UserDataModel } from "../model/user";
+import { UserDataModel } from "../model/user_data_model";
 import { UserCrudInterface } from "./crud_interface";
 
 /**
