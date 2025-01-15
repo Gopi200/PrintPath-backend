@@ -12,7 +12,7 @@ export class CountriesDataModel {
             const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>("SELECT name FROM Country");
             returnValueArray = CountryFactorySingleton.initializer().createCountryNameBusinessModels(results as CountryName[]);
         } catch (error) {
-            // TODO: Send internal server error to frontend (as a database query couldn't be made).
+            console.log(error);
         }
 
         return returnValueArray;
