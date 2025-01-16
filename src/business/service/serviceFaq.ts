@@ -19,12 +19,19 @@ export class ServiceFaq {
      */
 
     public async getFaqs(): Promise<businessmodelFaq[] | null> {
-        let result: businessmodelFaq[] | null = // dit kan ook allemaal const zijn
-            await this.mysqlCrudInterface.readFaqs().then((Faqs: businessmodelFaq[] | null) => {   //roep de readfaqs() functie aan en wacht op het resultaat. geef daarna de response terug in deze anonymous function
-                return Faqs;
-            });// hier zou ik een try/catch moeten doen om een nette error terug te geven
-        return result; // geeft result terug
-        //
+        try {
+            let result: businessmodelFaq[] | null = // dit kan ook allemaal const zijn
+
+                await this.mysqlCrudInterface.readFaqs().then((Faqs: businessmodelFaq[] | null) => {   //roep de readfaqs() functie aan en wacht op het resultaat. geef daarna de response terug in deze anonymous function
+                    return Faqs;
+
+                });
+            // geeft result terug
+            return result;
+        } catch (error) {   // is deze try/catch goed genoeg? geen flauw idee!
+            console.error(error);
+            return null;
+        }
     }
 
     /**
@@ -33,11 +40,16 @@ export class ServiceFaq {
      * @returns de data van de opgevraagde vraag
      */
     public async getQuestionById(question: string) {
-        let result: businessmodelQuestion | null =
-            await this.mysqlCrudInterface.readQuestion(question).then((Faqs: businessmodelQuestion | null) => {
-                return Faqs;
-            })
-        return result;
+        try {
+            let result: businessmodelQuestion | null =
+                await this.mysqlCrudInterface.readQuestion(question).then((Faqs: businessmodelQuestion | null) => {
+                    return Faqs;
+                })
+            return result;
+        } catch (error) {
+            console.error(error);
+            return null;
+        }
     }
 
     /**
@@ -46,12 +58,16 @@ export class ServiceFaq {
      * @returns het signaal dat alles goed is gegaan
      */
     public async editQuestion(question: businessmodelQuestion) {
-        let result: businessmodelQuestion | null =
-            await this.mysqlCrudInterface.updateQuestion(question).then((question: businessmodelQuestion | null) => {
-                return question;
-            })
-        console.log(result);
-        return result;
+        try {
+            let result: businessmodelQuestion | null =
+                await this.mysqlCrudInterface.updateQuestion(question).then((question: businessmodelQuestion | null) => {
+                    return question;
+                })
+            return result;
+        } catch (error) {
+            console.error(error)
+            return null;
+        }
 
     }
 
@@ -61,11 +77,16 @@ export class ServiceFaq {
      * @returns De vragen waarven we hebben gevraagd om ze op te vragen
      */
     public async getFaqsByTopic(topic: string) {
-        let result: BusinessModelTopic | null =
-            await this.mysqlCrudInterface.readTopic(topic).then((Faqs: BusinessModelTopic | null) => {
-                return Faqs;
-            })
-        return result;
+        try {
+            let result: BusinessModelTopic | null =
+                await this.mysqlCrudInterface.readTopic(topic).then((Faqs: BusinessModelTopic | null) => {
+                    return Faqs;
+                })
+            return result;
+        } catch (error) {
+            console.error(error);
+            return error
+        }
     }
 
 }

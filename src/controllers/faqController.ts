@@ -18,7 +18,7 @@ export class faqController {
 
         let faq: businessmodelFaq[] | null = await this.faqService.getFaqs();   //deze variabele is de response
         if (faq == null) {
-            res.statusCode = 404;   // kijk of de response null is of niet. als het null is, geef een 404 terug
+            res.status(404).json({ message: "Not Found" });   // kijk of de response null is of niet. als het null is, geef een 404 terug
         } else {
             res.status(201).json(faq);  // als het geen null is, geef de response terug
         }
@@ -33,7 +33,7 @@ export class faqController {
     public async getQuestionById(req: express.Request, res: express.Response): Promise<void> {
         let faq: businessmodelQuestion | null = await this.faqService.getQuestionById(req.params.question + "?");
         if (faq == null) {
-            res.statusCode = 404;
+            res.status(404).json({ message: "Not Found" });
         } else {
             res.status(201).json(faq);
         }
@@ -48,7 +48,7 @@ export class faqController {
     public async editQuestion(req: express.Request, res: express.Response): Promise<void> {
         let question: businessmodelQuestion | null = await this.faqService.editQuestion(req.body);
         if (question == null) {
-            res.statusCode = 404;
+            res.status(404).json({ message: "Not Found" });
         } else {
             res.status(201).json(question)
         }
@@ -61,9 +61,10 @@ export class faqController {
      * @param res de response die wordt teruggegeven aan de frontend
      */
     public async getFaqsByTopic(req: express.Request, res: express.Response): Promise<void> {
-        let faq: BusinessModelTopic | null = await this.faqService.getFaqsByTopic(req.params.topic);
+        let faq: BusinessModelTopic | null = await this.faqService.getFaqsByTopic(req.params.topic) as BusinessModelTopic | null;
+        console.log(faq);
         if (faq == null) {
-            res.statusCode = 404;
+            res.status(404).json({ message: "Not Found" });
         } else {
             res.status(201).json(faq);
         }

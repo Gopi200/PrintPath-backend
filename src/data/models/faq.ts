@@ -44,7 +44,7 @@ export class faqData {
 
         try {
             const [result, _field] = await pool.promise().execute<RowDataPacket[]>
-                (`SELECT name, answer, FaqTopic_name AS topic FROM Faq WHERE name = "${question}";`);
+                ("SELECT name, answer, FaqTopic_name AS topic FROM Faq WHERE name = ?", [question]);
             returnValueArray = SingletonFaq.initializer().createQuestion(result as any);
         } catch (error) {
             console.error(error)
@@ -61,19 +61,17 @@ export class faqData {
      */
     public async updateQuestion(questionData: any) {
         let returnValue: businessmodelQuestion | null | any = null;
-
+        console.log(questionData);
         try {
-            const [results, _field] = await pool.promise().execute(`
-                    update Faq SET name = '${questionData.name}',
-                    answer = '${questionData.answer}', 
-                    FaqTopic_name = '${questionData.topic}' 
-                    WHERE name = '${questionData.id}';`)
+            const [results, _field] = await pool.promise().execute(
+                "UPDATE Faq SET name = ?, answer = ?, FaqTopic_name = ? WHERE name = ?;",
+                [questionData.name, questionData.answer, questionData.topic, questionData.id]);
             returnValue = results;
         } catch (error) {
             console.error(error);
         }
 
-        // console.log(returnValue);
+        console.log(returnValue);
         return returnValue;
     }
 
@@ -92,6 +90,10 @@ export class faqData {
             returnValueArray = SingletonFaq.initializer().createTopic(results as FaqQuestionData[])
         } catch (error) {
             console.error(error)
+        }
+        // checkt of er resultaten zijn teruggekomen zo niet (als de array 'questions' leeg is), geef 'null' terug. een latere functie geeft status 404 terug als hij null gekregen heeft.
+        if (returnValueArray == null || returnValueArray.questions[0] == null) {
+            return null;
         }
 
         return returnValueArray;

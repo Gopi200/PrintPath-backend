@@ -26,13 +26,13 @@ export class SingletonFaq {
      */
     public createFaqs(DatabaseRows: FaqQuestionData[]): businessmodelFaq[] | null {
         let returnValueArray: businessmodelFaq[] = [];
-        const accountQuestions = [];
-        const projectQuestions = [];
-        const purchaseQuestions = [];
+        const accountQuestions: string[] = [];
+        const projectQuestions: string[] = [];
+        const purchaseQuestions: string[] = [];
 
-        const accountAnswers = [];
-        const projectAnswers = [];
-        const purchaseAnswers = [];
+        const accountAnswers: string[] = [];
+        const projectAnswers: string[] = [];
+        const purchaseAnswers: string[] = [];
 
         for (let index = 0; index < DatabaseRows.length; index++) {
             if (DatabaseRows[index].FaqTopic_name == "Accounts") {
