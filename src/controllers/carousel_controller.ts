@@ -17,6 +17,9 @@ export class CarouselController {
             res.status(200).json(
                 projects
             );
+            if (projects.length === 0) {
+                res.status(404)
+            }
         }
     }
 }
