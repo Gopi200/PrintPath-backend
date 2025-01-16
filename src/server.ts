@@ -3,13 +3,18 @@ import { CountriesCrudInterface, UserCrudInterface } from './data/interface/crud
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_business_service';
 import { CountriesCrud } from './data/interface/countries_crud';
+import { UserController } from './controllers/user_controller';
+import { UserService } from './business/service/user_business_service';
+import { UserCrud } from './data/interface/user_data_interface';
+import { ContactController } from './controllers/contact_controller';
+import { ContactBusinessService } from './business/service/contact_business_service';
+import { ContactSQLCrud } from './data/interface/contact_sql_crud';
+import { ContactDataModel } from './data/model/contact_data_model';
 import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
 import { CarouselDataModel } from './data/model/carousel_data_model';
-import { UserController } from './controllers/user_controller';
-import { UserService } from './business/service/user_business_service';
-import { UserCrud } from './data/interface/user_data_interface';
+import { projectRouter } from "./project_router";
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -27,12 +32,7 @@ app.use(express.json());
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
-// simple route
-app.get("/", (req, res) => {
-  res.status(200).json(
-    { "Reply": "Hello world!" }
-  );
-});
+app.use("/projects", projectRouter);
 
 app.post("/user/login", (req, res) => {
   const userCrud: UserCrudInterface = new UserCrud();
@@ -52,6 +52,22 @@ app.post("/user/register", (req, res) => {
   const userService: UserService = new UserService(userCrud);
   UserController.initializer(userService).createUser(req, res);
 });
+
+app.get("/contact/prefill", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).getPrefillData(req, res);
+});
+
+app.post("/contact", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).sendQuestion(req, res);
+})
 
 app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselDataModel: CarouselDataModel = new CarouselDataModel();

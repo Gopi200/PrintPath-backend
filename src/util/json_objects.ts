@@ -24,3 +24,8 @@ export interface UserData {
 export interface CountryName {
     name: string;
 }
+
+export interface ContactPrefillData {
+    name: string;
+    email: string;
+}
