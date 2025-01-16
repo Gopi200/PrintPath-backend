@@ -70,7 +70,7 @@ export class UserController {
             } else {
                 // If an error occurs in SQL query or the userData doesn't meet the requirements in UserService then userBusinessModel will be null.
                 // We can assume that the error is caused by one of the necessary items in UserData not being defined.
-                res.status(400).send();
+                res.status(401).send();
             }
         } catch (error) {
             console.log(error);
@@ -86,18 +86,28 @@ export class UserController {
      */
     public async checkUserCredentials(req: express.Request, res: express.Response): Promise<void> {
         try {
-            const userData: UserData = req.body as UserData;
-            let userBusinessModel: UserBusinessModel | null = await this.userService.checkUserCredentials(userData);
+            if (req.body.username != undefined || req.body.email != undefined) {
+                if (req.body.password != undefined) {
+                    const userData: UserData = req.body as UserData;
+                    let userBusinessModel: UserBusinessModel | null = await this.userService.checkUserCredentials(userData);
 
-            if (userBusinessModel != null) {
-                if (userData.email != undefined) {
-                    res.status(200).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!), "username": userBusinessModel.getUsername() });
+                    if (userBusinessModel != null) {
+                        if (userData.email != undefined) {
+                            res.status(200).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!), "username": userBusinessModel.getUsername() });
+                        } else {
+                            res.status(200).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!), "email": userBusinessModel.getEmail() });
+                        }
+                    } else {
+                        res.status(401).send("Incorrect Credentials");
+                    }
                 } else {
-                    res.status(200).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!), "email": userBusinessModel.getEmail() });
+                    res.status(400).send();
                 }
+
             } else {
-                res.status(404).send("Incorrect Credentials");
+                res.status(400).send();
             }
+
         } catch (error) {
             console.log(error);
             res.status(500).send();
