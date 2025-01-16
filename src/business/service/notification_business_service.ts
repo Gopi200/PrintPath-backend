@@ -1,4 +1,4 @@
-import { NotificationSQLCrud } from "../../data/Interface/notification_sql_crud";
+import { NotificationSQLCrud } from "../../data/interface/notification_sql_crud";
 import { NotificationModel } from "../model/notification_business_model";
 
 /**
@@ -13,9 +13,9 @@ export class NotificationBusinessService {
      * @author Jordy Mol
      * @param notificationSQLCrud An object of the notifications sql crud class
      */
-    constructor (
+    constructor(
         private notificationSQLCrud: NotificationSQLCrud
-    ) {}
+    ) { }
 
     /**
      * Get notifications for the user from the notifications sql crud object

@@ -2,7 +2,7 @@ import { pool } from "../../util/database";
 import { RowDataPacket } from "mysql2";
 import { businessmodelFaq } from "../../business/model/faq";
 import { SingletonFaq } from "../../util/singletonfaq";
-import { FaqQuestionData } from "../../util/JSONObjects";
+import { FaqQuestionData } from "../../util/json_objects";
 import { BusinessModelTopic } from "../../business/model/topic";
 
 export namespace faqData {
@@ -28,29 +28,29 @@ export namespace faqData {
         // }
 
 
-        public async getFaqs(): Promise<businessmodelFaq.Faq[] | null > {
+        public async getFaqs(): Promise<businessmodelFaq.Faq[] | null> {
 
             let returnValueArray: businessmodelFaq.Faq[] | null = null;
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>
-                ("SELECT name, topic FROM `Faq` ORDER BY topic");
+                    ("SELECT name, topic FROM `Faq` ORDER BY topic");
                 returnValueArray = SingletonFaq.initializer().createFaqs(results as FaqQuestionData[]);
-            } catch(error) {
+            } catch (error) {
 
             }
             return returnValueArray;
         }
 
-        public async getFaqsByTopic(topic:string): Promise <BusinessModelTopic.Topic
-         | null > {
+        public async getFaqsByTopic(topic: string): Promise<BusinessModelTopic.Topic
+            | null> {
             let returnValueArray: BusinessModelTopic.Topic | null = null;
 
             try {
                 const [results, _field] = await pool.promise().execute<RowDataPacket[]>
-                ("SELECT name, LEFT (answer, 70) AS answer FROM `Faq` WHERE topic = '" + topic + "'");
+                    ("SELECT name, LEFT (answer, 70) AS answer FROM `Faq` WHERE topic = '" + topic + "'");
                 returnValueArray = SingletonFaq.initializer().createTopic(results as FaqQuestionData[])
-            }catch(error){
+            } catch (error) {
                 console.log(error)
             }
 
