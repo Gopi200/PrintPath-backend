@@ -9,7 +9,7 @@ export class CountriesController {
         const countryNames: CountryBusinessModel[] | null = await this.countriesService.getCountries();
 
         if (countryNames == null) {
-            res.statusCode = 404;
+            res.status(404).send();
         } else {
             res.status(200).json(JSON.stringify(countryNames));
         }
