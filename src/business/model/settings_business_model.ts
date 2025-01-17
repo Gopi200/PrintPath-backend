@@ -4,17 +4,3 @@ export class settingsDescriptionBusiness {
     ) {
     }
 }
-
-export class postDescriptionBusiness {
-    constructor(
-        public description: string,
-        public username: string
-    ) {
-    }
-}
-
-export class updateDescriptionBusiness {
-    constructor(
-        public succes: boolean
-    ){}
-}
