@@ -1,5 +1,5 @@
 import express from 'express';
-import { CountriesCrudInterface, UserCrudInterface } from './data/interface/crud_interface';
+import { CountriesCrudInterface, settingsInterface, UserCrudInterface } from './data/interface/crud_interface';
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_business_service';
 import { CountriesCrud } from './data/interface/countries_crud';
@@ -14,6 +14,9 @@ import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
 import { CarouselDataModel } from './data/model/carousel_data_model';
+import { settingsController } from './controllers/settings_controller';
+import { SettingsBusinessService } from './business/service/settings_business_service';
+import { SettingsCrud } from './data/interface/settings_data_interface';
 import { projectRouter } from "./project_router";
 
 const app = express(); //creates an express application. Exported from express module.
@@ -76,6 +79,25 @@ app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselController: CarouselController = new CarouselController(carouselBusinessService);
   carouselController.getProjects(req, res);
 });
+
+app.get("/settings/:userID/description", (req, res) => {
+  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+
+  let email = req.params.userID; // haal de email uit de request parameters.
+  settingscontroller.GetDescriptionByUser(email, req, res);
+})
+
+app.post("/settings/:userID/description", (req, res) => {
+  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+
+  const email = req.params.userID
+  const description = req.body.description
+  settingscontroller.updateDescription(email, description, req, res);
+})
 
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;

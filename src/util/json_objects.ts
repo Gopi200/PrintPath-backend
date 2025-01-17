@@ -1,8 +1,6 @@
-export interface FooData {
-    id: string;
+export interface settingsDescriptionData {
     description: string;
 }
-
 export interface UserData {
     username: string,
     email: string,

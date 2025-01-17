@@ -1,7 +1,7 @@
 import { pool } from "../../util/database";
-import { ContactPrefillData } from "../../util/JSONObjects";
+import { ContactPrefillData } from "../../util/json_objects";
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
-import { OkPacket,RowDataPacket } from "mysql2";
+import { OkPacket, RowDataPacket } from "mysql2";
 
 /**
  * Function to create a new contact prefill model
@@ -73,7 +73,7 @@ export class ContactDataModel {
                 "INSERT INTO `Question` (`name`, `email`, `question`) VALUES (?, ?, ?);",
                 [name, email, question]
             );
-        } catch (err)  {
+        } catch (err) {
             console.log(err);
         }
 

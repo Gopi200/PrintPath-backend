@@ -1,13 +1,11 @@
-import { businessmodel } from "../../business/model/Foo";
+import { settingsDescriptionBusiness } from "../../business/model/settings_business_model";
 import { UserBusinessModel } from "../../business/model/user_business_model";
 import { CountryBusinessModel } from "../../business/model/country_business_model";
 import { UserData } from "../../util/json_objects";
 
-export interface crudInterface {
-    createFoo(): string;
-    readFoo(id: string): Promise<businessmodel.Foo | null>;
-    updateFoo(): void;
-    deleteFoo(): void;
+export interface settingsInterface {
+    readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
+    updateDescription(email: string, updatedDesc: string): Promise<boolean>;
 }
 
 export interface UserCrudInterface {
