@@ -1,8 +1,15 @@
 import express from 'express';
-import { business } from './business/service/ServiceFoo';
-import * as foo from './controllers/foocontroller';
-import { crudInterface, settingsInterface } from './data/interface/crud_interface';
-import { MysqlCrudInterface } from './data/interface/mysqlcrudinterface';
+import { CountriesCrudInterface, settingsInterface, UserCrudInterface } from './data/interface/crud_interface';
+import { CountriesController } from './controllers/countries_controller';
+import { CountriesService } from './business/service/countries_business_service';
+import { CountriesCrud } from './data/interface/countries_crud';
+import { UserController } from './controllers/user_controller';
+import { UserService } from './business/service/user_business_service';
+import { UserCrud } from './data/interface/user_data_interface';
+import { ContactController } from './controllers/contact_controller';
+import { ContactBusinessService } from './business/service/contact_business_service';
+import { ContactSQLCrud } from './data/interface/contact_sql_crud';
+import { ContactDataModel } from './data/model/contact_data_model';
 import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
@@ -10,13 +17,14 @@ import { CarouselDataModel } from './data/model/carousel_data_model';
 import { settingsController } from './controllers/settings_controller';
 import { SettingsBusinessService } from './business/service/settings_business_service';
 import { SettingsCrud } from './data/interface/settings_data_interface';
+import { projectRouter } from "./project_router";
 
 const app = express(); //creates an express application. Exported from express module.
 
 app.use(function (req, res, next) {
   res.setHeader('Access-Control-Allow-Origin', 'http://localhost:8080');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, PATCH, DELETE');
-  res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type');
+  res.setHeader('Access-Control-Allow-Headers', 'X-Requested-With,content-type,Authorization');
   res.setHeader('Access-Control-Allow-Credentials', "true");
   next();
 });
@@ -27,20 +35,42 @@ app.use(express.json());
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
-// simple route
-app.get("/", (req, res) => {
-  res.status(200).json(
-    { "Reply": "Hello world!" }
-  );
+app.use("/projects", projectRouter);
+
+app.post("/user/login", (req, res) => {
+  const userCrud: UserCrudInterface = new UserCrud();
+  const userService: UserService = new UserService(userCrud);
+  UserController.initializer(userService).checkUserCredentials(req, res);
 });
 
-app.get("/foo/:id", (req, res) => {
-  //TODO: het aanmaken van deze objecten moet je niet bij elke request doen. Oplossing is om een singleton te gebruiken.
-  let mysql: crudInterface = new MysqlCrudInterface();
-  let fooService: business.ServiceFoo = new business.ServiceFoo(mysql);
-  let fooController: foo.FooController = new foo.FooController(fooService);
-  fooController.getFooById(req, res);
+app.get("/countries", (req, res) => {
+  const countryCrud: CountriesCrudInterface = new CountriesCrud();
+  const countryService: CountriesService = new CountriesService(countryCrud);
+  const countriesController: CountriesController = new CountriesController(countryService);
+  countriesController.getCountryNames(req, res);
 });
+
+app.post("/user/register", (req, res) => {
+  const userCrud: UserCrudInterface = new UserCrud();
+  const userService: UserService = new UserService(userCrud);
+  UserController.initializer(userService).createUser(req, res);
+});
+
+app.get("/contact/prefill", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).getPrefillData(req, res);
+});
+
+app.post("/contact", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).sendQuestion(req, res);
+})
 
 app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselDataModel: CarouselDataModel = new CarouselDataModel();

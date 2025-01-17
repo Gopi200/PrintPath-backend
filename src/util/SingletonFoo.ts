@@ -1,4 +1,4 @@
-import { businessmodel } from "../business/model/foo";
+import { businessmodel } from "../business/model/Foo";
 import { FooData } from "./json_objects";
 
 export class SingletonFoo {
@@ -29,3 +29,5 @@ export class SingletonFoo {
         return returnValueArray;
     }
 }
+
+// TODO: Singletons are used for caching data.
