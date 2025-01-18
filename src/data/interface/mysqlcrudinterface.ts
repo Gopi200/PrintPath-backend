@@ -1,5 +1,4 @@
 import { businessmodelFaq } from "../../business/model/faq";
-import { businessmodel } from "../../business/model/foo";
 import { faqData } from "../model/faq";
 import { faqCrudInterface } from "./crud_interface";
 import { BusinessModelTopic } from "../../business/model/topic";
