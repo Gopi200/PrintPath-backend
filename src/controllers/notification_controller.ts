@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { NotificationBusinessService } from "../business/service/notification_business_service";
 import { NotificationModel } from "../business/model/notification_business_model";
+import { UserController } from "./user_controller";
 
 /**
  * The notification controller class
@@ -43,12 +44,19 @@ export class NotificationController {
      * @param res de response die wordt teruggegeven aan de frontend
      */
     async countNotifications(req: Request, res: Response) {
-        const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications('jordy.mol2@hva.nl'); // Dit moet dynamisch gemaakt worden
-
-        if (notificationData === null) {
-            res.sendStatus(404);
+        const email: string = UserController.initializer().checkAuthorization(req.headers)!;
+        if (email === null) {
+            res.sendStatus(401);
         } else {
-            res.status(200).json(notificationData.notificationAmount);
+            const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications(email);
+            if (notificationData === null) {
+                res.sendStatus(404);
+            } else {
+                res.status(200).json(notificationData.notificationAmount);
+            }
         }
+
+
+
     }
 }

@@ -3,7 +3,6 @@ import { CountryBusinessModel } from "../../business/model/country_business_mode
 import { UserData } from "../../util/json_objects";
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
 import { NotificationModel } from "../../business/model/notification_business_model";
-import { businessmodel } from "../../business/model/foo";
 import { businessmodelFaq } from "../../business/model/faq";
 import { BusinessModelTopic } from "../../business/model/topic";
 
