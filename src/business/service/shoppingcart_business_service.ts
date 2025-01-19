@@ -7,11 +7,15 @@ export class ShoppingCartBusinessService {
         this.shoppingCartDataInterface = shoppingCartDataInterface;
     }
 
-    getShoppingCartProducts(User_email:String) : Promise<ShoppingCartBusinessModel[]> {
+    getShoppingCartProducts(User_email:string) : Promise<ShoppingCartBusinessModel[]> {
         return this.shoppingCartDataInterface.read(User_email);
     }
 
-    deleteShoppingCartProduct(User_email:string, ProjectTier_createdAt:string) : Promise<void> {
-        return this.shoppingCartDataInterface.delete(User_email, ProjectTier_createdAt);
+    deleteShoppingCartProduct(User_email:string, ProjectTier_createdAt:string, ProjectTier_Project_createdAt:string) : Promise<void> {
+        return this.shoppingCartDataInterface.delete(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt);
+    }
+
+    updateShoppingCartAmount(User_email:string, ProjectTier_createdAt:number, ProjectTier_Project_createdAt:number, Amount:number) : Promise<ShoppingCartBusinessModel> {
+        return this.shoppingCartDataInterface.patch(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt, Amount);
     }
 }

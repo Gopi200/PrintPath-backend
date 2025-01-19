@@ -13,13 +13,14 @@ export class ShoppingCartDataInterface implements ShoppingCartCrudInterface {
         throw new Error("Method not implemented.");
     }
 
-    public async read(User_email: String):Promise<ShoppingCartBusinessModel[]> {
+    public async read(User_email: string):Promise<ShoppingCartBusinessModel[]> {
         return this.shoppingCartDataModel.getProducts(User_email);
     }
-    update(): void {
-        throw new Error("Method not implemented.");
+    public async delete(User_email: string, ProjectTier_createdAt: string, ProjectTier_Project_createdAt: string):Promise<void> {
+        return this.shoppingCartDataModel.deleteProduct(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt);
     }
-    delete(User_email: string, ProjectTier_createdAt: string):Promise<void> {
-        return this.shoppingCartDataModel.deleteProduct(User_email, ProjectTier_createdAt);
+
+    public async patch(User_email: string, ProjectTier_createdAt: number, ProjectTier_Project_createdAt: number, Amount: number):Promise<ShoppingCartBusinessModel> {
+        return this.shoppingCartDataModel.updateProduct(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt, Amount);
     }
 }
