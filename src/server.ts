@@ -112,16 +112,6 @@ app.get("/settings/:userID/description", (req, res) => {
   settingscontroller.GetDescriptionByUser(email, req, res);
 })
 
-app.post("/settings/:userID/description", (req, res) => {
-  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
-  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
-  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
-
-  const email = req.params.userID
-  const description = req.body.description
-  settingscontroller.updateDescription(email, description, req, res);
-})
-
 app.get("/shoppingcart/:useremail", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
   const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
