@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { ShoppingCartBusinessService } from "../business/service/shoppingcart_business_service";
 import { ShoppingCartBusinessModel } from "../business/model/shopping_cart_business_model";
+import { UserController } from "./user_controller";
 
 /**
  * The shoppingcart controller class
@@ -25,14 +26,13 @@ export class ShoppingCartController {
      * @param res The express response object.
     */
     async getShoppingCartProducts(req: Request, res: Response) {
-        const User_email = req.params.useremail;
+        const email = UserController.initializer().checkAuthorization(req.headers);
 
-
-        if (typeof User_email === 'string') {
-            const products: ShoppingCartBusinessModel[] = await this.shoppingCartService.getShoppingCartProducts(User_email);
+        if (email != null) {
+            const products: ShoppingCartBusinessModel[] = await this.shoppingCartService.getShoppingCartProducts(email);
             res.status(200).json(products);
         } else {
-            res.status(404).json({ message: 'Email is invalid' });
+            res.sendStatus(401);
         }
     }
     /**
@@ -42,16 +42,20 @@ export class ShoppingCartController {
      * @param res The express response object.
      */
     async deleteShoppingCartProduct(req: Request, res: Response) {
-        const User_email = req.params.useremail;
-        const ProjectTier_createdAt = req.params.project_tier_created_at;
-        const ProjectTier_Project_createdAt = req.params.project_tier_project_created_at;
-        if (typeof User_email === 'string' && typeof ProjectTier_createdAt === 'string' && typeof ProjectTier_Project_createdAt === 'string') {
-            const products: void = await this.shoppingCartService.deleteShoppingCartProduct(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt);
-            res.status(200).json(products);
-        } else if (User_email == null || ProjectTier_createdAt == null) {
-            res.status(400).json({ message: `Missing one of the parameters: User_email = ${User_email}, project_tier_created_at = ${ProjectTier_createdAt}, ProjectTier_Project_createdAt = ${ProjectTier_Project_createdAt}` });
+        const email = UserController.initializer().checkAuthorization(req.headers);
+        if (email != null) {
+            const ProjectTier_createdAt = req.params.project_tier_created_at;
+            const ProjectTier_Project_createdAt = req.params.project_tier_project_created_at;
+            if (typeof email === 'string' && typeof ProjectTier_createdAt === 'string' && typeof ProjectTier_Project_createdAt === 'string') {
+                const products: void = await this.shoppingCartService.deleteShoppingCartProduct(email, ProjectTier_createdAt, ProjectTier_Project_createdAt);
+                res.status(200).json(products);
+            } else if (email == null || ProjectTier_createdAt == null) {
+                res.status(400).json({ message: `Missing one of the parameters: email = ${email}, project_tier_created_at = ${ProjectTier_createdAt}, ProjectTier_Project_createdAt = ${ProjectTier_Project_createdAt}` });
+            } else {
+                res.status(404).json({ message: `Invalid parameters:  email = ${email}, project_tier_created_at = ${ProjectTier_createdAt}, ProjectTier_Project_createdAt = ${ProjectTier_Project_createdAt}` });
+            }
         } else {
-            res.status(404).json({ message: `Invalid parameters:  User_email = ${User_email}, project_tier_created_at = ${ProjectTier_createdAt}, ProjectTier_Project_createdAt = ${ProjectTier_Project_createdAt}` });
+            res.sendStatus(401);
         }
     }
     /**
@@ -71,8 +75,7 @@ export class ShoppingCartController {
         } else if (User_email == null || ProjectTier_createdAt == null || ProjectTier_Project_createdAt == null) {
             res.status(400).json({ message: `Missing one of the parameters: User_email = ${User_email}, project_tier_created_at = ${ProjectTier_createdAt}, ProjectTier_Project_createdAt = ${ProjectTier_Project_createdAt}` });
         } else {
-            res.status(404).json({ message: `One of the parameters are invalid: ProjectTier_Project_createdAt: ${ProjectTier_Project_createdAt}, ProjectTier_createdAt: ${ProjectTier_createdAt}, User_email: ${User_email}, Amount: ${Amount}` });
+            res.sendStatus(401);
         }
-
     }
 }
