@@ -2,6 +2,10 @@ import { ShoppingCartCrudInterface } from "./shoppingcart_crud_interface";
 import { ShoppingCartDataModel } from "../model/shoppingcart_data_model";
 import { ShoppingCartBusinessModel } from "../../business/model/shopping_cart_business_model";
 
+/**
+ * The shoppingcart data interface
+ * @author Denny Ye
+ */
 export class ShoppingCartDataInterface implements ShoppingCartCrudInterface {
 
     private shoppingCartDataModel:ShoppingCartDataModel;

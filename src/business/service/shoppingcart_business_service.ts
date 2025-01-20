@@ -1,8 +1,17 @@
 import { ShoppingCartDataInterface } from "../../data/interface/shoppingcart_data_interface";
 import { ShoppingCartBusinessModel } from "../model/shopping_cart_business_model";
 
+/**
+ * The shoppingcart business service class
+ * @author Denny Ye
+ */
 export class ShoppingCartBusinessService {
     private shoppingCartDataInterface:ShoppingCartDataInterface;
+    /**
+     * Creates an object of the shoppingcart business service class.
+     * @author Denny Ye
+     * @param shoppingCartDataInterface A shoppingcart data interface object.
+     */
     public constructor(shoppingCartDataInterface:ShoppingCartDataInterface) {
         this.shoppingCartDataInterface = shoppingCartDataInterface;
     }

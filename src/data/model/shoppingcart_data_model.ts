@@ -2,7 +2,17 @@ import { RowDataPacket } from "mysql2";
 import { pool } from "../../util/database";
 import { ShoppingCartBusinessModel, ShoppingCart } from "../../business/model/shopping_cart_business_model";
 
+
+/**
+ * The project data model class
+ * @author Denny Ye
+ */
 export class ShoppingCartDataModel {
+    /**
+     * Gets product details from the database.
+     * @param User_email The user's emails to which the shopping cart belongs.
+     * @returns shoppingcart business model or an empty array.
+     */
     async getProducts(User_email: String): Promise<ShoppingCartBusinessModel[]> {
         const [rows] = await pool.promise().execute<RowDataPacket[]>(`SELECT 
     User_email,
@@ -27,6 +37,12 @@ WHERE
         return shoppingCartBusinessModel;
     }
 
+    /**
+     * deletes the product from the database.
+     * @param User_email The user's emails to which the shopping cart belongs.
+     * @param ProjectTier_createdAt The timestamp at which the project tier was created.
+     * @param ProjectTier_Project_createdAt The timestamp at which the project tier's project was created.
+     */
     async deleteProduct(User_email: string, ProjectTier_createdAt: string, ProjectTier_Project_createdAt: string): Promise<void> {
         try {
             // Voer de DELETE query uit
@@ -46,7 +62,14 @@ WHERE
             throw error;
         }
     }
-
+    /**
+     * updates the amount of the product
+     * @param User_email The user's emails to which the shopping cart belongs.
+     * @param ProjectTier_createdAt The timestamp at which the project tier was created.
+     * @param ProjectTier_Project_createdAt The timestamp at which the project tier's project was created.
+     * @param Amount The quantity of a product.
+     * @returns An updated product or nothing. 
+     */
     async updateProduct(User_email: string, ProjectTier_createdAt: number, ProjectTier_Project_createdAt: number, Amount: number): Promise<ShoppingCartBusinessModel> {
         const [result]: any[] = await pool.promise().execute(
             `UPDATE PrintPath.ShoppingCartEntry SET amount = ? WHERE (User_email = ?) and (ProjectTier_Project_createdAt = FROM_UNIXTIME(?)) and (ProjectTier_createdAt = FROM_UNIXTIME(?))`, [Amount, User_email, ProjectTier_Project_createdAt, ProjectTier_createdAt]
