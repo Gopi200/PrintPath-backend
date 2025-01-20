@@ -1,0 +1,74 @@
+import { Request, Response } from "express";
+import { ProjectCommentBusinessService } from "../business/service/project_comment_service";
+
+/**
+ * The project comment controller class
+ * @author Robin Walthuis
+ */
+export class ProjectCommentController {
+  /**
+   * Creates an object of the project comment controller class
+   * @author Robin Walthuis
+   * @param projectCommentBusinessService A project comment business service object
+   */
+  constructor(
+    private projectCommentBusinessService: ProjectCommentBusinessService
+  ) {}
+
+  /**
+   * Takes a request for project comments and sends the result back
+   * @author Robin Walthuis
+   * @param req The express request object
+   * @param res The express response object
+   */
+  async getProjectComments(req: Request, res: Response): Promise<void> {
+    if (req.query.username !== undefined && req.query.createdAt !== undefined) {
+      let limit = req.query.LIMIT;
+      let offset = req.query.OFFSET;
+      if (limit === undefined || !+limit) {
+        limit = "20";
+      }
+      if (offset === undefined || !+offset) {
+        offset = "0";
+      }
+
+      const projectCommentData =
+        await this.projectCommentBusinessService.getProjectComments(
+          req.query.username as string,
+          +req.query.createdAt,
+          limit as string,
+          offset as string
+        );
+      if (projectCommentData === null) {
+        res.sendStatus(404);
+      } else {
+        res.status(200).json(projectCommentData);
+      }
+    } else {
+      res.sendStatus(400);
+    }
+  }
+
+  /**
+   * Takes a request to place a comment
+   * @author Robin Walthuis
+   * @param req The express request object
+   */
+  placeComment(req: Request): void {
+    const requestBody = req.body as {
+      authToken: string;
+      content: string;
+      Project_username: string;
+      Project_createdAt: string;
+    };
+    const authToken: string = requestBody.authToken;
+    //TODONTS Check who the authToken belongs to
+    const User_email = authToken;
+    this.projectCommentBusinessService.placeComment(
+      User_email,
+      requestBody.content,
+      requestBody.Project_username,
+      +requestBody.Project_createdAt
+    );
+  }
+}
