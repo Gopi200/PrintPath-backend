@@ -3,6 +3,7 @@ import { pool } from "../../util/database";
 import { CarouselBusinessModel, Projects } from "../../business/model/carousel_business_model";
 
 /**
+ * the carousel data model class.
  * @author Denny Ye
  */
 export class CarouselDataModel {

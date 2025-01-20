@@ -3,6 +3,7 @@ import { CarouselDataModel } from "../model/carousel_data_model";
 import { CarouselBusinessModel } from "../../business/model/carousel_business_model";
 
 /**
+ * The carousel data interface model.
  * @author Denny Ye
  */
 export class CarouselDataInterface implements CarouselCrudInterface {

@@ -19,8 +19,8 @@ export class CarouselController {
 
     /**
      * Takes a request for project data and sends the result back
-     * @param req 
-     * @param res 
+     * @param req The express request object
+     * @param res The express response object
      */
     async getProjects(req: Request, res: Response) {
         if (req.query.amount === undefined) {
