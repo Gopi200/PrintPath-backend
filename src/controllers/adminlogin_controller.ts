@@ -13,7 +13,7 @@ export class AdminLoginController {
                 const userBusinessModel: UserBusinessModel | null = await UserController.initializer().checkAdminUserCredentials(req);
                 if (userBusinessModel != undefined) {
                     if (userBusinessModel.getRole() == "ADMIN") {
-                        res.status(200).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!), "username": userBusinessModel.getUsername() });
+                        res.status(200).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!), "email": userBusinessModel.getEmail()! });
                     } else {
                         res.sendStatus(401);
                     }
