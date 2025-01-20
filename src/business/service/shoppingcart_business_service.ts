@@ -1,4 +1,4 @@
-import { ShoppingCartDataInterface } from "../../data/Interface/shoppingcart_data_interface";
+import { ShoppingCartDataInterface } from "../../data/interface/shoppingcart_data_interface";
 import { ShoppingCartBusinessModel } from "../model/shopping_cart_business_model";
 
 export class ShoppingCartBusinessService {
