@@ -1,5 +1,5 @@
-import { settingsInterface } from "../../data/interface/settingsInterface";
-import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../model/settings_business_model";
+import { settingsInterface } from "../../data/interface/crud_interface";
+import { settingsDescriptionBusiness } from "../model/settings_business_model"
 
 export class SettingsBusinessService {
     public constructor(private mysqlCrudInterface: settingsInterface) { }
@@ -13,10 +13,9 @@ export class SettingsBusinessService {
     }
 
     public async UpdateDescriptionByUser(email: string, updatedDesc: string) {
-        let result: updateDescriptionBusiness | null = await this.mysqlCrudInterface.updateDescription(email, updatedDesc).then((settingsDescription: updateDescriptionBusiness | null) => {
+        let result: boolean = await this.mysqlCrudInterface.updateDescription(email, updatedDesc).then((settingsDescription: boolean) => {
             return settingsDescription;
         });
         return result
     }
-
 }

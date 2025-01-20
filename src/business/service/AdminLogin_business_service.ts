@@ -1,4 +1,4 @@
-import { crudInterface } from "../../data/interface/crudInterface";
+import { AdminCrudInterface } from "../../data/interface/crud_interface";
 import { AdminLoginBusiness } from "../model/adminlogin_business_model";
 
 
@@ -6,7 +6,7 @@ import { AdminLoginBusiness } from "../model/adminlogin_business_model";
 export class AdminLoginService {
 
 
-    public constructor(private mysqlCrudInterface: crudInterface) { }
+    public constructor(private mysqlCrudInterface: AdminCrudInterface) { }
 
     // Check adminlogin by user
     public async GetAdminloginByUser(username: string, password: string): Promise<AdminLoginBusiness | null> {

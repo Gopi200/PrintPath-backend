@@ -1,14 +1,8 @@
-// FILE: mysql_crud_interface.ts
+import { settingsDescriptionBusiness } from "../../business/model/settings_business_model";
+import { SettingsDataModel } from "../model/settings_data_model";
+import { settingsInterface } from "./crud_interface";
 
-import { settingsInterface } from "./settingsInterface";
-import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../../business/model/settings_business_model";
-import { SettingsDataModel } from "./settings_data_model";
-import { pool } from "../../util/database";
-import { RowDataPacket } from "mysql2";
-import { SingletonSettingsDescription } from "../../util/settings_factory_singleton";
-import { settingsDescriptionData } from "../../util/json_objects";
-
-export class MysqlCrudSettingsInterface implements settingsInterface {
+export class SettingsCrud implements settingsInterface {
 
     private SettingsDataModel!: SettingsDataModel
     public constructor() {
@@ -18,23 +12,18 @@ export class MysqlCrudSettingsInterface implements settingsInterface {
 
     public async readDescription(email: string): Promise<settingsDescriptionBusiness | null> {
         let returnValue: settingsDescriptionBusiness | null = null;
+        returnValue = await this.SettingsDataModel.readDescription(email).then((result: settingsDescriptionBusiness | null) => {
+            return result;
+        })
 
-        try {
-            const [results, _field] = await pool.promise().execute<RowDataPacket[]>(`SELECT description FROM User WHERE email = ?`, [email]);
-            returnValue = SingletonSettingsDescription.initializer().returnDescription(results[0] as settingsDescriptionData);
-        } catch (error) {
-            console.log(error);
-        }
         return returnValue;
     }
 
-    public async updateDescription(email: string, updatedDesc: string): Promise<updateDescriptionBusiness | null> {
-        let returnValue: updateDescriptionBusiness | null = null;
-        returnValue = await this.SettingsDataModel.updateDescription(email, updatedDesc).then((result: updateDescriptionBusiness | null) => {
-            console.log("mysqlinterface result:", result);
+    public async updateDescription(email: string, updatedDesc: string): Promise<boolean> {
+        let returnValue: boolean = false;
+        returnValue = await this.SettingsDataModel.updateDescription(email, updatedDesc).then((result: boolean) => {
             return result;
         });
-        console.log("mysqlinterface returnValue:", returnValue);
         return returnValue;
     }
 }
