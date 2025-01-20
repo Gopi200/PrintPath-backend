@@ -1,12 +1,10 @@
 import express from 'express';
-import { AdminCrud } from './data/interface/adminlogin_data_interface';
 import * as AdminLogin from './controllers/adminlogin_controller';
-import { AdminLoginService } from './business/service/AdminLogin_business_service';
 import { ImageController } from './controllers/image_controller';
 import { settingsController } from './controllers/settings_controller';
 import { SettingsBusinessService } from './business/service/settings_business_service';
 import { SettingsCrud } from './data/interface/settings_data_interface';
-import { AdminCrudInterface, CountriesCrudInterface, settingsInterface, UserCrudInterface } from './data/interface/crud_interface';
+import { CountriesCrudInterface, settingsInterface, UserCrudInterface } from './data/interface/crud_interface';
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_business_service';
 import { CountriesCrud } from './data/interface/countries_crud';
@@ -42,19 +40,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/projects", projectRouter);
 
 app.post("/admin/login", async (req, res) => {
-  // make new instance of mysql interface and service / controllers.
-  let mysql: AdminCrudInterface = new AdminCrud();
-  let ServiceAdminLogin: AdminLoginService = new AdminLoginService(mysql);
-  let adminLoginController: AdminLogin.AdminLoginController = new AdminLogin.AdminLoginController(ServiceAdminLogin);
-
-  // get username and password from request body and store in variables.
-  let password = req.body.password;
-  let username = req.body.username;
-
-  // send data to controller.
-  let loginResult = await adminLoginController.getAdminLoginByUserController({ username, password, req, res });
-  let result = typeof loginResult === 'string' ? JSON.parse(loginResult) : loginResult;
-
+  let adminLoginController: AdminLogin.AdminLoginController = new AdminLogin.AdminLoginController();
+  adminLoginController.getAdminLoginByUserController(req, res);
 });
 
 app.post("/images", (req, res) => {

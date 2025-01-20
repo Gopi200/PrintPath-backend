@@ -53,6 +53,15 @@ export class UserBusinessModel {
     }
 
     /**
+     * Gets the UserRole_name of this UserBusinessModel
+     * @returns Returns the UserRole_name of this UserBusinessModel.
+     * @author Dewin van Zaanen
+     */
+    public getRole(): string | undefined {
+        return this.UserRole_name;
+    }
+
+    /**
      * Generates a stinrgo f random characters.
      * @param length The length of the random string.
      * @returns Returns a string of random characters.

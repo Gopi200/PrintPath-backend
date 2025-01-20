@@ -3,7 +3,6 @@ import { UserBusinessModel } from "../../business/model/user_business_model";
 import { CountryBusinessModel } from "../../business/model/country_business_model";
 import { UserData } from "../../util/json_objects";
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
-import { AdminLoginBusiness } from "../../business/model/adminlogin_business_model";
 
 export interface settingsInterface {
     readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
@@ -40,8 +39,4 @@ export interface ContactCrudInterface {
     ): Promise<ContactPrefillModel | null>;
     update(): void;
     delete(): void;
-}
-
-export interface AdminCrudInterface {
-    readAdminLogin(username: string, password: string): Promise<AdminLoginBusiness | null>;
 }

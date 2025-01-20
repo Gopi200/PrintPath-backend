@@ -113,4 +113,8 @@ export class UserController {
             res.status(500).send();
         }
     }
+
+    public async checkAdminUserCredentials(req: express.Request): Promise<UserBusinessModel | null> {
+        return await this.userService.checkUserCredentials(req.body as UserData);
+    }
 }

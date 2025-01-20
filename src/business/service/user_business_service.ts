@@ -155,6 +155,8 @@ export class UserService {
         }
 
         if (userBusinessModel != null) {
+            console.log(userData.password);
+            console.log(userBusinessModel!.getSaltedAndHashedPassword()!);
             if (bcrypt.compareSync(userData.password, userBusinessModel!.getSaltedAndHashedPassword()!)) {
                 if (!this.checkIsUserCached(userBusinessModel)) {
                     this.cacheUserBusinessModel(userBusinessModel!);
