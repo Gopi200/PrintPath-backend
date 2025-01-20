@@ -65,8 +65,7 @@ export class ShoppingCartController {
         const ProjectTier_createdAt = req.body.project_tier_created_at;
         const ProjectTier_Project_createdAt = req.body.ProjectTier_Project_createdAt;
         const Amount = req.body.amount;
-        if (typeof User_email === 'string' && typeof ProjectTier_createdAt === 'number' && typeof ProjectTier_Project_createdAt === 'number' && typeof Amount === 'number') {
-            1
+        if (typeof User_email !== 'undefined' && typeof ProjectTier_createdAt !== 'undefined' && typeof ProjectTier_Project_createdAt !== 'undefined' && typeof Amount !== 'undefined') {
             const products: ShoppingCartBusinessModel = await this.shoppingCartService.updateShoppingCartAmount(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt, Amount);
             res.status(200).json(products);
         } else if (User_email == null || ProjectTier_createdAt == null || ProjectTier_Project_createdAt == null) {
