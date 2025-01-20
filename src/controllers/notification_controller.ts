@@ -38,21 +38,21 @@ export class NotificationController {
     }
 
     /**
+     * Functie om alle ongelezen notificaties van een specifieke gebruiker te tellen
+     * @param req de request aan de backend, hierin staat ook het emailadres van de gebruiker waar het om gaat
+     * @param res de response die wordt teruggegeven aan de frontend; het aantal ongelzezen notificaties
      * @author Melissa
-     * De bestaande functie telt al alle niet-gearchiveerde notificaties. Ik pak dit stukje data uit de bestaande query om tijd te besparen, tijd die we hard nodig hebben.
-     * @param req de request aan de backend
-     * @param res de response die wordt teruggegeven aan de frontend
      */
     async countNotifications(req: Request, res: Response) {
         const email: string = UserController.initializer().checkAuthorization(req.headers)!;
         if (email === null) {
             res.sendStatus(401);
         } else {
-            const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications(email);
-            if (notificationData === null) {
+            const notificationCount: number | null = await this.notificationBusinessService.getNotificationCount(email);
+            if (notificationCount === null) {
                 res.sendStatus(404);
             } else {
-                res.status(200).json(notificationData.notificationAmount);
+                res.status(200).json(notificationCount);
             }
         }
 

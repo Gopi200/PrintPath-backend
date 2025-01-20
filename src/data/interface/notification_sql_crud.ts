@@ -31,6 +31,18 @@ export class NotificationSQLCrud implements NotificationCrudInterface {
     }
 
     /**
+     * vraagt aan de dataModel om alle notificaties van een specifieke gebruiker te tellen
+     * @param userEmail Het emailadres van de betreffende gebruiker 
+     * @returns het aantal ongelezen notificaties, of NULL als er iets fout is gegaan
+     * @author Melissa
+     */
+    count(userEmail: string): Promise<number | null> {
+        const result = this.notificationDataModel.countNotifications(userEmail);
+        return result;
+
+    }
+
+    /**
      * @author Jordy Mol
      * @returns { void }
      */

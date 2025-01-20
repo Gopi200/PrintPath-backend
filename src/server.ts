@@ -48,10 +48,12 @@ app.get("/notifications", (req, res) => {
     )
   ).getNotifications(req, res);
 });
+
 /**
+ * endpoint om de ongelezen notificaties van een specifieke gebruiker te tellen
  * @author Melissa
  */
-app.get("/notificationCount", (req, res) => {
+app.get("/notification-count", (req, res) => {
   new NotificationController(
     new NotificationBusinessService(
       new NotificationSQLCrud(new NotificationDataModel)

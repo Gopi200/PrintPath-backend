@@ -83,4 +83,21 @@ export class NotificationDataModel {
 
         return null;
     }
+
+    /**
+     * 
+     * @param userEmail het emailadres van de betreffende gebruiker 
+     * @returns het aantal ongelezen notificaties van de gebruiker, of NULL als er iets fout is gegaan.
+     * @author Melissa
+     */
+    public async countNotifications(userEmail: string): Promise<number | null> {
+        try {
+            const [rows] = await pool.promise().execute<RowDataPacket[]>(
+                `select count(*) AS amount from User_has_Notification WHERE \`read\` = "0" AND \`User_email\` = ?;`, [userEmail]);
+            return rows[0].amount;
+        } catch (error) {
+            console.error(error);
+            return null;
+        }
+    }
 }

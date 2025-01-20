@@ -27,4 +27,15 @@ export class NotificationBusinessService {
     public getNotifications(userEmail: string): Promise<NotificationModel | null> {
         return this.notificationSQLCrud.read(userEmail);
     }
+
+    /**
+     * vraagt aan de crudInterface om alle notificaties op te vragen
+     * @param userEmail Het emailadres van de betreffende gebruiker
+     * @returns Het aantal ongelezen notificaties, of NULL als er iets fout is gegaan
+     * @author Melissa
+     */
+    public async getNotificationCount(userEmail: string): Promise<number | null> {
+        const result: number | null = await this.notificationSQLCrud.count(userEmail);
+        return result;
+    }
 }
