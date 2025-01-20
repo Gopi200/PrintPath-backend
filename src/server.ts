@@ -18,6 +18,10 @@ import { settingsController } from './controllers/settings_controller';
 import { SettingsBusinessService } from './business/service/settings_business_service';
 import { SettingsCrud } from './data/interface/settings_data_interface';
 import { projectRouter } from "./project_router";
+import { ShoppingCartDataInterface } from './data/interface/shoppingcart_data_interface';
+import { ShoppingCartDataModel } from './data/model/shoppingcart_data_model';
+import { ShoppingCartBusinessService } from './business/service/shoppingcart_business_service';
+import { ShoppingCartController } from './controllers/shoppingcart_controller';
 
 const app = express(); //creates an express application. Exported from express module.
 
