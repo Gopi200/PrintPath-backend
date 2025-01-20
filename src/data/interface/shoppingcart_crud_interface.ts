@@ -8,5 +8,5 @@ export interface ShoppingCartCrudInterface {
     create(): string;
     read(User_email: String):Promise<ShoppingCartBusinessModel[]>;
     delete(User_email:string, ProjectTier_createdAt:string, ProjectTier_Project_createdAt: string):Promise<void>;
-    patch(User_email:string, ProjectTier_createdAt:number, ProjectTier_Project_createdAt: number, Amount:number):Promise<ShoppingCartBusinessModel>;
+    update(User_email:string, ProjectTier_createdAt:number, ProjectTier_Project_createdAt: number, Amount:number):Promise<ShoppingCartBusinessModel>;
 }

@@ -24,7 +24,7 @@ export class ShoppingCartDataInterface implements ShoppingCartCrudInterface {
         return this.shoppingCartDataModel.deleteProduct(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt);
     }
 
-    public async patch(User_email: string, ProjectTier_createdAt: number, ProjectTier_Project_createdAt: number, Amount: number):Promise<ShoppingCartBusinessModel> {
+    public async update(User_email: string, ProjectTier_createdAt: number, ProjectTier_Project_createdAt: number, Amount: number):Promise<ShoppingCartBusinessModel> {
         return this.shoppingCartDataModel.updateProduct(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt, Amount);
     }
 }
