@@ -65,15 +65,20 @@ export class ShoppingCartController {
      * @param res The express response object.
      */
     async updateShoppingCartAmount(req: Request, res: Response) {
-        const User_email = req.params.useremail;
+        const email = UserController.initializer().checkAuthorization(req.headers);
         const ProjectTier_createdAt = req.body.project_tier_created_at;
         const ProjectTier_Project_createdAt = req.body.ProjectTier_Project_createdAt;
         const Amount = req.body.amount;
-        if (typeof User_email !== 'undefined' && typeof ProjectTier_createdAt !== 'undefined' && typeof ProjectTier_Project_createdAt !== 'undefined' && typeof Amount !== 'undefined') {
-            const products: ShoppingCartBusinessModel = await this.shoppingCartService.updateShoppingCartAmount(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt, Amount);
-            res.status(200).json(products);
-        } else if (User_email == null || ProjectTier_createdAt == null || ProjectTier_Project_createdAt == null) {
-            res.status(400).json({ message: `Missing one of the parameters: User_email = ${User_email}, project_tier_created_at = ${ProjectTier_createdAt}, ProjectTier_Project_createdAt = ${ProjectTier_Project_createdAt}` });
+
+        if (email != undefined) {
+            if (typeof email !== 'undefined' && typeof ProjectTier_createdAt !== 'undefined' && typeof ProjectTier_Project_createdAt !== 'undefined' && typeof Amount !== 'undefined') {
+                const products: ShoppingCartBusinessModel = await this.shoppingCartService.updateShoppingCartAmount(email!, ProjectTier_createdAt, ProjectTier_Project_createdAt, Amount);
+                res.status(200).json(products);
+            } else if (email == null || ProjectTier_createdAt == null || ProjectTier_Project_createdAt == null) {
+                res.status(400).json({ message: `Missing one of the parameters: email = ${email}, project_tier_created_at = ${ProjectTier_createdAt}, ProjectTier_Project_createdAt = ${ProjectTier_Project_createdAt}` });
+            } else {
+                res.sendStatus(401);
+            }
         } else {
             res.sendStatus(401);
         }

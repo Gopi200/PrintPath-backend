@@ -112,7 +112,7 @@ app.get("/settings/:userID/description", (req, res) => {
   settingscontroller.GetDescriptionByUser(email, req, res);
 })
 
-app.get("/shoppingcart/:useremail", (req: express.Request, res: express.Response) => {
+app.get("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
   const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
   const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
@@ -120,7 +120,7 @@ app.get("/shoppingcart/:useremail", (req: express.Request, res: express.Response
   shoppingCartController.getShoppingCartProducts(req, res);
 })
 
-app.delete("/shoppingcart/:useremail/:project_tier_created_at/:project_tier_project_created_at", (req: express.Request, res: express.Response) => {
+app.delete("/shoppingcart/:project_tier_created_at/:project_tier_project_created_at", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
   const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
   const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
@@ -128,7 +128,7 @@ app.delete("/shoppingcart/:useremail/:project_tier_created_at/:project_tier_proj
   shoppingCartController.deleteShoppingCartProduct(req, res);
 })
 
-app.patch("/shoppingcart/:useremail", (req: express.Request, res: express.Response) => {
+app.patch("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
   const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
   const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
