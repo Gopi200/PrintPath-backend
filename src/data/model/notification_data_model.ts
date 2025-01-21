@@ -1,7 +1,7 @@
 import { pool } from "../../util/database";
 import { NotificationsData } from "../../util/json_objects";
 import { NotificationModel } from "../../business/model/notification_business_model";
-import { RowDataPacket } from "mysql2";
+import { OkPacket, RowDataPacket } from "mysql2";
 
 /**
  * Function to create a new notification model
@@ -36,10 +36,12 @@ export class NotificationDataModel {
      *
      * @author Jordy Mol
      * @param userEmail Email of the user to get the notifications from
+     * @param archived Archived filter
      * @returns { Promise<NotificationModel | null> }
      */
     public async getNotifications(
-        userEmail: string
+        userEmail: string,
+        archived: boolean
     ): Promise<NotificationModel | null> {
         try {
             const [rows] = await pool.promise().execute<RowDataPacket[]>(
@@ -69,12 +71,12 @@ export class NotificationDataModel {
                 WHERE
                     User.email = ?
                     AND
-                    UserNotification.archived = false
+                    UserNotification.archived = ?
                 ORDER BY
                     Notification.sentAt
                 LIMIT 20
                 `,
-                [userEmail]
+                [userEmail, archived]
             );
             return createNotificationModel(rows[0] as NotificationsData);
         } catch (err) {
@@ -98,6 +100,29 @@ export class NotificationDataModel {
         } catch (error) {
             console.error(error);
             return null;
+        }
+    }
+    
+     * @author Jordy Mol
+     * @param type Read or archived status
+     * @param userEmail Email from the user
+     * @param notificationName Name from the notification
+     * @param notificationSentAt When the notifications was sent
+     * @returns { Promise<void> }
+     */
+    public async updateNotification(
+        type: string,
+        userEmail: string,
+        notificationName: string,
+        notificationSentAt: string
+    ): Promise<void> {
+        try {
+            pool.promise().execute<OkPacket>(
+                "UPDATE `User_has_Notification` SET `" + type + "` = true WHERE `User_email` = ? AND `Notification_name` = ? AND `Notification_sentAt` = FROM_UNIXTIME(?);",
+                [userEmail, notificationName, notificationSentAt]
+            );
+        } catch (err) {
+            console.log(err);
         }
     }
 }

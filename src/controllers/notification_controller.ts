@@ -17,7 +17,7 @@ export class NotificationController {
      */
     constructor(
         private notificationBusinessService: NotificationBusinessService
-    ) { }
+    ) {}
 
     /**
      * Takes a request for notifications and sends the result back
@@ -25,15 +25,20 @@ export class NotificationController {
      * @author Jordy Mol
      * @param req The express request object
      * @param res The express response object
+     * @param archived Archived filter
      */
-    async getNotifications(req: Request, res: Response) {
-        //TODO: Get email from logged in user
-        const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications('jordy.mol2@hva.nl');
-
-        if (notificationData === null) {
-            res.sendStatus(404);
+    async getNotifications(req: Request, res: Response, archived: boolean) {
+        const email: string | null = UserController.initializer().checkAuthorization(req.headers);
+        if (email == null) {
+            res.sendStatus(401);
         } else {
-            res.status(200).json(notificationData);
+            const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications(email, archived);
+
+            if (notificationData === null) {
+                res.sendStatus(404);
+            } else {
+                res.status(200).json(notificationData);
+            }
         }
     }
 
@@ -54,6 +59,22 @@ export class NotificationController {
             } else {
                 res.status(200).json(notificationCount);
             }
+        }
+    }
+
+    updateNotification(req: Request, res: Response) {
+        const email: string | null = UserController.initializer().checkAuthorization(req.headers);
+        if (email == null) {
+            res.sendStatus(401);
+        } else {
+            this.notificationBusinessService.updateNotification(
+                req.params.type,
+                email,
+                req.body.name,
+                req.body.sentAt
+            );
+
+            res.sendStatus(200);
         }
 
 

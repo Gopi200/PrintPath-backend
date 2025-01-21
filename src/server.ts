@@ -19,6 +19,13 @@ import { ContactController } from './controllers/contact_controller';
 import { ContactBusinessService } from './business/service/contact_business_service';
 import { ContactSQLCrud } from './data/interface/contact_sql_crud';
 import { ContactDataModel } from './data/model/contact_data_model';
+import { CarouselController } from './controllers/carousel_controller';
+import { CarouselBusinessService } from './business/service/carousel_business_service';
+import { CarouselDataInterface } from './data/interface/carousel_data_interface';
+import { CarouselDataModel } from './data/model/carousel_data_model';
+import { settingsController } from './controllers/settings_controller';
+import { SettingsBusinessService } from './business/service/settings_business_service';
+import { SettingsCrud } from './data/interface/settings_data_interface';
 import { projectRouter } from "./project_router";
 import { SettingsCrud } from './data/interface/settings_data_interface';
 import { SettingsBusinessService } from './business/service/settings_business_service';
@@ -27,6 +34,10 @@ import { ShoppingCartDataModel } from './data/model/shoppingcart_data_model';
 import { ShoppingCartDataInterface } from './data/interface/shoppingcart_data_interface';
 import { ShoppingCartBusinessService } from './business/service/shoppingcart_business_service';
 import { ShoppingCartController } from './controllers/shoppingcart_controller';
+import { NotificationController } from './controllers/notification_controller';
+import { NotificationBusinessService } from './business/service/notification_business_service';
+import { NotificationSQLCrud } from './data/Interface/notification_sql_crud';
+import { NotificationDataModel } from './data/model/notification_data_model';
 import { AdminLoginController } from './controllers/adminlogin_controller';
 import { ImageController } from './controllers/image_controller';
 import { MysqlCrudInterface } from './data/interface/faqcrudinterface';
@@ -240,6 +251,31 @@ app.patch("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
   shoppingCartController.updateShoppingCartAmount(req, res);
 })
+
+app.get("/notifications", (req, res) => {
+  new NotificationController(
+    new NotificationBusinessService(
+      new NotificationSQLCrud(new NotificationDataModel)
+    )
+  ).getNotifications(req, res, false);
+});
+
+app.get("/notifications/archived", (req, res) => {
+  new NotificationController(
+    new NotificationBusinessService(
+      new NotificationSQLCrud(new NotificationDataModel)
+    )
+  ).getNotifications(req, res, true);
+})
+
+app.patch("/notification/:type", (req, res) => {
+  new NotificationController(
+    new NotificationBusinessService(
+      new NotificationSQLCrud(new NotificationDataModel)
+    )
+  ).updateNotification(req, res);
+});
+
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
 app.listen(PORT, () => {

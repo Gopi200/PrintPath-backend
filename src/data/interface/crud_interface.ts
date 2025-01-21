@@ -4,7 +4,6 @@ import { CountryBusinessModel } from "../../business/model/country_business_mode
 import { UserData } from "../../util/json_objects";
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
 import { NotificationModel } from "../../business/model/notification_business_model";
-import { businessmodelQuestion } from "../../business/model/question";
 
 export interface settingsInterface {
     readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
@@ -51,16 +50,14 @@ export interface ContactCrudInterface {
 export interface NotificationCrudInterface {
     create(): void;
     read(
-        userEmail: string
+        userEmail: string,
+        archived: boolean
     ): Promise<NotificationModel | null>;
-    update(): void;
+    update(
+        type: string,
+        userEmail: string,
+        notificationName: string,
+        notificationSentAt: string
+    ): Promise<void>;
     delete(): void;
-}
-
-export interface faqCrudInterface {
-    readFaqs(): Promise<businessmodelFaq[] | null>;
-    readTopic(topic: string): Promise<BusinessModelTopic | null>;
-    readQuestion(question: string | null): Promise<businessmodelQuestion | null>;
-    updateQuestion(question: businessmodelQuestion | null): Promise<businessmodelQuestion | null>;
-    deleteFoo(): void;
 }

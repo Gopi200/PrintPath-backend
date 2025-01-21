@@ -22,12 +22,13 @@ export class NotificationSQLCrud implements NotificationCrudInterface {
     /**
      * Get the notifications for the user
      *
-     * @param userEmail Email of the user
      * @author Jordy Mol
+     * @param userEmail Email of the user
+     * @param archived Archived filter
      * @returns { Promise<NotificationModel | null> }
      */
-    read(userEmail: string): Promise<NotificationModel | null> {
-        return this.notificationDataModel.getNotifications(userEmail);
+    read(userEmail: string, archived: boolean): Promise<NotificationModel | null> {
+        return this.notificationDataModel.getNotifications(userEmail, archived);
     }
 
     /**
@@ -44,10 +45,19 @@ export class NotificationSQLCrud implements NotificationCrudInterface {
 
     /**
      * @author Jordy Mol
-     * @returns { void }
+     * @param type Read or archived status
+     * @param userEmail Email from the user
+     * @param notificationName Name from the notification
+     * @param notificationSentAt When the notifications was sent
+     * @returns { Promise<void> }
      */
-    update(): void {
-        throw new Error("Method not implemented.");
+    update(
+        type: string,
+        userEmail: string,
+        notificationName: string,
+        notificationSentAt: string
+    ): Promise<void> {
+        return this.notificationDataModel.updateNotification(type, userEmail, notificationName, notificationSentAt);
     }
 
     /**
