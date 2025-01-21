@@ -1,5 +1,5 @@
 import { pool } from "../../util/database";
-import { OkPacket, ResultSetHeader, RowDataPacket } from "mysql2";
+import { ResultSetHeader, RowDataPacket } from "mysql2";
 import {
   ProjectData,
   ProjectModel,
@@ -35,6 +35,24 @@ function createProjectModel(projectData: ProjectData): ProjectModel {
  * @author Robin Walthuis
  */
 export class ProjectDataModel {
+  public async updateProject(
+    User_email: string,
+    createdAt: number,
+    name: string,
+    description: string,
+    goal: number,
+    deadline: number,
+    frontImagePath: string
+  ): Promise<void> {
+    pool
+      .promise()
+      .execute<ResultSetHeader>(
+        `UPDATE PrintPath.Project
+        SET name = ?, description = ?, deadline = FROM_UNIXTIME(?), goal = ?, frontImagePath = ? WHERE User_email = ? AND createdAt = FROM_UNIXTIME(?);`,
+      [name, description, deadline.toString(), goal.toFixed(2), frontImagePath, User_email, createdAt]
+      );
+  }
+
   public async createProject(
     User_email: string,
     name: string,

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { ImageBusinessService } from "../business/service/image_business_service";
+import { ImageBusinessService } from "../business/service/image_service";
 
 export class ImageController {
   public constructor(private imageBusinessService: ImageBusinessService) {}
@@ -14,7 +14,7 @@ export class ImageController {
     req.on("end", () => {
       let buffer = Buffer.concat(data);
       const fileName = this.imageBusinessService.createImage(buffer)
-      res.status(200).json(`http://127.0.0.1:4001/images/${fileName}`);
+      res.status(200).json(`http://localhost:4001/images/${fileName}`);
     });
   }
 

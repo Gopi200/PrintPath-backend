@@ -14,8 +14,8 @@ export class ProjectSQLCrud implements ProjectCrudInterface {
   read(username: string, createdAt: number): Promise<ProjectModel | null> {
     return this.projectDataModel.getProjectDetails(username, createdAt);
   }
-  update(): void {
-    throw new Error("Method not implemented.");
+  update(User_email:string, createdAt: number, name:string, description:string, goal:number, deadline:number, frontImagePath:string): void {
+    this.projectDataModel.updateProject(User_email, createdAt, name, description, goal, deadline, frontImagePath)
   }
   delete(): void {
     throw new Error("Method not implemented.");

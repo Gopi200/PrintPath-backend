@@ -16,7 +16,7 @@ import { CarouselDataInterface } from './data/interface/carousel_data_interface'
 import { CarouselDataModel } from './data/model/carousel_data_model';
 import { projectRouter } from "./project_router";
 import { ImageController } from "./controllers/image_controller";
-import { ImageBusinessService } from "./business/service/image_business_service";
+import { ImageBusinessService } from "./business/service/image_service";
 import { ImageDataInterface } from "./data/interface/image_data_interface";
 import { ImageDataModel } from "./data/model/image_data_model";
 
