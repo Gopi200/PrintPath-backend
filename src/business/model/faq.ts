@@ -1,14 +1,12 @@
-import { FaqQuestionData } from "../../util/json_objects";
+export class businessmodelFaq {
 
-export namespace businessmodelFaq {
-    export class Faq {
-
-        constructor(
-            private topic: string,
-            private names: Array<string>,
-        ) {
-
-        }
+    constructor(
+        private topic: string,
+        private names: Array<string>,
+        private answers: Array<string>
+    ) {
 
     }
+
 }
+

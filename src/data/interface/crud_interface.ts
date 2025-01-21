@@ -1,10 +1,15 @@
+import { settingsDescriptionBusiness } from "../../business/model/settings_business_model";
 import { UserBusinessModel } from "../../business/model/user_business_model";
 import { CountryBusinessModel } from "../../business/model/country_business_model";
 import { UserData } from "../../util/json_objects";
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
 import { NotificationModel } from "../../business/model/notification_business_model";
-import { businessmodelFaq } from "../../business/model/faq";
-import { BusinessModelTopic } from "../../business/model/topic";
+import { businessmodelQuestion } from "../../business/model/question";
+
+export interface settingsInterface {
+    readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
+    updateDescription(email: string, updatedDesc: string): Promise<boolean>;
+}
 
 export interface UserCrudInterface {
     createUser(userData: UserData): Promise<UserBusinessModel | null>;
@@ -18,7 +23,7 @@ export interface CountriesCrudInterface {
     readCountries(): Promise<CountryBusinessModel[] | null>;
     updateCountries(): void;
     deleteCountries(): void;
-} "../../business/model/foo";
+}
 
 /**
  * Crud interface for Contact
@@ -53,9 +58,9 @@ export interface NotificationCrudInterface {
 }
 
 export interface faqCrudInterface {
-    createFaq(): void;
-    readFaqs(): Promise<businessmodelFaq.Faq[] | null>;
-    readTopic(topic: string): Promise<BusinessModelTopic.Topic | null>;
-    updateFaq(): void;
-    deleteFaq(): void;
+    readFaqs(): Promise<businessmodelFaq[] | null>;
+    readTopic(topic: string): Promise<BusinessModelTopic | null>;
+    readQuestion(question: string | null): Promise<businessmodelQuestion | null>;
+    updateQuestion(question: businessmodelQuestion | null): Promise<businessmodelQuestion | null>;
+    deleteFoo(): void;
 }

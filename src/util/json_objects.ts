@@ -1,3 +1,17 @@
+export interface AdminLoginData {
+    username: string;
+    email: string;
+    UserRole_name: string;
+}
+
+export interface settingsDescriptionData {
+    description: string;
+}
+
+export interface settingsDescriptionUpdate {
+    succes: boolean
+}
+
 export interface UserData {
     username: string,
     email: string,
@@ -50,4 +64,9 @@ export interface FaqQuestionData {
 export interface ContactPrefillData {
     name: string;
     email: string;
+}
+export interface FaqQuestionData {
+    name: string;
+    answer: string;
+    FaqTopic_name: string;
 }

@@ -47,7 +47,6 @@ export class UserService {
      * @author Dewin van Zaanen
      */
     public async createUser(userData: UserData): Promise<UserBusinessModel | null> {
-        // Usernames shouldn't have special character like '@' and passwords should at least be 8 characters long.
         if (userData.username.match(/\W/g) || userData.password.replace(/ /g, "").length < 8) {
             return null;
         }
