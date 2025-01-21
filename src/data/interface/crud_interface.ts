@@ -2,6 +2,7 @@ import { settingsDescriptionBusiness } from "../../business/model/settings_busin
 import { UserBusinessModel } from "../../business/model/user_business_model";
 import { CountryBusinessModel } from "../../business/model/country_business_model";
 import { UserData } from "../../util/json_objects";
+import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
 
 export interface settingsInterface {
     readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
@@ -20,4 +21,22 @@ export interface CountriesCrudInterface {
     readCountries(): Promise<CountryBusinessModel[] | null>;
     updateCountries(): void;
     deleteCountries(): void;
+}
+
+/**
+ * Crud interface for Contact
+ *
+ * @author Jordy Mol
+ */
+export interface ContactCrudInterface {
+    create(
+        name: string,
+        email: string,
+        question: string
+    ): Promise<void>;
+    read(
+        userEmail: string
+    ): Promise<ContactPrefillModel | null>;
+    update(): void;
+    delete(): void;
 }

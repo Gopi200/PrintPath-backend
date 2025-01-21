@@ -45,11 +45,50 @@ app.use(express.json());
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
-// simple route
-app.get("/", (req, res) => {
-  res.status(200).json(
-    { "Reply": "Hello world!" }
-  );
+app.use("/projects", projectRouter);
+
+app.post("/admin/login", async (req, res) => {
+  let adminLoginController: AdminLogin.AdminLoginController = new AdminLogin.AdminLoginController();
+  adminLoginController.getAdminLoginByUserController(req, res);
+});
+
+app.post("/images", (req, res) => {
+  let imageController = new ImageController(); // maak een nieuwe instantie van de imagecontroller.
+  imageController.postImage(req, res);
+
+});
+
+app.get("/images/:imageID", (req, res) => {
+  let imageController = new ImageController(); // maak een nieuwe instantie van de imagecontroller.
+  imageController.getImage(req, res);
+
+});
+
+app.get("/settings/:userID/description", (req, res) => {
+
+  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+
+  let email = req.params.userID; // haal de email uit de request parameters.
+  settingscontroller.GetDescriptionByUser(email, req, res).then((result) => { });
+});
+
+app.post("/settings/:userID/description", (req, res) => {
+  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+
+  const email = req.params.userID
+  const description = req.body.description
+  settingscontroller.updateDescription(email, description, req, res).then((result) => {
+  });
+});
+
+app.post("/user/login", (req, res) => {
+  const userCrud: UserCrudInterface = new UserCrud();
+  const userService: UserService = new UserService(userCrud);
+  UserController.initializer(userService).checkUserCredentials(req, res);
 });
 
 /**
