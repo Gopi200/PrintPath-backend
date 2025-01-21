@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { NotificationBusinessService } from "../business/service/notification_business_service";
 import { NotificationModel } from "../business/model/notification_business_model";
+import { UserController } from "./user_controller";
 
 /**
  * The notification controller class
@@ -27,25 +28,33 @@ export class NotificationController {
      * @param archived Archived filter
      */
     async getNotifications(req: Request, res: Response, archived: boolean) {
-        //TODO: Get email from logged in user
-        const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications('jordy.mol2@hva.nl', archived);
-
-        if (notificationData === null) {
-            res.sendStatus(404);
+        const email: string | null = UserController.initializer().checkAuthorization(req.headers);
+        if (email == null) {
+            res.sendStatus(401);
         } else {
-            res.status(200).json(notificationData);
+            const notificationData: NotificationModel | null = await this.notificationBusinessService.getNotifications(email, archived);
+
+            if (notificationData === null) {
+                res.sendStatus(404);
+            } else {
+                res.status(200).json(notificationData);
+            }
         }
     }
 
     updateNotification(req: Request, res: Response) {
-        this.notificationBusinessService.updateNotification(
-            req.params.type,
-            //TODO: Get email from authToken
-            "jordy.mol2@hva.nl",
-            req.body.name,
-            req.body.sentAt
-        );
+        const email: string | null = UserController.initializer().checkAuthorization(req.headers);
+        if (email == null) {
+            res.sendStatus(401);
+        } else {
+            this.notificationBusinessService.updateNotification(
+                req.params.type,
+                email,
+                req.body.name,
+                req.body.sentAt
+            );
 
-        res.sendStatus(200);
+            res.sendStatus(200);
+        }
     }
 }
