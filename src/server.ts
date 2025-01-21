@@ -95,7 +95,7 @@ app.post("/user/login", (req, res) => {
  * De endpoint voor alle Faq vragen ophalen
  * @author Melissa
  */
-app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
+app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt. 
 
   let mysql: crudInterface = new MysqlCrudInterface();     //maak een nieuwe instance van het crudInterface class
   let faqService: ServiceFaq = new ServiceFaq(mysql);    //maak een nieuwe instance van de Service class
