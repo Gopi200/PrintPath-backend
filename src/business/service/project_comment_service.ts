@@ -11,7 +11,7 @@ export class ProjectCommentBusinessService {
    * @author Robin Walthuis
    * @param projectCommentSQLCrud A project comment sql crud object
    */
-  constructor(private projectCommentSQLCrud: ProjectCommentSQLCrud) {}
+  constructor(private projectCommentSQLCrud: ProjectCommentSQLCrud) { }
 
   /**
    * Gets project comments from the project comment sql crud object
@@ -39,18 +39,22 @@ export class ProjectCommentBusinessService {
    * @param Project_username The username of the creator of the project
    * @param Project_createdAt The timestamp at which the project was created
    */
-  public placeComment(
+  public async placeComment(
     User_email: string,
     content: string,
     Project_username: string,
     Project_createdAt: number
-  ): Promise<ProjectCommentsModel> {
-    return this.projectCommentSQLCrud.create(
-      User_email,
-      content,
-      Project_username,
-      Project_createdAt
-    );
+  ): Promise<ProjectCommentsModel | null> {
+    if (content.length > 300) {
+      return null;
+    } else {
+      return this.projectCommentSQLCrud.create(
+        User_email,
+        content,
+        Project_username,
+        Project_createdAt
+      );
+    }
   }
 
   /**

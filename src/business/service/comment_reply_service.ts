@@ -11,7 +11,7 @@ export class CommentReplyBusinessService {
    * @author Robin Walthuis
    * @param commentReplySQLCrud An object of the comment reply sql crud class
    */
-  constructor(private commentReplySQLCrud: CommentReplySQLCrud) {}
+  constructor(private commentReplySQLCrud: CommentReplySQLCrud) { }
 
   /**
    * Gets comment replies from the comment reply sql crud object
@@ -40,18 +40,22 @@ export class CommentReplyBusinessService {
    * @param Comment_sentAt The timestamp at which the parent comment was sent
    * @returns
    */
-  public placeReply(
+  public async placeReply(
     User_email: string,
     content: string,
     Comment_User_email: string,
     Comment_sentAt: number
-  ): Promise<CommentRepliesModel> {
-    return this.commentReplySQLCrud.create(
-      User_email,
-      content,
-      Comment_User_email,
-      Comment_sentAt
-    );
+  ): Promise<CommentRepliesModel | null> {
+    if (content.length > 300) {
+      return null;
+    } else {
+      return this.commentReplySQLCrud.create(
+        User_email,
+        content,
+        Comment_User_email,
+        Comment_sentAt
+      );
+    }
   }
 
   /**

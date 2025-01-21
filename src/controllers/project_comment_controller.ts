@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ProjectCommentBusinessService } from "../business/service/project_comment_service";
+import { UserController } from "./user_controller";
 
 /**
  * The project comment controller class
@@ -13,7 +14,7 @@ export class ProjectCommentController {
    */
   constructor(
     private projectCommentBusinessService: ProjectCommentBusinessService
-  ) {}
+  ) { }
 
   /**
    * Takes a request for project comments and sends the result back
@@ -62,16 +63,24 @@ export class ProjectCommentController {
       Project_username: string;
       Project_createdAt: string;
     };
-    const authToken: string = requestBody.authToken;
-    //TODONTS Check who the authToken belongs to
-    const User_email = authToken;
-    const projectCommentData = await this.projectCommentBusinessService.placeComment(
-      User_email,
-      requestBody.content,
-      requestBody.Project_username,
-      +requestBody.Project_createdAt
-    );
-    res.status(201).json(projectCommentData)
+    // TODO: Use below logic in all things that edit the content of a comment/reply.
+
+    const User_email = UserController.initializer().checkAuthorization(req.headers);
+    if (User_email != null) {
+      const projectCommentData = await this.projectCommentBusinessService.placeComment(
+        User_email,
+        requestBody.content,
+        requestBody.Project_username,
+        +requestBody.Project_createdAt
+      );
+      if (projectCommentData != undefined) {
+        res.status(201).json(projectCommentData);
+      } else {
+        res.sendStatus(400);
+      }
+    } else {
+      res.sendStatus(401);
+    }
   }
 
   /**

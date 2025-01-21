@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { CommentReplyBusinessService } from "../business/service/comment_reply_service";
+import { UserController } from "./user_controller";
 
 /**
  * The comment reply controller class
@@ -13,7 +14,7 @@ export class CommentReplyController {
    */
   constructor(
     private commentReplyBusinessService: CommentReplyBusinessService
-  ) {}
+  ) { }
 
   /**
    * Takes a request for comment replies and sends the result back
@@ -62,16 +63,23 @@ export class CommentReplyController {
       Comment_User_email: string;
       Comment_sentAt: string;
     };
-    const authToken: string = requestBody.authToken;
-    //TODONTS Check who the authToken belongs to
-    const User_email = authToken;
-    const commentReplyData = await this.commentReplyBusinessService.placeReply(
-      User_email,
-      requestBody.content,
-      requestBody.Comment_User_email,
-      +requestBody.Comment_sentAt
-    );
-    res.status(201).json(commentReplyData)
+
+    const User_email = UserController.initializer().checkAuthorization(req.headers);
+    if (User_email != null) {
+      const commentReplyData = await this.commentReplyBusinessService.placeReply(
+        User_email,
+        requestBody.content,
+        requestBody.Comment_User_email,
+        +requestBody.Comment_sentAt
+      );
+      if (commentReplyData != null) {
+        res.status(201).json(commentReplyData)
+      } else {
+        res.sendStatus(400);
+      }
+    } else {
+      res.sendStatus(401);
+    }
   }
 
   /**
