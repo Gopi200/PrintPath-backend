@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ProjectBusinessService } from "../business/service/project_service";
+import { UserController } from "./user_controller";
 
 /**
  * The project controller class
@@ -36,16 +37,17 @@ export class ProjectController {
   }
 
   async createProject(req: Request, res: Response): Promise<void> {
-    const authToken:string = req.body.authToken
-    //TODO check who authtoken belongs to
-    const User_email:string = authToken
+    const User_email = UserController.initializer().checkAuthorization(req.headers)
     const name:string = req.body.name
     const description:string = req.body.description
     const goal:number = req.body.goal
     const deadline:number = req.body.deadline
     const frontImagePath:string = req.body.frontImagePath
     const tags:string[] = req.body.tags
-    if (name !== null && description !== null && goal !== null && deadline !== null && frontImagePath !== null && tags !== null) {
+    if (!User_email) {
+      res.sendStatus(401)
+    }
+    else if (name !== null && description !== null && goal !== null && deadline !== null && frontImagePath !== null && tags !== null) {
       const createdAt = await this.projectBusinessService.createProject(User_email, name, description, goal, deadline, frontImagePath, tags)
       res.status(201).json(createdAt)
     } else {
@@ -54,9 +56,7 @@ export class ProjectController {
   }
 
   updateProject(req: Request, res: Response) {
-    const authToken:string = req.body.authToken
-    //TODO check who authtoken belongs to
-    const User_email:string = authToken
+    const User_email = UserController.initializer().checkAuthorization(req.headers)
     const name:string = req.body.name
     const description:string = req.body.description
     const goal:number = req.body.goal
@@ -64,7 +64,10 @@ export class ProjectController {
     const frontImagePath:string = req.body.frontImagePath
     const createdAt: number = req.body.createdAt
     const tags:string[] = req.body.tags
-    if (name !== null && createdAt !== null && description !== null && goal !== null && deadline !== null && frontImagePath !== null) {
+    if (!User_email) {
+      res.sendStatus(401)
+    }
+    else if (name !== null && createdAt !== null && description !== null && goal !== null && deadline !== null && frontImagePath !== null) {
       this.projectBusinessService.updateProject(User_email, createdAt, name, description, goal, deadline, frontImagePath, tags)
       res.sendStatus(200)
     } else {
