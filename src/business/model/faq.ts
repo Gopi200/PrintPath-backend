@@ -1,6 +1,3 @@
-import { FaqQuestionData } from "../../util/JSONObjects";
-
-
 export class businessmodelFaq {
 
     constructor(

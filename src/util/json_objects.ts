@@ -52,3 +52,9 @@ export interface NotificationsData {
     notificationAmount: number;
     notificationData: Array<NotificationData>
 }
+
+export interface FaqQuestionData {
+    name: string;
+    answer: string;
+    FaqTopic_name: string;
+}

@@ -2,7 +2,7 @@ import { pool } from "../../util/database";
 import { RowDataPacket } from "mysql2";
 import { businessmodelFaq } from "../../business/model/faq";
 import { SingletonFaq } from "../../util/singletonfaq";
-import { FaqQuestionData } from "../../util/JSONObjects";
+import { FaqQuestionData } from "../../util/json_objects";
 import { BusinessModelTopic } from "../../business/model/topic";
 import { businessmodelQuestion } from "../../business/model/question";
 

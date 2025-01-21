@@ -1,18 +1,14 @@
 import { businessmodelFaq } from "../../business/model/faq";
-import { businessmodel } from "../../business/model/foo";
-import { mysqlData } from "../models/foo";
-import { faqData } from "../models/faq";
+import { faqData } from "../model/faq";
 import { crudInterface } from "./faqInterface";
 import { BusinessModelTopic } from "../../business/model/topic";
 import { businessmodelQuestion } from "../../business/model/question";
 
 export class MysqlCrudInterface implements crudInterface {
 
-    private foo!: mysqlData.Foo;
     private faq!: faqData;
 
     public constructor() {
-        this.foo = new mysqlData.Foo();
         this.faq = new faqData();
     }
 

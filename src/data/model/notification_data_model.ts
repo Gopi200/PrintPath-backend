@@ -1,5 +1,5 @@
 import { pool } from "../../util/database";
-import { NotificationsData } from "../../util/JSONObjects";
+import { NotificationsData } from "../../util/json_objects";
 import { NotificationModel } from "../../business/model/notification_business_model";
 import { OkPacket, RowDataPacket } from "mysql2";
 
