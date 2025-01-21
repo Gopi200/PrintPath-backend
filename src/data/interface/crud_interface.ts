@@ -1,13 +1,16 @@
-import { businessmodel } from "../../business/model/Foo";
+import { settingsDescriptionBusiness } from "../../business/model/settings_business_model";
 import { UserBusinessModel } from "../../business/model/user_business_model";
 import { CountryBusinessModel } from "../../business/model/country_business_model";
 import { UserData } from "../../util/json_objects";
+import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
+import { NotificationModel } from "../../business/model/notification_business_model";
+import { businessmodelQuestion } from "../../business/model/question";
+import { businessmodelFaq } from "../../business/model/faq";
+import { BusinessModelTopic } from "../../business/model/topic";
 
-export interface crudInterface {
-    createFoo(): string;
-    readFoo(id: string): Promise<businessmodel.Foo | null>;
-    updateFoo(): void;
-    deleteFoo(): void;
+export interface settingsInterface {
+    readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
+    updateDescription(email: string, updatedDesc: string): Promise<boolean>;
 }
 
 export interface UserCrudInterface {
@@ -22,4 +25,49 @@ export interface CountriesCrudInterface {
     readCountries(): Promise<CountryBusinessModel[] | null>;
     updateCountries(): void;
     deleteCountries(): void;
+}
+
+/**
+ * Crud interface for Contact
+ *
+ * @author Jordy Mol
+ */
+export interface ContactCrudInterface {
+    create(
+        name: string,
+        email: string,
+        question: string
+    ): Promise<void>;
+    read(
+        userEmail: string
+    ): Promise<ContactPrefillModel | null>;
+    update(): void;
+    delete(): void;
+}
+
+/**
+ * Crud interface for notifications
+ *
+ * @author Jordy Mol
+ */
+export interface NotificationCrudInterface {
+    create(): void;
+    read(
+        userEmail: string,
+        archived: boolean
+    ): Promise<NotificationModel | null>;
+    update(
+        type: string,
+        userEmail: string,
+        notificationName: string,
+        notificationSentAt: string
+    ): Promise<void>;
+    delete(): void;
+}
+
+export interface faqCrudInterface {
+    readFaqs(): Promise<businessmodelFaq[] | null>;
+    readQuestion(question: string): Promise<businessmodelQuestion | null>;
+    updateQuestion(question: any): Promise<businessmodelQuestion | null>;
+    readTopic(topic: string): Promise<BusinessModelTopic | null>;
 }

@@ -1,4 +1,4 @@
-import { ContactPrefillData } from "../../util/JSONObjects";
+import { ContactPrefillData } from "../../util/json_objects";
 
 /**
  * Business model for the contact prefill
@@ -17,5 +17,5 @@ export class ContactPrefillModel implements ContactPrefillData {
     constructor(
         public name: string,
         public email: string
-    ) {};
+    ) { };
 }

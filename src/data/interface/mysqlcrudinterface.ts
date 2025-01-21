@@ -1,35 +1,49 @@
-import { businessmodel } from "../../business/model/foo";
-import { mysqlData } from "../model/foo";
-import { crudInterface } from "./crudInterface";
+import { businessmodelFaq } from "../../business/model/faq";
+import { faqData } from "../model/faq";
+import { faqCrudInterface } from "./crud_interface";
+import { BusinessModelTopic } from "../../business/model/topic";
+import { businessmodelQuestion } from "../../business/model/question";
 
-export class MysqlCrudInterface implements crudInterface {
-  private foo!: mysqlData.Foo;
+export class FaqCrud implements faqCrudInterface {
+  private faq!: faqData;
 
   public constructor() {
-    this.foo = new mysqlData.Foo();
+    this.faq = new faqData();
   }
-  create(): string {
+  readQuestion(question: string): Promise<businessmodelQuestion | null> {
+    throw new Error("Method not implemented.");
+  }
+  updateQuestion(question: any): Promise<businessmodelQuestion | null> {
     throw new Error("Method not implemented.");
   }
 
-  /**
-   *
-   * @param id
-   * @returns
-   */
-  public async read(id: string): Promise<businessmodel.Foo | null> {
-    let returnValue: businessmodel.Foo | null = null;
-    returnValue = await this.foo
-      .getFooById(id)
-      .then((result: businessmodel.Foo | null) => {
-        return result;
-      });
+  createFaq(): void {
+    throw new Error("Method not implemented.");
+  }
+
+  public async readFaqs(): Promise<businessmodelFaq[] | null> {
+    let returnValue: businessmodelFaq[] | null = null;
+    returnValue = await this.faq.getFaqs().then((result) => {
+      return result;
+    })
+
+    return returnValue;
+
+  }
+
+  public async readTopic(topic: string): Promise<BusinessModelTopic | null> {
+    let returnValue: BusinessModelTopic | null = null;
+    returnValue = await this.faq.getFaqsByTopic(topic).then((result) => {
+      return result;
+    })
     return returnValue;
   }
-  update(): void {
+
+  updateFaq(): void {
     throw new Error("Method not implemented.");
   }
-  delete(): void {
+  deleteFaq(): void {
     throw new Error("Method not implemented.");
   }
+
 }
