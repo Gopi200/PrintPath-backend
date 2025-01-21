@@ -18,6 +18,10 @@ import { settingsController } from './controllers/settings_controller';
 import { SettingsBusinessService } from './business/service/settings_business_service';
 import { SettingsCrud } from './data/interface/settings_data_interface';
 import { projectRouter } from "./project_router";
+import { ShoppingCartDataInterface } from './data/interface/shoppingcart_data_interface';
+import { ShoppingCartDataModel } from './data/model/shoppingcart_data_model';
+import { ShoppingCartBusinessService } from './business/service/shoppingcart_business_service';
+import { ShoppingCartController } from './controllers/shoppingcart_controller';
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -99,6 +103,38 @@ app.post("/settings/:userID/description", (req, res) => {
   settingscontroller.updateDescription(email, description, req, res);
 })
 
+app.get("/settings/:userID/description", (req, res) => {
+  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+
+  let email = req.params.userID; // haal de email uit de request parameters.
+  settingscontroller.GetDescriptionByUser(email, req, res);
+})
+
+app.get("/shoppingcart", (req: express.Request, res: express.Response) => {
+  const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
+  const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
+  const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
+  const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
+  shoppingCartController.getShoppingCartProducts(req, res);
+})
+
+app.delete("/shoppingcart/:project_tier_created_at/:project_tier_project_created_at", (req: express.Request, res: express.Response) => {
+  const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
+  const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
+  const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
+  const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
+  shoppingCartController.deleteShoppingCartProduct(req, res);
+})
+
+app.patch("/shoppingcart", (req: express.Request, res: express.Response) => {
+  const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
+  const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
+  const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
+  const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
+  shoppingCartController.updateShoppingCartAmount(req, res);
+})
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
 app.listen(PORT, () => {
