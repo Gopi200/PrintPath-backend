@@ -1,6 +1,6 @@
 import { NotificationModel } from "../../business/model/notification_business_model";
 import { NotificationDataModel } from "../models/notification_data_model";
-import { NotificationCrudInterface } from "./crudInterface";
+import { NotificationCrudInterface } from "./crud_interface";
 
 /**
  * @author Jordy Mol
