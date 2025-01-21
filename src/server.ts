@@ -1,14 +1,12 @@
 import express from 'express';
 import { ServiceFaq } from './business/service/serviceFaq';
-import * as foo from './controllers/foocontroller';
 import * as faq from "./controllers/faqController";
-import { crudInterface } from './data/Interface/faqInterface';
-import { MysqlCrudInterface } from './data/Interface/faqcrudinterface';
-import { pool } from './util/database';
-import { CountriesCrudInterface, settingsInterface, UserCrudInterface } from './data/Interface/crud_interface';
+import { crudInterface } from './data/interface/faqInterface';
+import { MysqlCrudInterface } from './data/interface/faqcrudinterface';
+import { CountriesCrudInterface, settingsInterface, UserCrudInterface } from './data/interface/crud_interface';
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_business_service';
-import { CountriesCrud } from './data/Interface/countries_crud';
+import { CountriesCrud } from './data/interface/countries_crud';
 import { UserController } from './controllers/user_controller';
 import { UserService } from './business/service/user_business_service';
 import { UserCrud } from './data/interface/user_data_interface';
@@ -22,12 +20,14 @@ import { CarouselDataInterface } from './data/interface/carousel_data_interface'
 import { CarouselDataModel } from './data/model/carousel_data_model';
 import { settingsController } from './controllers/settings_controller';
 import { SettingsBusinessService } from './business/service/settings_business_service';
-import { SettingsCrud } from './data/Interface/settings_data_interface';
+import { SettingsCrud } from './data/interface/settings_data_interface';
 import { projectRouter } from "./project_router";
 import { ShoppingCartDataInterface } from './data/interface/shoppingcart_data_interface';
 import { ShoppingCartDataModel } from './data/model/shoppingcart_data_model';
 import { ShoppingCartBusinessService } from './business/service/shoppingcart_business_service';
 import { ShoppingCartController } from './controllers/shoppingcart_controller';
+import { AdminLoginController } from './controllers/adminlogin_controller';
+import { ImageController } from './controllers/image_controller';
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -48,7 +48,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/projects", projectRouter);
 
 app.post("/admin/login", async (req, res) => {
-  let adminLoginController: AdminLogin.AdminLoginController = new AdminLogin.AdminLoginController();
+  let adminLoginController: AdminLoginController = new AdminLoginController();
   adminLoginController.getAdminLoginByUserController(req, res);
 });
 
@@ -134,54 +134,56 @@ app.get("/topic/:topic", (req, res) => {
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.getFaqsByTopic(req, res);
   app.use("/projects", projectRouter);
+});
 
-  app.post("/user/login", (req, res) => {
-    const userCrud: UserCrudInterface = new UserCrud();
-    const userService: UserService = new UserService(userCrud);
-    UserController.initializer(userService).checkUserCredentials(req, res);
-  });
+app.post("/user/login", (req, res) => {
+  const userCrud: UserCrudInterface = new UserCrud();
+  const userService: UserService = new UserService(userCrud);
+  UserController.initializer(userService).checkUserCredentials(req, res);
+});
 
-  app.get("/countries", (req, res) => {
-    const countryCrud: CountriesCrudInterface = new CountriesCrud();
-    const countryService: CountriesService = new CountriesService(countryCrud);
-    const countriesController: CountriesController = new CountriesController(countryService);
-    countriesController.getCountryNames(req, res);
-  });
+app.get("/countries", (req, res) => {
+  const countryCrud: CountriesCrudInterface = new CountriesCrud();
+  const countryService: CountriesService = new CountriesService(countryCrud);
+  const countriesController: CountriesController = new CountriesController(countryService);
+  countriesController.getCountryNames(req, res);
+});
 
-  app.post("/user/register", (req, res) => {
-    const userCrud: UserCrudInterface = new UserCrud();
-    const userService: UserService = new UserService(userCrud);
-    UserController.initializer(userService).createUser(req, res);
-  });
+app.post("/user/register", (req, res) => {
+  const userCrud: UserCrudInterface = new UserCrud();
+  const userService: UserService = new UserService(userCrud);
+  UserController.initializer(userService).createUser(req, res);
+});
 
-  app.get("/contact/prefill", (req, res) => {
-    new ContactController(
-      new ContactBusinessService(
-        new ContactSQLCrud(new ContactDataModel)
-      )
-    ).getPrefillData(req, res);
-  });
+app.get("/contact/prefill", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).getPrefillData(req, res);
+});
 
-  app.post("/contact", (req, res) => {
-    new ContactController(
-      new ContactBusinessService(
-        new ContactSQLCrud(new ContactDataModel)
-      )
-    ).sendQuestion(req, res);
-  })
+app.post("/contact", (req, res) => {
+  new ContactController(
+    new ContactBusinessService(
+      new ContactSQLCrud(new ContactDataModel)
+    )
+  ).sendQuestion(req, res);
+})
 
-  app.get("/carousel", (req: express.Request, res: express.Response) => {
-    const carouselDataModel: CarouselDataModel = new CarouselDataModel();
-    const carouselDataInterface: CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
-    const carouselBusinessService: CarouselBusinessService = new CarouselBusinessService(carouselDataInterface);
-    const carouselController: CarouselController = new CarouselController(carouselBusinessService);
-    carouselController.getProjects(req, res);
-  });
+app.get("/carousel", (req: express.Request, res: express.Response) => {
+  const carouselDataModel: CarouselDataModel = new CarouselDataModel();
+  const carouselDataInterface: CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
+  const carouselBusinessService: CarouselBusinessService = new CarouselBusinessService(carouselDataInterface);
+  const carouselController: CarouselController = new CarouselController(carouselBusinessService);
+  carouselController.getProjects(req, res);
+});
 
-  app.get("/settings/:userID/description", (req, res) => {
-    let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
-    let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
-    let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+app.get("/settings/:userID/description", (req, res) => {
+  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
+});
 
 app.get("/settings/:userID/description", (req, res) => {
   let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.

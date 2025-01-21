@@ -1,4 +1,4 @@
-import { crudInterface } from "../../data/Interface/faqInterface";
+import { crudInterface } from "../../data/interface/faqInterface";
 import { businessmodelFaq } from "../model/faq";
 import { BusinessModelTopic } from "../../business/model/topic";
 import { businessmodelQuestion } from "../model/question";
