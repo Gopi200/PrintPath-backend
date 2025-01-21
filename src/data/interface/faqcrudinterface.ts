@@ -66,16 +66,7 @@ export class MysqlCrudInterface implements faqCrudInterface {
         let returnValue: BusinessModelTopic | null = null;
         returnValue = await this.faq.getFaqsByTopic(topic).then((result: BusinessModelTopic | null) => {
             return result;
-        })
+        });
         return returnValue;
     }
-
-
-    updateFoo(): void {
-        throw new Error("Method not implemented.");
-    }
-    deleteFoo(): void {
-        throw new Error("Method not implemented.");
-    }
-
 }

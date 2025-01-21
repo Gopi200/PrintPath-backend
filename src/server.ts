@@ -1,13 +1,5 @@
 import express from 'express';
 import * as faq from "./controllers/faqController";
-import { NotificationController } from './controllers/notification_controller';
-import { NotificationBusinessService } from './business/service/notification_business_service';
-import { NotificationSQLCrud } from './data/interface/notification_sql_crud';
-import { NotificationDataModel } from './data/model/notification_data_model';
-import { CarouselController } from './controllers/carousel_controller';
-import { CarouselBusinessService } from './business/service/carousel_business_service';
-import { CarouselDataInterface } from './data/interface/carousel_data_interface';
-import { CarouselDataModel } from './data/model/carousel_data_model';
 import { CountriesCrudInterface, faqCrudInterface, settingsInterface, UserCrudInterface } from './data/interface/crud_interface';
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_business_service';
@@ -23,9 +15,6 @@ import { CarouselController } from './controllers/carousel_controller';
 import { CarouselBusinessService } from './business/service/carousel_business_service';
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
 import { CarouselDataModel } from './data/model/carousel_data_model';
-import { settingsController } from './controllers/settings_controller';
-import { SettingsBusinessService } from './business/service/settings_business_service';
-import { SettingsCrud } from './data/interface/settings_data_interface';
 import { projectRouter } from "./project_router";
 import { SettingsCrud } from './data/interface/settings_data_interface';
 import { SettingsBusinessService } from './business/service/settings_business_service';
@@ -36,12 +25,12 @@ import { ShoppingCartBusinessService } from './business/service/shoppingcart_bus
 import { ShoppingCartController } from './controllers/shoppingcart_controller';
 import { NotificationController } from './controllers/notification_controller';
 import { NotificationBusinessService } from './business/service/notification_business_service';
-import { NotificationSQLCrud } from './data/Interface/notification_sql_crud';
 import { NotificationDataModel } from './data/model/notification_data_model';
 import { AdminLoginController } from './controllers/adminlogin_controller';
 import { ImageController } from './controllers/image_controller';
-import { MysqlCrudInterface } from './data/interface/faqcrudinterface';
 import { ServiceFaq } from './business/service/serviceFaq';
+import { NotificationSQLCrud } from './data/interface/notification_sql_crud';
+import { FaqCrud } from './data/interface/mysqlcrudinterface';
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -66,7 +55,7 @@ app.get("/notifications", (req, res) => {
     new NotificationBusinessService(
       new NotificationSQLCrud(new NotificationDataModel)
     )
-  ).getNotifications(req, res);
+  ).getNotifications(req, res, false);
 });
 
 /**
@@ -99,7 +88,6 @@ app.get("/images/:imageID", (req, res) => {
 });
 
 app.get("/settings/:userID/description", (req, res) => {
-
   let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
   let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
   let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
@@ -131,7 +119,7 @@ app.post("/user/login", (req, res) => {
  */
 app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
 
-  let mysql: faqCrudInterface = new MysqlCrudInterface();     //maak een nieuwe instance van het crudInterface class
+  let mysql: faqCrudInterface = new FaqCrud();     //maak een nieuwe instance van het crudInterface class
   let faqService: ServiceFaq = new ServiceFaq(mysql);    //maak een nieuwe instance van de Service class
   let faqController: faq.faqController = new faq.faqController(faqService);   // maak een nieuwe instance van de faqcontroller class
   faqController.getFaqs(req, res);    //roep de functie getFaqs aan. Deze functie heeft alle hiervoor aangeroepen objecten nodig
@@ -142,7 +130,7 @@ app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
  * @author Melissa
  */
 app.get("/question/:question", (req, res) => {
-  let mysql: faqCrudInterface = new MysqlCrudInterface();
+  let mysql: faqCrudInterface = new FaqCrud();
   let faqService: ServiceFaq = new ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.getQuestionById(req, res);
@@ -153,7 +141,7 @@ app.get("/question/:question", (req, res) => {
  * @author Melissa
  */
 app.put("/faq", (req, res) => {
-  let mysql: faqCrudInterface = new MysqlCrudInterface();
+  let mysql: faqCrudInterface = new FaqCrud();
   let faqService: ServiceFaq = new ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.editQuestion(req, res);
@@ -163,7 +151,7 @@ app.put("/faq", (req, res) => {
  * @author Melissa
  */
 app.get("/topic/:topic", (req, res) => {
-  let mysql: faqCrudInterface = new MysqlCrudInterface();
+  let mysql: faqCrudInterface = new FaqCrud();
   let faqService: ServiceFaq = new ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.getFaqsByTopic(req, res);

@@ -102,7 +102,8 @@ export class NotificationDataModel {
             return null;
         }
     }
-    
+
+    /**
      * @author Jordy Mol
      * @param type Read or archived status
      * @param userEmail Email from the user

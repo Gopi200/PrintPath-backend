@@ -2,20 +2,27 @@ import { businessmodelFaq } from "../../business/model/faq";
 import { faqData } from "../model/faq";
 import { faqCrudInterface } from "./crud_interface";
 import { BusinessModelTopic } from "../../business/model/topic";
+import { businessmodelQuestion } from "../../business/model/question";
 
 export class FaqCrud implements faqCrudInterface {
-  private faq!: faqData.Faq;
+  private faq!: faqData;
 
   public constructor() {
-    this.faq = new faqData.Faq();
+    this.faq = new faqData();
+  }
+  readQuestion(question: string): Promise<businessmodelQuestion | null> {
+    throw new Error("Method not implemented.");
+  }
+  updateQuestion(question: any): Promise<businessmodelQuestion | null> {
+    throw new Error("Method not implemented.");
   }
 
   createFaq(): void {
     throw new Error("Method not implemented.");
   }
 
-  public async readFaqs(): Promise<businessmodelFaq.Faq[] | null> {
-    let returnValue: businessmodelFaq.Faq[] | null = null;
+  public async readFaqs(): Promise<businessmodelFaq[] | null> {
+    let returnValue: businessmodelFaq[] | null = null;
     returnValue = await this.faq.getFaqs().then((result) => {
       return result;
     })
@@ -24,8 +31,8 @@ export class FaqCrud implements faqCrudInterface {
 
   }
 
-  public async readTopic(topic: string): Promise<BusinessModelTopic.Topic | null> {
-    let returnValue: BusinessModelTopic.Topic | null = null;
+  public async readTopic(topic: string): Promise<BusinessModelTopic | null> {
+    let returnValue: BusinessModelTopic | null = null;
     returnValue = await this.faq.getFaqsByTopic(topic).then((result) => {
       return result;
     })
