@@ -1,10 +1,10 @@
 import { businessmodelFaq } from "../../business/model/faq";
 import { faqData } from "../model/faq";
-import { crudInterface } from "./faqInterface";
+import { faqCrudInterface } from "./crud_interface";
 import { BusinessModelTopic } from "../../business/model/topic";
 import { businessmodelQuestion } from "../../business/model/question";
 
-export class MysqlCrudInterface implements crudInterface {
+export class MysqlCrudInterface implements faqCrudInterface {
 
     private faq!: faqData;
 
@@ -19,7 +19,7 @@ export class MysqlCrudInterface implements crudInterface {
      */
     public async readFaqs(): Promise<businessmodelFaq[] | null> {
         let returnValue: businessmodelFaq[] | null = null;
-        returnValue = await this.faq.getFaqs().then((result) => {
+        returnValue = await this.faq.getFaqs().then((result: businessmodelFaq[] | null) => {
             return result;
         })
 
@@ -35,7 +35,7 @@ export class MysqlCrudInterface implements crudInterface {
      */
     public async readQuestion(question: string): Promise<businessmodelQuestion | null> {
         let returnValue: businessmodelQuestion | null = null;
-        returnValue = await this.faq.getQuestionById(question).then((result) => {
+        returnValue = await this.faq.getQuestionById(question).then((result: businessmodelQuestion | null) => {
             return result;
         })
         return returnValue;
@@ -49,7 +49,7 @@ export class MysqlCrudInterface implements crudInterface {
      */
     public async updateQuestion(question: any): Promise<businessmodelQuestion | null> {
         let returnValue: businessmodelQuestion | null = null;
-        returnValue = await this.faq.updateQuestion(question).then((result) => {
+        returnValue = await this.faq.updateQuestion(question).then((result: businessmodelQuestion | null) => {
             return result;
 
         })
@@ -64,18 +64,9 @@ export class MysqlCrudInterface implements crudInterface {
      */
     public async readTopic(topic: string): Promise<BusinessModelTopic | null> {
         let returnValue: BusinessModelTopic | null = null;
-        returnValue = await this.faq.getFaqsByTopic(topic).then((result) => {
+        returnValue = await this.faq.getFaqsByTopic(topic).then((result: BusinessModelTopic | null) => {
             return result;
-        })
+        });
         return returnValue;
     }
-
-
-    updateFoo(): void {
-        throw new Error("Method not implemented.");
-    }
-    deleteFoo(): void {
-        throw new Error("Method not implemented.");
-    }
-
 }

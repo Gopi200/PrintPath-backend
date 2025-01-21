@@ -1,14 +1,13 @@
-import { crudInterface } from "../../data/interface/faqInterface";
+import { faqCrudInterface } from "../../data/interface/crud_interface";
 import { businessmodelFaq } from "../model/faq";
 import { BusinessModelTopic } from "../../business/model/topic";
 import { businessmodelQuestion } from "../model/question";
 
 
-
 export class ServiceFaq {
 
 
-    public constructor(private mysqlCrudInterface: crudInterface) {
+    public constructor(private mysqlCrudInterface: faqCrudInterface) {
 
     }
 
@@ -19,19 +18,14 @@ export class ServiceFaq {
      */
 
     public async getFaqs(): Promise<businessmodelFaq[] | null> {
-        try {
-            let result: businessmodelFaq[] | null = // dit kan ook allemaal const zijn
-
-                await this.mysqlCrudInterface.readFaqs().then((Faqs: businessmodelFaq[] | null) => {   //roep de readfaqs() functie aan en wacht op het resultaat. geef daarna de response terug in deze anonymous function
-                    return Faqs;
-
-                });
-            // geeft result terug
-            return result;
-        } catch (error) {   // is deze try/catch goed genoeg? geen flauw idee!
-            console.error(error);
-            return null;
-        }
+        let result: businessmodelFaq[] | null =
+            await this.mysqlCrudInterface.readFaqs().then((Faqs: businessmodelFaq[] | null) => {
+                return Faqs;
+            });
+        return result;
+    } catch(error: Error) {
+        console.error(error);
+        return null;
     }
 
     /**

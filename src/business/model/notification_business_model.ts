@@ -1,4 +1,4 @@
-import { NotificationsData, NotificationData } from "../../util/JSONObjects";
+import { NotificationsData, NotificationData } from "../../util/json_objects";
 
 /**
  * Business model for the notifications, contains the notification amount and the notifications
@@ -16,5 +16,5 @@ export class NotificationModel implements NotificationsData {
     constructor(
         public notificationAmount: number,
         public notificationData: Array<NotificationData>
-    ) {};
+    ) { };
 }

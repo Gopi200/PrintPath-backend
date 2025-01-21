@@ -56,5 +56,17 @@ export interface NotificationsData {
 export interface FaqQuestionData {
     name: string;
     answer: string;
+    topic: string;
+    id: string;
+    description: string;
+}
+
+export interface ContactPrefillData {
+    name: string;
+    email: string;
+}
+export interface FaqQuestionData {
+    name: string;
+    answer: string;
     FaqTopic_name: string;
 }

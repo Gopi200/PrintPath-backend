@@ -1,4 +1,4 @@
-import { NotificationSQLCrud } from "../../data/Interface/notification_sql_crud";
+import { NotificationSQLCrud } from "../../data/interface/notification_sql_crud";
 import { NotificationModel } from "../model/notification_business_model";
 
 /**
@@ -13,9 +13,9 @@ export class NotificationBusinessService {
      * @author Jordy Mol
      * @param notificationSQLCrud An object of the notifications sql crud class
      */
-    constructor (
+    constructor(
         private notificationSQLCrud: NotificationSQLCrud
-    ) {}
+    ) { }
 
     /**
      * Get notifications for the user from the notifications sql crud object
@@ -46,5 +46,16 @@ export class NotificationBusinessService {
         notificationSentAt: string
     ): Promise<void> {
         return this.notificationSQLCrud.update(type, userEmail, notificationName, notificationSentAt);
+    }
+
+    /**
+     * vraagt aan de crudInterface om alle notificaties op te vragen
+     * @param userEmail Het emailadres van de betreffende gebruiker
+     * @returns Het aantal ongelezen notificaties, of NULL als er iets fout is gegaan
+     * @author Melissa
+     */
+    public async getNotificationCount(userEmail: string): Promise<number | null> {
+        const result: number | null = await this.notificationSQLCrud.count(userEmail);
+        return result;
     }
 }
