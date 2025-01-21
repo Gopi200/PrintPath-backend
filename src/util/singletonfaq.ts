@@ -1,6 +1,5 @@
 import { businessmodelFaq } from "../business/model/faq";
-import { businessmodel } from "../business/model/foo";
-import { FaqQuestionData } from "./JSONObjects";
+import { FaqQuestionData } from "./json_objects";
 import { BusinessModelTopic } from "../business/model/topic"
 import { businessmodelQuestion } from "../business/model/question";
 
