@@ -1,0 +1,52 @@
+import { settingsDescriptionBusiness } from "../business/model/settings_business_model";
+import { SettingsBusinessService } from "../business/service/settings_business_service";
+
+import * as express from 'express';
+
+
+export class settingsController {
+
+
+    public constructor(private SettingsBusinessService: SettingsBusinessService) { }
+
+    // Check adminlogin by user
+    public async GetDescriptionByUser(email: string, req: express.Request, res: express.Response) {
+        try {
+            let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(email);
+
+            if (settingsDescription != null) {
+                // send response to client
+                res.status(200).json(
+                    settingsDescription
+                );
+            } else {
+                res.status(404).send();
+            }
+        } catch {
+            res.status(500).send();
+        }
+    }
+
+    public async updateDescription(email: string, updatedDesc: string, req: express.Request, res: express.Response) {
+        try {
+            if (email != null && updatedDesc != null) {
+                let settingsDescription: boolean = await this.SettingsBusinessService.UpdateDescriptionByUser(email, updatedDesc);
+                if (settingsDescription) {
+                    res.status(200).json({
+                        "description": updatedDesc
+                    });
+                } else {
+                    res.status(404).send();
+                }
+            } else {
+                res.status(400).send();
+            }
+
+
+        } catch {
+            res.status(500).send();
+        }
+    }
+
+
+}
