@@ -26,6 +26,10 @@ import { ShoppingCartDataInterface } from './data/interface/shoppingcart_data_in
 import { ShoppingCartDataModel } from './data/model/shoppingcart_data_model';
 import { ShoppingCartBusinessService } from './business/service/shoppingcart_business_service';
 import { ShoppingCartController } from './controllers/shoppingcart_controller';
+import { NotificationController } from './controllers/notification_controller';
+import { NotificationBusinessService } from './business/service/notification_business_service';
+import { NotificationSQLCrud } from './data/Interface/notification_sql_crud';
+import { NotificationDataModel } from './data/model/notification_data_model';
 import { AdminLoginController } from './controllers/adminlogin_controller';
 import { ImageController } from './controllers/image_controller';
 
@@ -95,7 +99,7 @@ app.post("/user/login", (req, res) => {
  * De endpoint voor alle Faq vragen ophalen
  * @author Melissa
  */
-app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt. 
+app.get("/faqs", (req, res) => {// req is wat je binnenkrijgt.
 
   let mysql: crudInterface = new MysqlCrudInterface();     //maak een nieuwe instance van het crudInterface class
   let faqService: ServiceFaq = new ServiceFaq(mysql);    //maak een nieuwe instance van de Service class
@@ -217,6 +221,31 @@ app.patch("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
   shoppingCartController.updateShoppingCartAmount(req, res);
 })
+
+app.get("/notifications", (req, res) => {
+  new NotificationController(
+    new NotificationBusinessService(
+      new NotificationSQLCrud(new NotificationDataModel)
+    )
+  ).getNotifications(req, res, false);
+});
+
+app.get("/notifications/archived", (req, res) => {
+  new NotificationController(
+    new NotificationBusinessService(
+      new NotificationSQLCrud(new NotificationDataModel)
+    )
+  ).getNotifications(req, res, true);
+})
+
+app.patch("/notification/:type", (req, res) => {
+  new NotificationController(
+    new NotificationBusinessService(
+      new NotificationSQLCrud(new NotificationDataModel)
+    )
+  ).updateNotification(req, res);
+});
+
 // set port, listen for requests
 const PORT = process.env.PORT || 4001;
 app.listen(PORT, () => {
