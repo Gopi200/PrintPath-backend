@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { ContactBusinessService } from "../business/service/contact_business_service";
 import { ContactPrefillModel } from "../business/model/contact_prefill_business_model";
+import { UserController } from "./user_controller";
 
 /**
  * The contact controller class
@@ -26,13 +27,17 @@ export class ContactController {
      * @param res The express response object
      */
     async getPrefillData(req: Request, res: Response) {
-        //TODO: Get email from logged in user
-        const prefillData: ContactPrefillModel | null = await this.contactBusinessService.getPrefillData('jordy.mol2@hva.nl');
-
-        if (prefillData === null) {
-            res.sendStatus(404);
+        const email: string | null = UserController.initializer().checkAuthorization(req.headers);
+        if (email == null) {
+            res.sendStatus(401);
         } else {
-            res.status(200).json(prefillData);
+            const prefillData: ContactPrefillModel | null = await this.contactBusinessService.getPrefillData(email);
+
+            if (prefillData === null) {
+                res.sendStatus(404);
+            } else {
+                res.status(200).json(prefillData);
+            }
         }
     }
 
