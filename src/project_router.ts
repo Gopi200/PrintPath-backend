@@ -25,15 +25,6 @@ import { ProjectManageDataInterface } from "./data/interface/project_manage_data
 import { ProjectManageDataModel } from "./data/model/project_manage_data_model";
 export const projectRouter = express.Router({ mergeParams: true });
 
-projectRouter.use(function (
-  _req: express.Request,
-  res: express.Response,
-  next
-) {
-  res.setHeader("Access-Control-Allow-Origin", "http://localhost:8080");
-  next();
-});
-
 projectRouter.get("/", (req: express.Request, res: express.Response) => {
   void new ProjectCardController(
     new ProjectCardBusinessService(

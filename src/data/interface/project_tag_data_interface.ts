@@ -11,11 +11,27 @@ export class ProjectTagDataInterface implements ProjectTagCrudInterface {
   create(): string {
     throw new Error("Method not implemented.");
   }
-  read(Project_User_email:string, Project_createdAt:number): Promise<TagModel[] | null> {
-    return this.projectTagDataModel.getProjectTags(Project_User_email, Project_createdAt);
+  read(
+    Project_User_email: string,
+    Project_createdAt: number
+  ): Promise<TagModel[] | null> {
+    return this.projectTagDataModel.getProjectTags(
+      Project_User_email,
+      Project_createdAt
+    );
   }
-  update(Project_User_email:string, Project_createdAt:number, addedTags: string[], removedTags: string[]): void {
-    this.projectTagDataModel.updateProjectTags(Project_User_email, Project_createdAt, addedTags, removedTags)
+  update(
+    Project_User_email: string,
+    Project_createdAt: number,
+    addedTags: string[],
+    removedTags: string[]
+  ): void {
+    this.projectTagDataModel.updateProjectTags(
+      Project_User_email,
+      Project_createdAt,
+      addedTags,
+      removedTags
+    );
   }
   delete(): void {
     throw new Error("Method not implemented.");

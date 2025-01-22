@@ -2,7 +2,7 @@ import { ProjectSQLCrud } from "../../data/interface/project_data_interface";
 import { ProjectTagDataInterface } from "../../data/interface/project_tag_data_interface";
 import { ProjectTagDataModel } from "../../data/model/project_tag_data_model";
 import { ProjectModel } from "../model/project_business_model";
-import { ProjectTagBusinessService } from "./project_tag_business_service";
+import { ProjectTagBusinessService } from "./project_tag_service";
 
 /**
  * The project business service class
@@ -30,6 +30,18 @@ export class ProjectBusinessService {
     return this.projectSQLCrud.read(username, createdAt);
   }
 
+  /**
+   * Creates a new project
+   * @param User_email The email of the user creating the project
+   * @param name The name of the project
+   * @param description The description of the project
+   * @param goal The goal of the project
+   * @param deadline The deadline of the project
+   * @param frontImagePath The path to the front image of the project
+   * @param tags The tags of the project
+   * @returns The timestamp at which the project was created
+   * @author Robin Walthuis
+   */
   public async createProject(
     User_email: string,
     name: string,
@@ -39,7 +51,9 @@ export class ProjectBusinessService {
     frontImagePath: string,
     tags: string[]
   ): Promise<number> {
-    const projectTagBusinessService = new ProjectTagBusinessService(new ProjectTagDataInterface(new ProjectTagDataModel()))
+    const projectTagBusinessService = new ProjectTagBusinessService(
+      new ProjectTagDataInterface(new ProjectTagDataModel())
+    );
     const createdAt = await this.projectSQLCrud.create(
       User_email,
       name,
@@ -48,11 +62,27 @@ export class ProjectBusinessService {
       deadline,
       frontImagePath
     );
-    console.log(createdAt)
-    projectTagBusinessService.updateProjectTags(User_email, createdAt, tags, [])
-    return createdAt
+    console.log(createdAt);
+    projectTagBusinessService.updateProjectTags(
+      User_email,
+      createdAt,
+      tags,
+      []
+    );
+    return createdAt;
   }
 
+  /**
+   * Edits an existing project
+   * @param User_email The email of the user editing the project
+   * @param name The name of the project
+   * @param description The description of the project
+   * @param goal The goal of the project
+   * @param deadline The deadline of the project
+   * @param frontImagePath The path to the front image of the project
+   * @param tags The tags of the project
+   * @author Robin Walthuis
+   */
   public async updateProject(
     User_email: string,
     createdAt: number,
@@ -63,15 +93,30 @@ export class ProjectBusinessService {
     frontImagePath: string,
     tags: string[]
   ): Promise<void> {
-    const projectTagBusinessService = new ProjectTagBusinessService(new ProjectTagDataInterface(new ProjectTagDataModel()))
-    const existingTags = (await projectTagBusinessService.getProjectTags(User_email, createdAt))?.map((value) => {return value.name})
-    let addedTags:string[] = tags
-    let removedTags:string[] = []
+    const projectTagBusinessService = new ProjectTagBusinessService(
+      new ProjectTagDataInterface(new ProjectTagDataModel())
+    );
+    const existingTags = (
+      await projectTagBusinessService.getProjectTags(User_email, createdAt)
+    )?.map((value) => {
+      return value.name;
+    });
+    let addedTags: string[] = tags;
+    let removedTags: string[] = [];
     if (existingTags) {
-      addedTags = tags.filter((value) => {return !existingTags?.includes(value)})
-      removedTags = existingTags?.filter((value) => {return !tags.includes(value)})
+      addedTags = tags.filter((value) => {
+        return !existingTags?.includes(value);
+      });
+      removedTags = existingTags?.filter((value) => {
+        return !tags.includes(value);
+      });
     }
-    projectTagBusinessService.updateProjectTags(User_email, createdAt, addedTags, removedTags)
+    projectTagBusinessService.updateProjectTags(
+      User_email,
+      createdAt,
+      addedTags,
+      removedTags
+    );
     this.projectSQLCrud.update(
       User_email,
       createdAt,
@@ -83,4 +128,3 @@ export class ProjectBusinessService {
     );
   }
 }
-

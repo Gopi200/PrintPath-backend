@@ -35,6 +35,17 @@ function createProjectModel(projectData: ProjectData): ProjectModel {
  * @author Robin Walthuis
  */
 export class ProjectDataModel {
+  /**
+   * Edits a project in the database
+   * @param User_email The email of the user creating the project
+   * @param createdAt The timestamp at which the project was created
+   * @param name The name of the project
+   * @param description The description of the project
+   * @param goal The goal of the project
+   * @param deadline The deadline of the project
+   * @param frontImagePath The path to the front image of the project
+   * @author Robin Walthuis
+   */
   public async updateProject(
     User_email: string,
     createdAt: number,
@@ -44,15 +55,32 @@ export class ProjectDataModel {
     deadline: number,
     frontImagePath: string
   ): Promise<void> {
-    pool
-      .promise()
-      .execute<ResultSetHeader>(
-        `UPDATE PrintPath.Project
+    pool.promise().execute<ResultSetHeader>(
+      `UPDATE PrintPath.Project
         SET name = ?, description = ?, deadline = FROM_UNIXTIME(?), goal = ?, frontImagePath = ? WHERE User_email = ? AND createdAt = FROM_UNIXTIME(?);`,
-      [name, description, deadline.toString(), goal.toFixed(2), frontImagePath, User_email, createdAt]
-      );
+      [
+        name,
+        description,
+        deadline.toString(),
+        goal.toFixed(2),
+        frontImagePath,
+        User_email,
+        createdAt,
+      ]
+    );
   }
 
+  /**
+   * Creates a project in the database
+   * @param User_email The email of the user creating the project
+   * @param name The name of the project
+   * @param description The description of the project
+   * @param goal The goal of the project
+   * @param deadline The deadline of the project
+   * @param frontImagePath The path to the front image of the project
+   * @returns The timestamp at which the project was created
+   * @author Robin Walthuis
+   */
   public async createProject(
     User_email: string,
     name: string,
@@ -61,14 +89,21 @@ export class ProjectDataModel {
     deadline: number,
     frontImagePath: string
   ): Promise<number> {
-    const createdAt = Math.floor(Date.now()/1000)
+    const createdAt = Math.floor(Date.now() / 1000);
     pool
       .promise()
       .execute<ResultSetHeader>(
         `INSERT INTO PrintPath.Project (name, User_email, description, deadline, goal, frontImagePath, createdAt) VALUES (?, ?, ?, FROM_UNIXTIME(?), ?, ?, FROM_UNIXTIME(${createdAt.toString()}));`,
-      [name, User_email, description, deadline.toString(), goal.toFixed(2), frontImagePath]
+        [
+          name,
+          User_email,
+          description,
+          deadline.toString(),
+          goal.toFixed(2),
+          frontImagePath,
+        ]
       );
-    return createdAt
+    return createdAt;
   }
 
   /**
