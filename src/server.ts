@@ -1,6 +1,6 @@
 import express from 'express';
 import * as faq from "./controllers/faqController";
-import { CountriesCrudInterface, faqCrudInterface, settingsInterface, UserCrudInterface } from './data/interface/crud_interface';
+import { CountriesCrudInterface, faqCrudInterface, settingsInterface, UserCrudInterface, AddressCrudInterface } from './data/interface/crud_interface';
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_business_service';
 import { CountriesCrud } from './data/interface/countries_crud';
@@ -31,6 +31,9 @@ import { ImageController } from './controllers/image_controller';
 import { ServiceFaq } from './business/service/serviceFaq';
 import { NotificationSQLCrud } from './data/interface/notification_sql_crud';
 import { FaqCrud } from './data/interface/mysqlcrudinterface';
+import { AddressCrud } from './data/interface/address_crud_interface';
+import { AddressService } from './business/service/address_business_service';
+import { AddressController } from './controllers/address_controller';
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -102,6 +105,20 @@ app.post("/user/description", (req, res) => {
 
   settingscontroller.updateDescription(req, res).then((result) => {
   });
+});
+
+app.get("/user/address", (req, res) => {
+  const addressCrud: AddressCrudInterface = new AddressCrud();
+  const addressService: AddressService = new AddressService(addressCrud);
+  const addressController: AddressController = new AddressController(addressService);
+  addressController.getUserAddress(req, res);
+});
+
+app.patch("/user/address", (req, res) => {
+  const addressCrud: AddressCrudInterface = new AddressCrud();
+  const addressService: AddressService = new AddressService(addressCrud);
+  const addressController: AddressController = new AddressController(addressService);
+  addressController.updateUserAddress(req, res);
 });
 
 app.post("/user/login", (req, res) => {

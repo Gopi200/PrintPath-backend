@@ -70,3 +70,13 @@ export interface FaqQuestionData {
     answer: string;
     FaqTopic_name: string;
 }
+
+export interface AddressData {
+    firstName: string;
+    lastName: string;
+    country: string;
+    city: string;
+    street: string;
+    houseNumber: string;
+    postalCode: string
+}
