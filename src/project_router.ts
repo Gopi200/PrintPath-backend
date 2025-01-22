@@ -19,6 +19,10 @@ import { TagController } from "./controllers/tag_controller";
 import { TagBusinessService } from "./business/service/tag_service";
 import { TagSQLCrud } from "./data/interface/tag_data_interface";
 import { TagDataModel } from "./data/model/tag_data_model";
+import { ProjectManageController } from "./controllers/project_manage_controller";
+import { ProjectManageBusinessService } from "./business/service/project_manage_service";
+import { ProjectManageDataInterface } from "./data/interface/project_manage_data_interface";
+import { ProjectManageDataModel } from "./data/model/project_manage_data_model";
 export const projectRouter = express.Router({ mergeParams: true });
 
 projectRouter.get("/", (req: express.Request, res: express.Response) => {
@@ -28,6 +32,40 @@ projectRouter.get("/", (req: express.Request, res: express.Response) => {
     )
   ).getProjectCards(req, res);
 });
+
+projectRouter.post("/", (req: express.Request, res: express.Response) => {
+  new ProjectController(
+    new ProjectBusinessService(new ProjectSQLCrud(new ProjectDataModel()))
+  ).createProject(req, res);
+});
+
+projectRouter.put("/", (req: express.Request, res: express.Response) => {
+  new ProjectController(
+    new ProjectBusinessService(new ProjectSQLCrud(new ProjectDataModel()))
+  ).updateProject(req, res);
+});
+
+projectRouter.get(
+  "/manage/:createdAt",
+  (req: express.Request, res: express.Response) => {
+    void new ProjectManageController(
+      new ProjectManageBusinessService(
+        new ProjectManageDataInterface(new ProjectManageDataModel())
+      )
+    ).getProject(req, res);
+  }
+);
+
+projectRouter.patch(
+  "/manage/:createdAt",
+  (req: express.Request, res: express.Response) => {
+    void new ProjectManageController(
+      new ProjectManageBusinessService(
+        new ProjectManageDataInterface(new ProjectManageDataModel())
+      )
+    ).updateProject(req, res);
+  }
+);
 
 projectRouter.get("/details", (req: express.Request, res: express.Response) => {
   void new ProjectController(
