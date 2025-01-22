@@ -240,6 +240,14 @@ app.patch("/shoppingcart", (req: express.Request, res: express.Response) => {
   shoppingCartController.updateShoppingCartAmount(req, res);
 })
 
+app.post("/shoppingcart", (req: express.Request, res: express.Response) => {
+  const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
+  const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
+  const shoppingCartBusinessService: ShoppingCartBusinessService = new ShoppingCartBusinessService(shoppingCartDataInterface);
+  const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
+  shoppingCartController.addToShoppingCart(req, res);
+})
+
 app.get("/notifications", (req, res) => {
   new NotificationController(
     new NotificationBusinessService(
