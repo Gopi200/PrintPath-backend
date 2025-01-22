@@ -50,14 +50,6 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/projects", projectRouter);
 
-app.get("/notifications", (req, res) => {
-  new NotificationController(
-    new NotificationBusinessService(
-      new NotificationSQLCrud(new NotificationDataModel)
-    )
-  ).getNotifications(req, res, false);
-});
-
 /**
  * endpoint om de ongelezen notificaties van een specifieke gebruiker te tellen
  * @author Melissa
@@ -107,10 +99,25 @@ app.post("/settings/:userID/description", (req, res) => {
   });
 });
 
+<<<<<<< Updated upstream
 app.post("/user/login", (req, res) => {
   const userCrud: UserCrudInterface = new UserCrud();
   const userService: UserService = new UserService(userCrud);
   UserController.initializer(userService).checkUserCredentials(req, res);
+=======
+app.get("/user/address", (req, res) => {
+  const addressCrud: AddressCrudInterface = new AddressCrud();
+  const addressService: AddressService = new AddressService(addressCrud);
+  const addressController: AddressController = new AddressController(addressService);
+  addressController.getUserAddress(req, res);
+});
+
+app.patch("/user/address", (req, res) => {
+  const addressCrud: AddressCrudInterface = new AddressCrud();
+  const addressService: AddressService = new AddressService(addressCrud);
+  const addressController: AddressController = new AddressController(addressService);
+  addressController.updateUserAddress(req, res);
+>>>>>>> Stashed changes
 });
 
 /**
@@ -155,7 +162,6 @@ app.get("/topic/:topic", (req, res) => {
   let faqService: ServiceFaq = new ServiceFaq(mysql);
   let faqController: faq.faqController = new faq.faqController(faqService);
   faqController.getFaqsByTopic(req, res);
-  app.use("/projects", projectRouter);
 });
 
 app.post("/user/login", (req, res) => {
