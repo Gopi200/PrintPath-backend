@@ -9,11 +9,17 @@ import { businessmodelFaq } from "../../business/model/faq";
 import { BusinessModelTopic } from "../../business/model/topic";
 import { AddressBusinessModel } from "../../business/model/address_business_model";
 
+/**
+ * @author Dewin van Zaanen
+ */
 export interface settingsInterface {
     readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
     updateDescription(email: string, updatedDesc: string): Promise<boolean>;
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 export interface UserCrudInterface {
     createUser(userData: UserData): Promise<UserBusinessModel | null>;
     readUser(userData: UserData): Promise<UserBusinessModel | null>
@@ -21,6 +27,9 @@ export interface UserCrudInterface {
     deleteUser(): void;
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 export interface CountriesCrudInterface {
     createCountries(): void;
     readCountries(): Promise<CountryBusinessModel[] | null>;
@@ -73,6 +82,9 @@ export interface faqCrudInterface {
     readTopic(topic: string): Promise<BusinessModelTopic | null>;
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 export interface AddressCrudInterface {
     create(): Promise<void>;
     read(email: string): Promise<AddressBusinessModel | null>;

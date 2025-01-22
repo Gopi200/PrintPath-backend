@@ -4,9 +4,15 @@ import { AddressService } from "../business/service/address_business_service";
 import { AddressBusinessModel } from "../business/model/address_business_model";
 import { AddressData } from "../util/json_objects";
 
+/**
+ * @author Dewin van Zaanen
+ */
 export class AddressController {
     constructor(private addressService: AddressService) { }
 
+    /**
+     * @author Dewin van Zaanen
+     */
     async getUserAddress(req: Request, res: Response): Promise<void> {
         try {
             const email: string | null = UserController.initializer().checkAuthorization(req.headers);
@@ -25,6 +31,9 @@ export class AddressController {
         }
     }
 
+    /**
+     * @author Dewin van Zaanen
+     */
     async updateUserAddress(req: Request, res: Response): Promise<void> {
         try {
             const email: string | null = UserController.initializer().checkAuthorization(req.headers);
