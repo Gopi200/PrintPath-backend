@@ -97,7 +97,7 @@ SELECT
             WHERE
                 ProjectComment.User_email = ProjectReply.ProjectComment_User_email
                     AND ProjectComment.sentAt = ProjectReply.ProjectComment_sentAt
-            ORDER BY ProjectReply.sentAt
+            ORDER BY ProjectReply.sentAt DESC
             LIMIT 2) AS ProjectReply) AS replies,
     (SELECT 
             COUNT(sentAt)
@@ -130,7 +130,7 @@ FROM
 WHERE
     ProjectComment.Project_User_email = (SELECT email FROM PrintPath.User WHERE username = ?)
         AND ProjectComment.Project_createdAt = FROM_UNIXTIME(?)
-ORDER BY ProjectComment.sentAt
+ORDER BY ProjectComment.sentAt DESC
 LIMIT ? OFFSET ?;
 `,
         [username, createdAt, limit, offset]

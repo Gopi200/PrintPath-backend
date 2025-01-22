@@ -80,7 +80,7 @@ FROM
 WHERE
     ProjectReply.ProjectComment_User_email = ?
         AND ProjectReply.ProjectComment_sentAt = FROM_UNIXTIME(?)
-ORDER BY ProjectReply.sentAt
+ORDER BY ProjectReply.sentAt DESC
 LIMIT ? OFFSET ?;
 `,
         [User_email, sentAt, limit, offset]

@@ -21,15 +21,6 @@ import { TagSQLCrud } from "./data/interface/tag_data_interface";
 import { TagDataModel } from "./data/model/tag_data_model";
 export const projectRouter = express.Router({ mergeParams: true });
 
-projectRouter.use(function (
-  _req: express.Request,
-  res: express.Response,
-  next
-) {
-  res.setHeader("Access-Control-Allow-Origin", "http://localhost:8080");
-  next();
-});
-
 projectRouter.get("/", (req: express.Request, res: express.Response) => {
   void new ProjectCardController(
     new ProjectCardBusinessService(
