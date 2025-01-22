@@ -4,7 +4,9 @@ import { settingsDescriptionBusiness, updateDescriptionBusiness } from "../../bu
 import { settingsDescriptionData, settingsDescriptionUpdate } from "../../util/json_objects";
 import { SingletonSettingsDescription } from "../../util/settings_factory_singleton";
 
-
+/**
+ * @author Bart Nieman
+ */
 export class SettingsDataModel {
     constructor() { }
     public async readDescription(email: string): Promise<settingsDescriptionBusiness | null> {
@@ -17,7 +19,9 @@ export class SettingsDataModel {
         }
         return returnValue;
     }
-
+/**
+ * @author Bart Nieman
+ */
     public async updateDescription(email: string, updatedDesc: string): Promise<updateDescriptionBusiness | null> {
         let returnValue: updateDescriptionBusiness | null = null;
         console.log(email, updatedDesc)

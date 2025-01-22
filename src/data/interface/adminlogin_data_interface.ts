@@ -2,6 +2,10 @@ import { AdminLoginBusiness } from "../../business/model/adminlogin_business_mod
 import { AdminLoginDataModel } from "../model/adminlogin_data_model";
 import { crudInterface } from "./crudInterface";
 
+
+/**
+ * @author Bart Nieman
+ */
 export class MysqlCrudInterface implements crudInterface {
 
     private AdminLoginDataModel!: AdminLoginDataModel;
