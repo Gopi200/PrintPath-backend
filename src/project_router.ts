@@ -25,6 +25,9 @@ import { ProjectManageDataInterface } from "./data/interface/project_manage_data
 import { ProjectManageDataModel } from "./data/model/project_manage_data_model";
 export const projectRouter = express.Router({ mergeParams: true });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.get("/", (req: express.Request, res: express.Response) => {
   void new ProjectCardController(
     new ProjectCardBusinessService(
@@ -33,18 +36,27 @@ projectRouter.get("/", (req: express.Request, res: express.Response) => {
   ).getProjectCards(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.post("/", (req: express.Request, res: express.Response) => {
   new ProjectController(
     new ProjectBusinessService(new ProjectSQLCrud(new ProjectDataModel()))
   ).createProject(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.put("/", (req: express.Request, res: express.Response) => {
   new ProjectController(
     new ProjectBusinessService(new ProjectSQLCrud(new ProjectDataModel()))
   ).updateProject(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.get(
   "/manage/:createdAt",
   (req: express.Request, res: express.Response) => {
@@ -56,6 +68,9 @@ projectRouter.get(
   }
 );
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.patch(
   "/manage/:createdAt",
   (req: express.Request, res: express.Response) => {
@@ -67,12 +82,18 @@ projectRouter.patch(
   }
 );
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.get("/details", (req: express.Request, res: express.Response) => {
   void new ProjectController(
     new ProjectBusinessService(new ProjectSQLCrud(new ProjectDataModel()))
   ).getProjectDetails(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.get(
   "/comments",
   (req: express.Request, res: express.Response) => {
@@ -84,6 +105,9 @@ projectRouter.get(
   }
 );
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.post("/comment", (req: express.Request, res: express.Response) => {
   void new ProjectCommentController(
     new ProjectCommentBusinessService(
@@ -92,6 +116,9 @@ projectRouter.post("/comment", (req: express.Request, res: express.Response) => 
   ).placeComment(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.patch("/comment", (req: express.Request, res: express.Response) => {
   new ProjectCommentController(
     new ProjectCommentBusinessService(
@@ -100,6 +127,9 @@ projectRouter.patch("/comment", (req: express.Request, res: express.Response) =>
   ).editComment(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.delete("/comment", (req: express.Request, res: express.Response) => {
   new ProjectCommentController(
     new ProjectCommentBusinessService(
@@ -108,6 +138,9 @@ projectRouter.delete("/comment", (req: express.Request, res: express.Response) =
   ).removeComment(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.get("/replies", (req: express.Request, res: express.Response) => {
   void new CommentReplyController(
     new CommentReplyBusinessService(
@@ -116,6 +149,9 @@ projectRouter.get("/replies", (req: express.Request, res: express.Response) => {
   ).getCommentReplies(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.post("/reply", (req: express.Request, res: express.Response) => {
   void new CommentReplyController(
     new CommentReplyBusinessService(
@@ -124,6 +160,9 @@ projectRouter.post("/reply", (req: express.Request, res: express.Response) => {
   ).placeReply(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.patch("/reply", (req: express.Request, res: express.Response) => {
   new CommentReplyController(
     new CommentReplyBusinessService(
@@ -132,6 +171,9 @@ projectRouter.patch("/reply", (req: express.Request, res: express.Response) => {
   ).editReply(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.delete("/reply", (req: express.Request, res: express.Response) => {
   new CommentReplyController(
     new CommentReplyBusinessService(
@@ -140,6 +182,9 @@ projectRouter.delete("/reply", (req: express.Request, res: express.Response) => 
   ).removeReply(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 projectRouter.get("/tags", (req: express.Request, res: express.Response) => {
   void new TagController(
     new TagBusinessService(new TagSQLCrud(new TagDataModel()))
