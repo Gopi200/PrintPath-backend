@@ -66,7 +66,7 @@ export class UserController {
         try {
             const userBusinessModel: UserBusinessModel | null = await this.userService.createUser(req.body as UserData);
             if (userBusinessModel != null) {
-                res.status(201).json({ "authToken": userBusinessModel.getAuthToken() });
+                res.status(201).json({ "authToken": jwt.sign(userBusinessModel.getEmail()!, userBusinessModel.getAuthToken()!) });
             } else {
                 // If an error occurs in SQL query or the userData doesn't meet the requirements in UserService then userBusinessModel will be null.
                 // We can assume that the error is caused by one of the necessary items in UserData not being defined.
