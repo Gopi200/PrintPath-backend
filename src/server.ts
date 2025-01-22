@@ -71,6 +71,9 @@ app.get("/notification-count", (req, res) => {
   ).countNotifications(req, res);
 });
 
+/**
+ * @author Bart Nieman
+ */
 app.post("/admin/login", async (req, res) => {
   let adminLoginController: AdminLoginController = new AdminLoginController();
   adminLoginController.getAdminLoginByUserController(req, res);
@@ -106,6 +109,9 @@ app.post("/images/project", (req: express.Request, res: express.Response) => {
   ).createProjectImage(req, res);
 })
 
+/**
+ * @author Bart Nieman
+ */
 app.get("/user/:username/description", (req, res) => {
   let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
   let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
@@ -114,6 +120,9 @@ app.get("/user/:username/description", (req, res) => {
   settingscontroller.GetDescriptionByUser(req, res);
 });
 
+/**
+ * @author Bart Nieman
+ */
 app.post("/user/description", (req, res) => {
   let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
   let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.

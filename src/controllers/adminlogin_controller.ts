@@ -7,6 +7,9 @@ import { UserBusinessModel } from '../business/model/user_business_model';
 export class AdminLoginController {
     public constructor() { }
 
+    /**
+ * @author Bart Nieman
+ */
     public async getAdminLoginByUserController(req: express.Request, res: express.Response): Promise<void> {
         try {
             if (req.body.username != undefined && req.body.password != undefined) {

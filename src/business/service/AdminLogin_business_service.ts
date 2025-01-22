@@ -8,7 +8,9 @@ export class AdminLoginService {
 
     public constructor(private mysqlCrudInterface: crudInterface) { }
 
-    // Check adminlogin by user
+    /**
+     * @author Bart Nieman
+     */
     public async GetAdminloginByUser(username: string, password: string): Promise<AdminLoginBusiness | null> {
         let result: AdminLoginBusiness | null =
             // send to business model
@@ -17,11 +19,4 @@ export class AdminLoginService {
             });
         return result;
     }
-
-    /**
-     * Function for getting Foo object by id
-     * @param id, string is Id of Foo object
-     * @returns null if no Foo is found else Foo (business model) object.
-     */
-
 }

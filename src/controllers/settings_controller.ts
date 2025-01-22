@@ -9,8 +9,9 @@ export class settingsController {
 
 
     public constructor(private SettingsBusinessService: SettingsBusinessService) { }
-
-    // Check adminlogin by user
+/**
+ * @author Bart Nieman
+ */
     public async GetDescriptionByUser(req: express.Request, res: express.Response) {
         try {
             let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(req.params.username);
@@ -28,6 +29,9 @@ export class settingsController {
         }
     }
 
+    /**
+ * @author Bart Nieman
+ */
     public async updateDescription(req: express.Request, res: express.Response) {
         try {
             const email: string | null = UserController.initializer().checkAuthorization(req.headers);

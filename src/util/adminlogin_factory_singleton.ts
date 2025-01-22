@@ -1,6 +1,8 @@
 import { AdminLoginBusiness } from "../business/model/adminlogin_business_model";
 import { AdminLoginData } from "./json_objects";
-
+/**
+ * @author Bart Nieman
+ */
 export class SingletonAdminLogin {
 
     private static obj: SingletonAdminLogin | null = null;

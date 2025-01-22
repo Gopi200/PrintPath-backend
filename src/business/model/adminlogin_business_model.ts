@@ -1,3 +1,6 @@
+/**
+     * @author Bart Nieman
+     */
 export class AdminLoginBusiness {
     constructor(
         public username: string,

@@ -1,6 +1,9 @@
 import { settingsDescriptionBusiness, } from "../business/model/settings_business_model";
 import { settingsDescriptionData } from "./json_objects";
 
+/**
+ * @author Bart Nieman
+ */
 export class SingletonSettingsDescription {
 
     private static obj: SingletonSettingsDescription | null = null;

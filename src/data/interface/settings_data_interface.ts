@@ -1,7 +1,9 @@
 import { settingsDescriptionBusiness } from "../../business/model/settings_business_model";
 import { SettingsDataModel } from "../model/settings_data_model";
 import { settingsInterface } from "./crud_interface";
-
+/**
+ * @author Bart Nieman
+ */
 export class SettingsCrud implements settingsInterface {
 
     private SettingsDataModel!: SettingsDataModel
