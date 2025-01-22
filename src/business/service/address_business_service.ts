@@ -26,7 +26,13 @@ export class AddressService {
             addressData.country != undefined &&
             addressData.street != undefined &&
             addressData.houseNumber != undefined &&
-            addressData.postalCode != undefined
+            addressData.postalCode != undefined &&
+            addressData.firstName != undefined &&
+            addressData.lastName.length > 0 &&
+            addressData.country.length > 0 &&
+            addressData.street.length > 0 &&
+            addressData.houseNumber.length > 0 &&
+            addressData.postalCode.length > 0
         ) {
             const success: boolean = await this.addressCrud.update(email, addressData);
             if (success) {
