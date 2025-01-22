@@ -13,17 +13,15 @@ export class ShoppingCartDataInterface implements ShoppingCartCrudInterface {
         this.shoppingCartDataModel = shoppingCartDataModel;
     }
 
-    create(): string {
-        throw new Error("Method not implemented.");
+    public async create(User_email: string, username:string, ProjectTier_createdAt: number, ProjectTier_Project_createdAt: number):Promise<ShoppingCartBusinessModel | null> {
+        return this.shoppingCartDataModel.appendProduct(User_email, username, ProjectTier_createdAt, ProjectTier_Project_createdAt);
     }
-
     public async read(User_email: string):Promise<ShoppingCartBusinessModel[]> {
         return this.shoppingCartDataModel.getProducts(User_email);
     }
     public async delete(User_email: string, ProjectTier_createdAt: string, ProjectTier_Project_createdAt: string):Promise<void> {
         return this.shoppingCartDataModel.deleteProduct(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt);
     }
-
     public async update(User_email: string, ProjectTier_createdAt: number, ProjectTier_Project_createdAt: number, Amount: number):Promise<ShoppingCartBusinessModel> {
         return this.shoppingCartDataModel.updateProduct(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt, Amount);
     }

@@ -27,4 +27,8 @@ export class ShoppingCartBusinessService {
     updateShoppingCartAmount(User_email:string, ProjectTier_createdAt:number, ProjectTier_Project_createdAt:number, Amount:number) : Promise<ShoppingCartBusinessModel> {
         return this.shoppingCartDataInterface.update(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt, Amount);
     }
+
+    appendProductToCart(User_email:string, username:string, ProjectTier_createdAt:number, ProjectTier_Project_createdAt:number) : Promise<ShoppingCartBusinessModel | null> {
+        return this.shoppingCartDataInterface.create(User_email, username, ProjectTier_createdAt, ProjectTier_Project_createdAt);
+    }
 }

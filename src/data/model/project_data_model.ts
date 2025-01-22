@@ -89,6 +89,8 @@ SELECT
                                 ProjectTier.description,
                                 'imagePath',
                                 ProjectTier.imagePath,
+                                'createdAt',
+                                UNIX_TIMESTAMP(ProjectTier.createdAt),
                                 'rewards',
                                 (SELECT 
                                         JSON_ARRAYAGG(TierReward.name)
@@ -103,10 +105,10 @@ SELECT
         WHERE
             Project.User_email = ProjectTier.Project_User_email
                 AND Project.createdAt = ProjectTier.Project_createdAt) AS tiers,
-	(SELECT COUNT(sentAt)
+(SELECT COUNT(sentAt)
     FROM ProjectComment
     WHERE
-		Project.User_email = ProjectComment.Project_User_email
+Project.User_email = ProjectComment.Project_User_email
                 AND Project.createdAt = ProjectComment.Project_createdAt) AS commentAmount
 FROM
     Project

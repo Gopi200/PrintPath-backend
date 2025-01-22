@@ -83,4 +83,38 @@ export class ShoppingCartController {
             res.sendStatus(401);
         }
     }
+    /**
+     * Adds a prodcut to the shoppingcart.
+     * @author Denny Ye
+     * @param req The express request object.
+     * @param res The express response object.
+     */
+    async addToShoppingCart(req: Request, res: Response) {
+        try {
+            const email = UserController.initializer().checkAuthorization(req.headers);
+            const ProjectTier_createdAt = req.body.unixTImestamp_projectTier;
+            const ProjectTier_Project_createdAt = req.body.unixTImestamp_projectTierProject;
+            const username = req.body.username;
+    
+            if (email != undefined) {
+                if (username != undefined && ProjectTier_createdAt != undefined && ProjectTier_Project_createdAt != undefined) {
+                    const result = await this.shoppingCartService.appendProductToCart(email!, username, ProjectTier_createdAt, ProjectTier_Project_createdAt);
+    
+                    if (result == null) {
+                        res.status(200).json({ message: 'Product already exists in your cart' });
+                    } else {
+                        res.status(201).json(result);
+                    }
+                } else if (ProjectTier_createdAt == null || ProjectTier_Project_createdAt == null) {
+                    res.status(400).json({ message: `Missing one of the parameters: username: ${username}, project_tier_created_at = ${ProjectTier_createdAt}, ProjectTier_Project_createdAt = ${ProjectTier_Project_createdAt}` });
+                } else {
+                    res.sendStatus(401);
+                }
+            } else {
+                res.sendStatus(401);
+            }
+        } catch (error) {
+            throw error
+        }
+    }
 }
