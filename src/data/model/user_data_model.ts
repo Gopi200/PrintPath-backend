@@ -73,7 +73,7 @@ INSERT INTO Password (User_email, password) VALUES (?, ?);
         try {
             const [results, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>(
                 `
-SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE User.username = ?;
+SELECT User.*, Password.password FROM User INNER JOIN Password ON User.email = Password.User_email WHERE BINARY User.username = ?;
 `,
                 [userData.username]
             );
