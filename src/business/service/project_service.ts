@@ -51,9 +51,6 @@ export class ProjectBusinessService {
     frontImagePath: string,
     tags: string[]
   ): Promise<number> {
-    const projectTagBusinessService = new ProjectTagBusinessService(
-      new ProjectTagDataInterface(new ProjectTagDataModel())
-    );
     const createdAt = await this.projectSQLCrud.create(
       User_email,
       name,
@@ -62,7 +59,9 @@ export class ProjectBusinessService {
       deadline,
       frontImagePath
     );
-    console.log(createdAt);
+    const projectTagBusinessService = new ProjectTagBusinessService(
+      new ProjectTagDataInterface(new ProjectTagDataModel())
+    );
     projectTagBusinessService.updateProjectTags(
       User_email,
       createdAt,
