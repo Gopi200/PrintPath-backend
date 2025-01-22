@@ -14,7 +14,7 @@ export class CommentReplyController {
    */
   constructor(
     private commentReplyBusinessService: CommentReplyBusinessService
-  ) { }
+  ) {}
 
   /**
    * Takes a request for comment replies and sends the result back
@@ -58,22 +58,24 @@ export class CommentReplyController {
    */
   async placeReply(req: Request, res: Response): Promise<void> {
     const requestBody = req.body as {
-      authToken: string;
       content: string;
       Comment_User_email: string;
       Comment_sentAt: string;
     };
 
-    const User_email = UserController.initializer().checkAuthorization(req.headers);
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
+    );
     if (User_email != null) {
-      const commentReplyData = await this.commentReplyBusinessService.placeReply(
-        User_email,
-        requestBody.content,
-        requestBody.Comment_User_email,
-        +requestBody.Comment_sentAt
-      );
+      const commentReplyData =
+        await this.commentReplyBusinessService.placeReply(
+          User_email,
+          requestBody.content,
+          requestBody.Comment_User_email,
+          +requestBody.Comment_sentAt
+        );
       if (commentReplyData != null) {
-        res.status(201).json(commentReplyData)
+        res.status(201).json(commentReplyData);
       } else {
         res.sendStatus(400);
       }
@@ -89,15 +91,19 @@ export class CommentReplyController {
    * @param res The express response object
    */
   async editReply(req: Request, res: Response): Promise<void> {
-    const authToken: string = req.body.authToken;
-    //TODONTS Check who the authToken belongs to
-    const User_email: string = authToken;
-    this.commentReplyBusinessService.editReply(
-      User_email,
-      req.body.sentAt,
-      req.body.content
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
     );
-    res.sendStatus(200)
+    if (User_email) {
+      this.commentReplyBusinessService.editReply(
+        User_email,
+        req.body.sentAt,
+        req.body.content
+      );
+    } else {
+      res.sendStatus(401);
+    }
+    res.sendStatus(200);
   }
 
   /**
@@ -107,10 +113,14 @@ export class CommentReplyController {
    * @param res The express response object
    */
   async removeReply(req: Request, res: Response): Promise<void> {
-    const authToken: string = req.body.authToken;
-    //TODONTS Check who the authToken belongs to
-    const User_email: string = authToken;
-    this.commentReplyBusinessService.removeReply(User_email, req.body.sentAt);
-    res.sendStatus(200)
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
+    );
+    if (User_email) {
+      this.commentReplyBusinessService.removeReply(User_email, req.body.sentAt);
+    } else {
+      res.sendStatus(401);
+    }
+    res.sendStatus(200);
   }
 }

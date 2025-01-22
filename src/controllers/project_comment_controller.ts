@@ -14,7 +14,7 @@ export class ProjectCommentController {
    */
   constructor(
     private projectCommentBusinessService: ProjectCommentBusinessService
-  ) { }
+  ) {}
 
   /**
    * Takes a request for project comments and sends the result back
@@ -58,21 +58,22 @@ export class ProjectCommentController {
    */
   async placeComment(req: Request, res: Response): Promise<void> {
     const requestBody = req.body as {
-      authToken: string;
       content: string;
       Project_username: string;
       Project_createdAt: string;
     };
-    // TODO: Use below logic in all things that edit the content of a comment/reply.
 
-    const User_email = UserController.initializer().checkAuthorization(req.headers);
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
+    );
     if (User_email != null) {
-      const projectCommentData = await this.projectCommentBusinessService.placeComment(
-        User_email,
-        requestBody.content,
-        requestBody.Project_username,
-        +requestBody.Project_createdAt
-      );
+      const projectCommentData =
+        await this.projectCommentBusinessService.placeComment(
+          User_email,
+          requestBody.content,
+          requestBody.Project_username,
+          +requestBody.Project_createdAt
+        );
       if (projectCommentData != undefined) {
         res.status(201).json(projectCommentData);
       } else {
@@ -90,15 +91,19 @@ export class ProjectCommentController {
    * @param res The express response object
    */
   async editComment(req: Request, res: Response): Promise<void> {
-    const authToken: string = req.body.authToken;
-    //TODONTS Check who the authToken belongs to
-    const User_email: string = authToken;
-    this.projectCommentBusinessService.editComment(
-      User_email,
-      req.body.sentAt,
-      req.body.content
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
     );
-    res.sendStatus(200)
+    if (User_email) {
+      this.projectCommentBusinessService.editComment(
+        User_email,
+        req.body.sentAt,
+        req.body.content
+      );
+    } else {
+      res.sendStatus(401);
+    }
+    res.sendStatus(200);
   }
 
   /**
@@ -108,13 +113,17 @@ export class ProjectCommentController {
    * @param res The express response object
    */
   async removeComment(req: Request, res: Response): Promise<void> {
-    const authToken: string = req.body.authToken;
-    //TODONTS Check who the authToken belongs to
-    const User_email: string = authToken;
-    this.projectCommentBusinessService.removeComment(
-      User_email,
-      req.body.sentAt
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
     );
-    res.sendStatus(200)
+    if (User_email) {
+      this.projectCommentBusinessService.removeComment(
+        User_email,
+        req.body.sentAt
+      );
+    } else {
+      res.sendStatus(401);
+    }
+    res.sendStatus(200);
   }
 }
