@@ -13,6 +13,12 @@ export class ImageDataInterface implements ImageCrudInterface {
   read(imageTime: string): Buffer {
     return this.imageDataModel.getImage(imageTime);
   }
+  createProject(image: Buffer): string {
+    return this.imageDataModel.createProjectImage(image);
+  }
+  readProject(imageTime: string): Buffer {
+    return this.imageDataModel.getProjectImage(imageTime);
+  }
   update(): void {
     throw new Error("Method not implemented.");
   }
