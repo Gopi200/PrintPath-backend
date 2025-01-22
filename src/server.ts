@@ -16,6 +16,10 @@ import { CarouselBusinessService } from './business/service/carousel_business_se
 import { CarouselDataInterface } from './data/interface/carousel_data_interface';
 import { CarouselDataModel } from './data/model/carousel_data_model';
 import { projectRouter } from "./project_router";
+import { ImageController } from "./controllers/image_controller";
+import { ImageBusinessService } from "./business/service/image_service";
+import { ImageDataInterface } from "./data/interface/image_data_interface";
+import { ImageDataModel } from "./data/model/image_data_model";
 import { SettingsCrud } from './data/interface/settings_data_interface';
 import { SettingsBusinessService } from './business/service/settings_business_service';
 import { settingsController } from './controllers/settings_controller';
@@ -27,7 +31,6 @@ import { NotificationController } from './controllers/notification_controller';
 import { NotificationBusinessService } from './business/service/notification_business_service';
 import { NotificationDataModel } from './data/model/notification_data_model';
 import { AdminLoginController } from './controllers/adminlogin_controller';
-import { ImageController } from './controllers/image_controller';
 import { ServiceFaq } from './business/service/serviceFaq';
 import { NotificationSQLCrud } from './data/interface/notification_sql_crud';
 import { FaqCrud } from './data/interface/mysqlcrudinterface';
@@ -75,17 +78,17 @@ app.post("/admin/login", async (req, res) => {
   adminLoginController.getAdminLoginByUserController(req, res);
 });
 
-app.post("/images", (req, res) => {
-  let imageController = new ImageController(); // maak een nieuwe instantie van de imagecontroller.
-  imageController.postImage(req, res);
-
+app.get("/images/:imageID", (req: express.Request, res: express.Response) => {
+  new ImageController(
+    new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
+  ).getImage(req, res);
 });
 
-app.get("/images/:imageID", (req, res) => {
-  let imageController = new ImageController(); // maak een nieuwe instantie van de imagecontroller.
-  imageController.getImage(req, res);
-
-});
+app.post("/images", (req: express.Request, res: express.Response) => {
+  new ImageController(
+    new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
+  ).createImage(req, res);
+})
 
 app.get("/settings/:userID/description", (req, res) => {
   let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.

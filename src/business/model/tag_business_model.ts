@@ -16,5 +16,5 @@ export class TagModel {
    * @author Robin Walthuis
    * @param name The name of the tag
    */
-  constructor(private name: string) {}
+  constructor(public name: string) {}
 }
