@@ -1,4 +1,7 @@
 import { writeFileSync, readFileSync } from "fs";
+import { FieldPacket, RowDataPacket } from "mysql2";
+import { pool } from "../../util/database";
+import { ProfilePicture } from "../../util/json_objects";
 
 /**
  * The image data model class
@@ -11,19 +14,35 @@ export class ImageDataModel {
    * @returns The filename
    * @author Robin Walthuis
    */
-  public createImage(image: Buffer): string {
-    let fileName = Math.floor(Date.now() / 1000).toString();
-    writeFileSync(`images/${fileName}`, image);
+  public async createImage(image: Buffer, email: string): Promise<string> {
+    const fileName = Math.floor(Date.now() / 1000).toString();
+    writeFileSync(`images/${fileName}.png`, image);
+
+    const [result, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>(`
+UPDATE User SET profilePicturePath = ? WHERE email = ?;
+`,
+      [fileName, email]
+    );
+
     return fileName;
   }
 
   /**
    * Gets an image file by name
-   * @param imageTime The file name
+   * @param username The user the file links to
    * @returns The image as a buffer
    * @author Robin Walthuis
    */
-  public getImage(imageTime: string): Buffer {
-    return readFileSync(`images/${imageTime}`);
+  public async getImage(username: string): Promise<Buffer> {
+    // TODO: This should be gotten from the UserBusinessModel cache if possible, otherwise make a request.
+    const [result, _field]: [RowDataPacket[], FieldPacket[]] = await pool.promise().execute<RowDataPacket[]>(`
+SELECT profilePicturePath FROM User WHERE username = ?;
+      `,
+      [username]
+    );
+
+    const profilePicture: ProfilePicture = result[0] as ProfilePicture;
+
+    return readFileSync(`images/${profilePicture.profilePicturePath}.png`);
   }
 }

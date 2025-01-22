@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ImageBusinessService } from "../business/service/image_service";
+import { UserController } from "./user_controller";
 
 /**
  * The image controller class
@@ -11,7 +12,7 @@ export class ImageController {
    * @author Robin Walthuis
    * @param imageBusinessService An image business service object
    */
-  public constructor(private imageBusinessService: ImageBusinessService) {}
+  public constructor(private imageBusinessService: ImageBusinessService) { }
 
   /**
    * Takes a request for creating an image and sends the path to it back
@@ -28,8 +29,13 @@ export class ImageController {
 
     req.on("end", () => {
       let buffer = Buffer.concat(data);
-      const fileName = this.imageBusinessService.createImage(buffer)
-      res.status(200).json(`http://localhost:4001/images/${fileName}`);
+      const email: string | null = UserController.initializer().checkAuthorization(req.headers);
+      if (email != null) {
+        const fileName = this.imageBusinessService.createImage(buffer, email);
+        res.status(200).json({ "filePath": `http://localhost:4001/images/${fileName}` });
+      } else {
+        res.sendStatus(401);
+      }
     });
   }
 
@@ -39,9 +45,9 @@ export class ImageController {
    * @param req The express request object
    * @param res The express response object
    */
-  getImage(req: Request, res: Response) {
+  async getImage(req: Request, res: Response) {
     try {
-      const image:Buffer = this.imageBusinessService.getImage(req.params.imageID)
+      const image: Buffer = await this.imageBusinessService.getImage(req.params.username)
       res.status(200).send(image);
     } catch (error) {
       res.sendStatus(404)

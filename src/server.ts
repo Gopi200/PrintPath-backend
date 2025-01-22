@@ -73,7 +73,7 @@ app.post("/admin/login", async (req, res) => {
   adminLoginController.getAdminLoginByUserController(req, res);
 });
 
-app.get("/images/:imageID", (req: express.Request, res: express.Response) => {
+app.get("/images/:username", (req: express.Request, res: express.Response) => {
   new ImageController(
     new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
   ).getImage(req, res);

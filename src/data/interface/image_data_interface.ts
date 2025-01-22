@@ -5,13 +5,13 @@ import { ImageCrudInterface } from "./image_crud_interface";
  * @author Robin Walthuis
  */
 export class ImageDataInterface implements ImageCrudInterface {
-  public constructor(private imageDataModel: ImageDataModel) {}
+  public constructor(private imageDataModel: ImageDataModel) { }
 
-  create(image: Buffer): string {
-    return this.imageDataModel.createImage(image);
+  async create(image: Buffer, email: string): Promise<string> {
+    return await this.imageDataModel.createImage(image, email);
   }
-  read(imageTime: string): Buffer {
-    return this.imageDataModel.getImage(imageTime);
+  async read(username: string): Promise<Buffer> {
+    return await this.imageDataModel.getImage(username);
   }
   update(): void {
     throw new Error("Method not implemented.");
