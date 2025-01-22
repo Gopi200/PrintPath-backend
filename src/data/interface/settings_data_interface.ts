@@ -26,4 +26,14 @@ export class SettingsCrud implements settingsInterface {
         });
         return returnValue;
     }
+
+    public async updateProfilePicture(email: string, path: string): Promise<boolean> {
+        let returnValue: boolean = false;
+        returnValue = await this.SettingsDataModel.updateProfilePic(email, path).then((result: boolean) => {
+            return result;
+        });
+        return returnValue;
+    }
+
+
 }

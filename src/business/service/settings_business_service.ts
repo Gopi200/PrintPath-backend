@@ -18,4 +18,12 @@ export class SettingsBusinessService {
         });
         return result
     }
+
+    public async UpdateProfilePictureByUser(path: string, email: string) {
+        let result: boolean = await this.mysqlCrudInterface.updateProfilePicture(path, email).then((settingsDescription: boolean) => {
+            return settingsDescription;
+        });
+        return result
+    }
+
 }

@@ -10,7 +10,7 @@ export class ImageBusinessService {
    * @author Robin Walthuis
    * @param imageDataInterface A image data interface object
    */
-  public constructor(private imageDataInterface: ImageDataInterface) {}
+  public constructor(private imageDataInterface: ImageDataInterface) { }
 
   public async createImage(image: Buffer, email: string): Promise<string> {
     return await this.imageDataInterface.create(image, email);
@@ -26,27 +26,17 @@ export class ImageBusinessService {
    * @returns the name of the created file
    * @author Robin Walthuis
    */
-<<<<<<< Updated upstream
-  public createImage(image: Buffer): string {
-    return this.imageDataInterface.create(image);
-=======
   public createProjectImage(image: Buffer): string {
     return this.imageDataInterface.createProject(image);
->>>>>>> Stashed changes
   }
 
   /**
    * Gets an image by filename
-   * @param imageTime The name of the image file
+   * @param username Which user the image links to
    * @returns The buffer of the requested image
    * @author Robin Walthuis
    */
-<<<<<<< Updated upstream
-  public getImage(imageTime: string): Buffer {
-    return this.imageDataInterface.read(imageTime);
-=======
   public getProjectImage(imageTime: string): Buffer {
     return this.imageDataInterface.readProject(imageTime);
->>>>>>> Stashed changes
   }
 }

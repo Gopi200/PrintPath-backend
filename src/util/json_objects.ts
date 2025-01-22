@@ -80,3 +80,7 @@ export interface AddressData {
     houseNumber: string;
     postalCode: string
 }
+
+export interface ProfilePicture {
+    profilePicturePath: string;
+}
