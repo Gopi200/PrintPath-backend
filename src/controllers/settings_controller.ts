@@ -51,5 +51,26 @@ export class settingsController {
         }
     }
 
+    public async updateProfilePicture(path: string, email: string, req: express.Request, res: express.Response){
+        try {
+            if (path) {
+                let settingsProfilePicture: boolean = await this.SettingsBusinessService.UpdateProfilePictureByUser(path, email);
+                if (settingsProfilePicture) {
+                    res.status(200).json({
+                        "path": path
+                    });
+                } else {
+                    res.status(404).send();
+                }
+            } else {
+                res.status(400).send();
+            }
+
+
+        } catch {
+            res.status(500).send();
+        }
+    }
+
 
 }

@@ -73,7 +73,7 @@ app.post("/admin/login", async (req, res) => {
   adminLoginController.getAdminLoginByUserController(req, res);
 });
 
-app.get("/images/:imageID", (req: express.Request, res: express.Response) => {
+app.get("/images/:username", (req: express.Request, res: express.Response) => {
   new ImageController(
     new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
   ).getImage(req, res);
@@ -102,18 +102,11 @@ app.post("/user/description", (req, res) => {
   });
 });
 
-app.get("/user/address", (req, res) => {
-  const addressCrud: AddressCrudInterface = new AddressCrud();
-  const addressService: AddressService = new AddressService(addressCrud);
-  const addressController: AddressController = new AddressController(addressService);
-  addressController.getUserAddress(req, res);
-});
-
-app.patch("/user/address", (req, res) => {
-  const addressCrud: AddressCrudInterface = new AddressCrud();
-  const addressService: AddressService = new AddressService(addressCrud);
-  const addressController: AddressController = new AddressController(addressService);
-  addressController.updateUserAddress(req, res);
+app.post("/lkprofilepicture", (req, res) => {
+  let mysql: settingsInterface = new SettingsCrud();
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings);
+  settingscontroller.updateProfilePicture(req.body.path, req.body.email, req, res)
 });
 
 app.get("/user/address", (req, res) => {

@@ -15,6 +15,7 @@ import { AddressBusinessModel } from "../../business/model/address_business_mode
 export interface settingsInterface {
     readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
     updateDescription(email: string, updatedDesc: string): Promise<boolean>;
+    updateProfilePicture(path: string, email: string): Promise<boolean>
 }
 
 /**
