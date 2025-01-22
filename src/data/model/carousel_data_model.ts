@@ -13,7 +13,7 @@ export class CarouselDataModel {
      * @returns Either an array of comment reply business models or null.
      */
     async getProjects(amount:Number) : Promise<CarouselBusinessModel[]>{
-        const [rows] = await pool.promise().execute<RowDataPacket[]>(`SELECT UNIX_TIMESTAMP(Project.createdAt) AS createdAt, Project.description, Project.name, Project.frontImagePath, User.username FROM PrintPath.Project INNER JOIN PrintPath.User ON Project.User_email = User.email ORDER BY Project.backers DESC LIMIT ?;` , [amount.toString()]);
+        const [rows] = await pool.promise().execute<RowDataPacket[]>(`SELECT UNIX_TIMESTAMP(Project.createdAt) AS createdAt, Project.description, Project.name, Project.frontImagePath, User.username FROM PrintPath.Project INNER JOIN PrintPath.User ON Project.User_email = User.email WHERE Project.public = 1 ORDER BY Project.backers DESC LIMIT ?;` , [amount.toString()]);
         const carouselBusinessModels:CarouselBusinessModel[] = [];
         rows.forEach((row) => {
             const project:Projects = row as Projects;
