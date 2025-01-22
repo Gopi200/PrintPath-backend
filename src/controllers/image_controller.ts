@@ -32,7 +32,7 @@ export class ImageController {
       const email: string | null = UserController.initializer().checkAuthorization(req.headers);
       if (email != null) {
         const fileName = this.imageBusinessService.createImage(buffer, email);
-        res.status(200).json({ "filePath": `http://localhost:4001/images/${fileName}` });
+        res.sendStatus(201);
       } else {
         res.sendStatus(401);
       }
