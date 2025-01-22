@@ -10,9 +10,9 @@ export class settingsController {
     public constructor(private SettingsBusinessService: SettingsBusinessService) { }
 
     // Check adminlogin by user
-    public async GetDescriptionByUser(email: string, req: express.Request, res: express.Response) {
+    public async GetDescriptionByUser(req: express.Request, res: express.Response) {
         try {
-            let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(email);
+            let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(req.params.username);
 
             if (settingsDescription != null) {
                 // send response to client

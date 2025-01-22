@@ -87,13 +87,12 @@ app.get("/images/:imageID", (req, res) => {
 
 });
 
-app.get("/settings/:userID/description", (req, res) => {
+app.get("/user/:username/description", (req, res) => {
   let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
   let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
   let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
 
-  let email = req.params.userID; // haal de email uit de request parameters.
-  settingscontroller.GetDescriptionByUser(email, req, res).then((result) => { });
+  settingscontroller.GetDescriptionByUser(req, res);
 });
 
 app.post("/settings/:userID/description", (req, res) => {
@@ -200,21 +199,6 @@ app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselController: CarouselController = new CarouselController(carouselBusinessService);
   carouselController.getProjects(req, res);
 });
-
-app.get("/settings/:userID/description", (req, res) => {
-  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
-  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
-  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
-});
-
-app.get("/settings/:userID/description", (req, res) => {
-  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
-  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
-  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
-
-  let email = req.params.userID; // haal de email uit de request parameters.
-  settingscontroller.GetDescriptionByUser(email, req, res);
-})
 
 app.get("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
