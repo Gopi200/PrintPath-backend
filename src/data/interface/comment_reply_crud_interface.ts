@@ -9,13 +9,13 @@ export interface CommentRepliesCrudInterface {
     content: string,
     Comment_User_email: string,
     Comment_createdAt: number
-  ): void;
+  ): Promise<CommentRepliesModel>;
   read(
     User_email: string,
     sentAt: number,
     limit: string,
     offset: string
   ): Promise<CommentRepliesModel[] | null>;
-  update(): void;
-  delete(): void;
+  update(User_email: string, sentAt: string, content: string): void;
+  delete(User_email: string, sentAt: string): void;
 }

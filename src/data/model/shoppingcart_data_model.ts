@@ -2,7 +2,6 @@ import { RowDataPacket } from "mysql2";
 import { pool } from "../../util/database";
 import { ShoppingCartBusinessModel, ShoppingCart } from "../../business/model/shopping_cart_business_model";
 
-
 /**
  * The project data model class
  * @author Denny Ye
@@ -10,6 +9,7 @@ import { ShoppingCartBusinessModel, ShoppingCart } from "../../business/model/sh
 export class ShoppingCartDataModel {
     /**
      * Gets product details from the database.
+     * @author Denny Ye
      * @param User_email The user's emails to which the shopping cart belongs.
      * @returns shoppingcart business model or an empty array.
      */
@@ -39,6 +39,7 @@ WHERE
 
     /**
      * deletes the product from the database.
+     * @author Denny Ye
      * @param User_email The user's emails to which the shopping cart belongs.
      * @param ProjectTier_createdAt The timestamp at which the project tier was created.
      * @param ProjectTier_Project_createdAt The timestamp at which the project tier's project was created.
@@ -48,7 +49,7 @@ WHERE
             // Voer de DELETE query uit
             const [result]: any[] = await pool.promise().execute(
                 `DELETE FROM PrintPath.ShoppingCartEntry 
-                WHERE User_email = ? AND ProjectTier_createdAt = FROM_UNIXTIME(?) AND ProjectTier_Project_createdAt = FROM_UNIXTIME(?)`,
+                WHERE User_email = ? AND DATE(ProjectTier_createdAt) = DATE(FROM_UNIXTIME(?)) AND DATE(ProjectTier_Project_createdAt) = DATE(FROM_UNIXTIME(?))`,
                 [User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt]
             );
 
@@ -64,6 +65,7 @@ WHERE
     }
     /**
      * updates the amount of the product
+     * @author Denny Ye
      * @param User_email The user's emails to which the shopping cart belongs.
      * @param ProjectTier_createdAt The timestamp at which the project tier was created.
      * @param ProjectTier_Project_createdAt The timestamp at which the project tier's project was created.
@@ -72,7 +74,7 @@ WHERE
      */
     async updateProduct(User_email: string, ProjectTier_createdAt: number, ProjectTier_Project_createdAt: number, Amount: number): Promise<ShoppingCartBusinessModel> {
         const [result]: any[] = await pool.promise().execute(
-            `UPDATE PrintPath.ShoppingCartEntry SET amount = ? WHERE (User_email = ?) and (ProjectTier_Project_createdAt = FROM_UNIXTIME(?)) and (ProjectTier_createdAt = FROM_UNIXTIME(?))`, [Amount, User_email, ProjectTier_Project_createdAt, ProjectTier_createdAt]
+            `UPDATE PrintPath.ShoppingCartEntry SET amount = ? WHERE User_email = ? AND DATE(ProjectTier_Project_createdAt) = DATE(FROM_UNIXTIME(?)) AND DATE(ProjectTier_createdAt) = DATE(FROM_UNIXTIME(?));`, [Amount, User_email, ProjectTier_Project_createdAt, ProjectTier_createdAt]
         );
 
         if (result && result.affectedRows > 0) {
@@ -83,4 +85,53 @@ WHERE
         }
         return result;
     }
+    /**
+     * Adds a product to the user's shopping cart
+     * @param User_email The user's emails to which the shopping cart belongs.
+     * @param username The username of the project creator
+     * @param ProjectTier_createdAt The timestamp at which the project tier was created.
+     * @param ProjectTier_Project_createdAt The timestamp at which the project tier's project was created.
+     * @returns 
+     */
+    async appendProduct(User_email: string, username:string, ProjectTier_createdAt: number, ProjectTier_Project_createdAt: number): Promise<ShoppingCartBusinessModel | null> {
+        try {
+            const productInCart = await this.checkIfProductInCart(User_email, ProjectTier_createdAt, ProjectTier_Project_createdAt);
+            if (!productInCart) {
+                const [result]: any[] = await pool.promise().execute(
+                    `INSERT INTO PrintPath.ShoppingCartEntry (User_email, ProjectTier_Project_User_email, ProjectTier_Project_createdAt, ProjectTier_createdAt) VALUES (?, (SELECT email FROM User WHERE username = ?), FROM_UNIXTIME(?), FROM_UNIXTIME(?));`, [User_email, username, ProjectTier_Project_createdAt, ProjectTier_createdAt]
+                );
+                if (result && result.affectedRows > 0) {
+                    console.log(`Product added: ${result.affectedRows} row affected.`);
+                } else {
+                    const errorMessage = `Failed to add the product. No matching product found for the given identifiers (User_email: ${User_email}, ProjectTier_Project_createdAt: ${ProjectTier_Project_createdAt}, ProjectTier_createdAt: ${ProjectTier_createdAt})`;
+                    console.error(errorMessage);
+                }
+                return result;
+            } else {
+                return null
+            }
+        } catch (error) {
+            throw error
+        }
+    }
+
+    /**
+     * Checks if the product already exists in the cart
+     * @author Denny Ye
+     * @param User_email The user's emails to which the shopping cart belongs.
+     * @param ProjectTier_createdAt The timestamp at which the project tier was created.
+     * @param ProjectTier_Project_createdAt The timestamp at which the project tier's project was created.
+     * @returns 
+     */
+    async checkIfProductInCart(userEmail: string, projectTierCreatedAt: number, projectTierProjectCreatedAt: number): Promise<boolean> {
+        const [rows] = await pool.promise().execute(
+          `SELECT * FROM PrintPath.ShoppingCartEntry WHERE User_email = ? AND ProjectTier_Project_createdAt = FROM_UNIXTIME(?) AND ProjectTier_createdAt = FROM_UNIXTIME(?)`,
+          [userEmail, projectTierProjectCreatedAt, projectTierCreatedAt]
+        );
+        if (Array.isArray(rows)) {
+          return rows.length > 0; //means if there's an actual result found with the given parameters
+        } else {
+            return false;
+        }
+      }
 }

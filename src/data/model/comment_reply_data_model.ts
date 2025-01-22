@@ -12,11 +12,9 @@ import { OkPacket, RowDataPacket } from "mysql2";
  * @returns An array of comment reply business models
  */
 export function createCommentRepliesModels(
-  rows: ReplyData[]
-): CommentRepliesModel[] {
-  return rows.map(
-    (row) =>
-      new CommentRepliesModel(
+  row: ReplyData
+): CommentRepliesModel {
+  return new CommentRepliesModel(
         row.content,
         +row.sentAt,
         row.username,
@@ -24,7 +22,6 @@ export function createCommentRepliesModels(
         row.isBacker == 1,
         row.User_email
       )
-  );
 }
 
 /**
@@ -83,12 +80,12 @@ FROM
 WHERE
     ProjectReply.ProjectComment_User_email = ?
         AND ProjectReply.ProjectComment_sentAt = FROM_UNIXTIME(?)
-ORDER BY ProjectReply.sentAt
+ORDER BY ProjectReply.sentAt DESC
 LIMIT ? OFFSET ?;
 `,
         [User_email, sentAt, limit, offset]
       );
-      return createCommentRepliesModels(rows as ReplyData[]);
+      return rows.map((row) => createCommentRepliesModels(row as ReplyData));
     } catch (err) {
       console.log(err);
     }
@@ -104,17 +101,80 @@ LIMIT ? OFFSET ?;
    * @param Comment_User_email The email of the user who sent the parent comment
    * @param Comment_sentAt The timestamp at which the parent comment was sent
    */
-  public placeReply(
+  public async placeReply(
     User_email: string,
     content: string,
     Comment_User_email: string,
     Comment_sentAt: number
-  ): void {
+  ): Promise<CommentRepliesModel> {
+    const sentAt = Math.floor(Date.now()/1000)
+    const [rows] = await pool
+      .promise()
+      .query<RowDataPacket[0]>(
+        `INSERT INTO PrintPath.ProjectReply (User_email, content, sentAt, ProjectComment_User_email, ProjectComment_sentAt) VALUES (?, ?, FROM_UNIXTIME('${sentAt}'), ?, FROM_UNIXTIME(?));
+        SELECT 
+    User.username,
+    User.profilePicturePath,
+    (SELECT 
+            CASE
+                    WHEN Project.name IS NULL THEN FALSE
+                    ELSE TRUE
+                END
+        FROM
+            PrintPath.Order
+                INNER JOIN
+            Order_has_ProjectTier ON PrintPath.Order.User_email = Order_has_ProjectTier.Order_User_email
+                AND PrintPath.Order.orderedAt = Order_has_ProjectTier.Order_orderedAt
+                INNER JOIN
+            Project ON Order_has_ProjectTier.ProjectTier_Project_User_email = Project.User_email
+                AND Order_has_ProjectTier.ProjectTier_Project_createdAt = Project.createdAt
+                INNER JOIN
+            ProjectComment ON ProjectReply.ProjectComment_User_email = ProjectComment.User_email
+                AND ProjectReply.ProjectComment_sentAt = ProjectComment.sentAt
+        WHERE
+            ProjectReply.User_email = PrintPath.Order.User_email
+                AND ProjectComment.Project_User_email = Project.User_email
+                AND ProjectComment.Project_createdAt = Project.createdAt) AS isBacker
+FROM
+    ProjectReply
+        INNER JOIN
+    User ON ProjectReply.User_email = User.email
+WHERE
+    ProjectReply.User_email = ?
+        AND ProjectReply.sentAt = FROM_UNIXTIME('${sentAt}');`,
+        [User_email, content, Comment_User_email, Comment_sentAt, User_email]
+      );
+      return createCommentRepliesModels(Object.assign(rows[1][0], {content: content, sentAt: sentAt, User_email:User_email}))
+  }
+
+  /**
+   * Edits a reply in the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the reply was originally sent
+   * @param content The new content of the reply
+   */
+  public editReply(User_email: string, sentAt: string, content: string): void {
     void pool
       .promise()
       .execute<OkPacket>(
-        "INSERT INTO `PrintPath`.`ProjectReply` (`User_email`, `content`, `ProjectComment_User_email`, `ProjectComment_sentAt`) VALUES (?, ?, ?, FROM_UNIXTIME(?));",
-        [User_email, content, Comment_User_email, Comment_sentAt]
+        "UPDATE PrintPath.ProjectReply SET ProjectReply.content = ? WHERE ProjectReply.User_email = ? AND ProjectReply.sentAt = FROM_UNIXTIME(?);",
+        [content, User_email, sentAt]
+      );
+  }
+
+  /**
+   * Removes a reply in the database
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the reply was originally sent
+   */
+  public removeReply(User_email: string, sentAt: string): void {
+    void pool
+      .promise()
+      .execute<OkPacket>(
+        "DELETE FROM PrintPath.ProjectReply WHERE ProjectReply.User_email = ? AND ProjectReply.sentAt = FROM_UNIXTIME(?);",
+        [User_email, sentAt]
       );
   }
 }

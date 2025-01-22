@@ -1,65 +1,50 @@
-import * as express from 'express';
-import fs from 'fs';
-import path from 'path';
+import { Request, Response } from "express";
+import { ImageBusinessService } from "../business/service/image_service";
 
+/**
+ * The image controller class
+ * @author Robin Walthuis
+ */
 export class ImageController {
-    public constructor() { }
+  /**
+   * Creates an object of the image controller class
+   * @author Robin Walthuis
+   * @param imageBusinessService An image business service object
+   */
+  public constructor(private imageBusinessService: ImageBusinessService) {}
 
+  /**
+   * Takes a request for creating an image and sends the path to it back
+   * @author Robin Walthuis
+   * @param req The express request object
+   * @param res The express response object
+   */
+  public createImage(req: Request, res: Response) {
+    let data: Buffer[] = [];
 
-    public async postImage(req: express.Request, res: express.Response) {
-        let data: Buffer[] = [];
-        await this.checkImageFolder();
-        // Krijgt de data van de request en slaat het op in een buffer.
-        req.on('data', chunk => {
-            data.push(chunk);
-        });
-        // Wanneer de request klaar is met data sturen. sla de data op en stuur een response terug.
-        req.on('end', () => {
-            let buffer = Buffer.concat(data);
-            let fileName = Date.now() + '.jpg';
-            let filePath = path.join(__dirname, '../../images/', fileName); // pad om de image op te slaan.
-            fs.writeFile(filePath, buffer, (err) => {
-                if (err) {
-                    res.status(500).send("Er is iets fout gegaan bij het opslaan van de foto");
-                } else {
-                    res.status(200).send({
-                        "message": "Foto is succesvol opgeslagen",
-                        "filePath": 'localhost:4001/images/' + fileName
-                    });
-                }
-            });
+    req.on("data", (chunk) => {
+      data.push(chunk);
+    });
 
+    req.on("end", () => {
+      let buffer = Buffer.concat(data);
+      const fileName = this.imageBusinessService.createImage(buffer)
+      res.status(200).json(`http://localhost:4001/images/${fileName}`);
+    });
+  }
 
-        });
+  /**
+   * Takes a request for getting an image and sends the image buffer back
+   * @author Robin Walthuis
+   * @param req The express request object
+   * @param res The express response object
+   */
+  getImage(req: Request, res: Response) {
+    try {
+      const image:Buffer = this.imageBusinessService.getImage(req.params.imageID)
+      res.status(200).send(image);
+    } catch (error) {
+      res.sendStatus(404)
     }
-
-    public async getImage(req: express.Request, res: express.Response) {
-        let imageID = req.params.imageID;
-        await this.checkImageFolder();
-
-        // Check of er een imageID is meegegeven.
-        if (!imageID) {
-            res.status(400).send("Geen imageID gevonden");
-            return;
-        }
-
-        // Checkt of de image bestaat.
-        if (fs.existsSync("images/" + imageID)) {
-            res.sendFile(path.join(__dirname, "../../images", imageID));
-        }
-        // Als de image niet bestaat stuur een 404 response.
-        else {
-            res.status(404).send("Image niet gevonden");
-        }
-    }
-
-    // Checkt of de folder images bestaat. Zo niet, maakt hem aan
-    private async checkImageFolder(): Promise<void> {
-        if (!fs.existsSync("images")) {
-            fs.mkdirSync("images"); // Maakt de folder images aan.
-        }
-    }
-
+  }
 }
-
-

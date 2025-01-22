@@ -17,6 +17,7 @@ interface Tier {
   description: string;
   rewards: Array<string>;
   imagePath: string | null;
+  createdAt: number;
 }
 
 /**
