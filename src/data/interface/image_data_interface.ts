@@ -13,6 +13,12 @@ export class ImageDataInterface implements ImageCrudInterface {
   async read(username: string): Promise<Buffer> {
     return await this.imageDataModel.getImage(username);
   }
+  createProject(image: Buffer): string {
+    return this.imageDataModel.createProjectImage(image);
+  }
+  readProject(imageTime: string): Buffer {
+    return this.imageDataModel.getProjectImage(imageTime);
+  }
   update(): void {
     throw new Error("Method not implemented.");
   }

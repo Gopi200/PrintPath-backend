@@ -14,12 +14,7 @@ export class ImageController {
    */
   public constructor(private imageBusinessService: ImageBusinessService) { }
 
-  /**
-   * Takes a request for creating an image and sends the path to it back
-   * @author Robin Walthuis
-   * @param req The express request object
-   * @param res The express response object
-   */
+
   public createImage(req: Request, res: Response) {
     let data: Buffer[] = [];
 
@@ -40,14 +35,44 @@ export class ImageController {
   }
 
   /**
+ * Takes a request for creating an image and sends the path to it back
+ * @author Robin Walthuis
+ * @param req The express request object
+ * @param res The express response object
+ */
+  public createProjectImage(req: Request, res: Response) {
+    let data: Buffer[] = [];
+
+    req.on("data", (chunk) => {
+      data.push(chunk);
+    });
+
+    req.on("end", () => {
+      let buffer = Buffer.concat(data);
+      const fileName = this.imageBusinessService.createProjectImage(buffer)
+      res.status(200).json(`http://localhost:4001/images/project/${fileName}`);
+    });
+  }
+
+
+  async getImage(req: Request, res: Response) {
+    try {
+      const image: Buffer = await this.imageBusinessService.getImage(req.params.username)
+      res.status(200).send(image);
+    } catch (error) {
+      res.sendStatus(404)
+    }
+  }
+
+  /**
    * Takes a request for getting an image and sends the image buffer back
    * @author Robin Walthuis
    * @param req The express request object
    * @param res The express response object
    */
-  async getImage(req: Request, res: Response) {
+  async getProjectImage(req: Request, res: Response) {
     try {
-      const image: Buffer = await this.imageBusinessService.getImage(req.params.username)
+      const image: Buffer = this.imageBusinessService.getProjectImage(req.params.imageID)
       res.status(200).send(image);
     } catch (error) {
       res.sendStatus(404)

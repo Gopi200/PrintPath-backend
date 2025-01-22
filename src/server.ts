@@ -83,6 +83,18 @@ app.post("/images", (req: express.Request, res: express.Response) => {
   new ImageController(
     new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
   ).createImage(req, res);
+});
+
+app.get("/images/project/:imageID", (req: express.Request, res: express.Response) => {
+  new ImageController(
+    new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
+  ).getProjectImage(req, res);
+});
+
+app.post("/images/project", (req: express.Request, res: express.Response) => {
+  new ImageController(
+    new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
+  ).createProjectImage(req, res);
 })
 
 app.get("/user/:username/description", (req, res) => {
