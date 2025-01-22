@@ -11,7 +11,7 @@ export class SettingsDataModel {
         let returnValue: settingsDescriptionBusiness | null = null;
 
         try {
-            const [results, _field] = await pool.promise().execute<RowDataPacket[]>(`SELECT description FROM User WHERE email = ?`, [email]);
+            const [results, _field] = await pool.promise().execute<RowDataPacket[]>(`SELECT description FROM User WHERE username = ?`, [email]);
             returnValue = SingletonSettingsDescription.initializer().returnDescription(results[0] as settingsDescriptionData);
         } catch (error) {
             console.log(error);

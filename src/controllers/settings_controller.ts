@@ -2,6 +2,7 @@ import { settingsDescriptionBusiness } from "../business/model/settings_business
 import { SettingsBusinessService } from "../business/service/settings_business_service";
 
 import * as express from 'express';
+import { UserController } from "./user_controller";
 
 
 export class settingsController {
@@ -10,9 +11,9 @@ export class settingsController {
     public constructor(private SettingsBusinessService: SettingsBusinessService) { }
 
     // Check adminlogin by user
-    public async GetDescriptionByUser(email: string, req: express.Request, res: express.Response) {
+    public async GetDescriptionByUser(req: express.Request, res: express.Response) {
         try {
-            let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(email);
+            let settingsDescription: settingsDescriptionBusiness | null = await this.SettingsBusinessService.GetDescriptionByUser(req.params.username);
 
             if (settingsDescription != null) {
                 // send response to client
@@ -27,8 +28,10 @@ export class settingsController {
         }
     }
 
-    public async updateDescription(email: string, updatedDesc: string, req: express.Request, res: express.Response) {
+    public async updateDescription(req: express.Request, res: express.Response) {
         try {
+            const email: string | null = UserController.initializer().checkAuthorization(req.headers);
+            const updatedDesc: string = req.body.description;
             if (email != null && updatedDesc != null) {
                 let settingsDescription: boolean = await this.SettingsBusinessService.UpdateDescriptionByUser(email, updatedDesc);
                 if (settingsDescription) {

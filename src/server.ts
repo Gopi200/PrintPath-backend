@@ -1,6 +1,6 @@
 import express from 'express';
 import * as faq from "./controllers/faqController";
-import { CountriesCrudInterface, faqCrudInterface, settingsInterface, UserCrudInterface } from './data/interface/crud_interface';
+import { CountriesCrudInterface, faqCrudInterface, settingsInterface, UserCrudInterface, AddressCrudInterface } from './data/interface/crud_interface';
 import { CountriesController } from './controllers/countries_controller';
 import { CountriesService } from './business/service/countries_business_service';
 import { CountriesCrud } from './data/interface/countries_crud';
@@ -34,6 +34,9 @@ import { AdminLoginController } from './controllers/adminlogin_controller';
 import { ServiceFaq } from './business/service/serviceFaq';
 import { NotificationSQLCrud } from './data/interface/notification_sql_crud';
 import { FaqCrud } from './data/interface/mysqlcrudinterface';
+import { AddressCrud } from './data/interface/address_crud_interface';
+import { AddressService } from './business/service/address_business_service';
+import { AddressController } from './controllers/address_controller';
 
 const app = express(); //creates an express application. Exported from express module.
 
@@ -90,24 +93,35 @@ app.post("/images", (req: express.Request, res: express.Response) => {
   ).createImage(req, res);
 })
 
-app.get("/settings/:userID/description", (req, res) => {
+app.get("/user/:username/description", (req, res) => {
   let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
   let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
   let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
 
-  let email = req.params.userID; // haal de email uit de request parameters.
-  settingscontroller.GetDescriptionByUser(email, req, res).then((result) => { });
+  settingscontroller.GetDescriptionByUser(req, res);
 });
 
-app.post("/settings/:userID/description", (req, res) => {
+app.post("/user/description", (req, res) => {
   let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
   let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
   let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
 
-  const email = req.params.userID
-  const description = req.body.description
-  settingscontroller.updateDescription(email, description, req, res).then((result) => {
+  settingscontroller.updateDescription(req, res).then((result) => {
   });
+});
+
+app.get("/user/address", (req, res) => {
+  const addressCrud: AddressCrudInterface = new AddressCrud();
+  const addressService: AddressService = new AddressService(addressCrud);
+  const addressController: AddressController = new AddressController(addressService);
+  addressController.getUserAddress(req, res);
+});
+
+app.patch("/user/address", (req, res) => {
+  const addressCrud: AddressCrudInterface = new AddressCrud();
+  const addressService: AddressService = new AddressService(addressCrud);
+  const addressController: AddressController = new AddressController(addressService);
+  addressController.updateUserAddress(req, res);
 });
 
 app.post("/user/login", (req, res) => {
@@ -203,21 +217,6 @@ app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselController: CarouselController = new CarouselController(carouselBusinessService);
   carouselController.getProjects(req, res);
 });
-
-app.get("/settings/:userID/description", (req, res) => {
-  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
-  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
-  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
-});
-
-app.get("/settings/:userID/description", (req, res) => {
-  let mysql: settingsInterface = new SettingsCrud(); // maak een nieuwe instantie van de mysql interface.
-  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
-  let settingscontroller = new settingsController(ServiceSettings); // maak een nieuwe instantie van de settingsController.
-
-  let email = req.params.userID; // haal de email uit de request parameters.
-  settingscontroller.GetDescriptionByUser(email, req, res);
-})
 
 app.get("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
