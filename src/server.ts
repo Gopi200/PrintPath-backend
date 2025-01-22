@@ -107,6 +107,13 @@ app.post("/settings/:userID/description", (req, res) => {
   });
 });
 
+app.post("/lkprofilepicture", (req, res) => {
+  let mysql: settingsInterface = new SettingsCrud();
+  let ServiceSettings: SettingsBusinessService = new SettingsBusinessService(mysql); // maak een nieuwe instantie van de settingsBusinessService.
+  let settingscontroller = new settingsController(ServiceSettings);
+  settingscontroller.updateProfilePicture(req.body.path, req.body.email, req, res)
+})
+
 app.post("/user/login", (req, res) => {
   const userCrud: UserCrudInterface = new UserCrud();
   const userService: UserService = new UserService(userCrud);

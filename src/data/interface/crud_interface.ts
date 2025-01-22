@@ -11,6 +11,7 @@ import { BusinessModelTopic } from "../../business/model/topic";
 export interface settingsInterface {
     readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
     updateDescription(email: string, updatedDesc: string): Promise<boolean>;
+    updateProfilePicture(path: string, email: string): Promise<boolean>
 }
 
 export interface UserCrudInterface {

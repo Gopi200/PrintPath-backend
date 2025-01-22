@@ -3,6 +3,7 @@ import { ResultSetHeader, RowDataPacket } from "mysql2";
 import { settingsDescriptionBusiness } from "../../business/model/settings_business_model";
 import { settingsDescriptionData } from "../../util/json_objects";
 import { SingletonSettingsDescription } from "../../util/settings_factory_singleton";
+import path from "path";
 
 
 export class SettingsDataModel {
@@ -35,4 +36,23 @@ export class SettingsDataModel {
         }
         return returnValue;
     }
+
+
+    public async updateProfilePic(email: string, path: string): Promise<boolean> {
+        let returnValue: boolean = false;
+        try {
+            const [results, _field] = await pool.promise().execute<ResultSetHeader>(`UPDATE User SET profilePicturePath = ? WHERE email = ?`, [path, email]);
+            if (results.affectedRows > 0) {
+                returnValue = true;
+            }
+            else {
+            }
+
+        } catch (error) {
+            console.log(error);
+        }
+        return returnValue;
+    }
+
+
 }
