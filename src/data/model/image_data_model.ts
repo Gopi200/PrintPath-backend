@@ -43,6 +43,15 @@ SELECT profilePicturePath FROM User WHERE username = ?;
 
     const profilePicture: ProfilePicture = result[0] as ProfilePicture;
 
-    return readFileSync(`images/${profilePicture.profilePicturePath}.png`);
+    if (profilePicture.profilePicturePath != "" || profilePicture.profilePicturePath != undefined) {
+      try {
+        const image: Buffer = readFileSync(`images/${profilePicture.profilePicturePath}.png`);
+        return image;
+      } catch {
+        return readFileSync(`images/user.png`);
+      }
+    } else {
+      return readFileSync(`images/user.png`);
+    }
   }
 }
