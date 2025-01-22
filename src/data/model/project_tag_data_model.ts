@@ -1,4 +1,4 @@
-import { ResultSetHeader, RowDataPacket } from "mysql2";
+import { FieldPacket, ResultSetHeader, RowDataPacket } from "mysql2";
 import { pool } from "../../util/database";
 import { TagModel, TagData } from "../../business/model/tag_business_model";
 
@@ -81,6 +81,13 @@ export class ProjectTagDataModel {
             UPDATE ProjectTag SET ProjectTag.usage=ProjectTag.usage-1 WHERE name IN (?);`;
       params = params.concat([removedTags, removedTags]);
     }
-    const [rows] = await pool.promise().query<ResultSetHeader>(query, params);
+    let affectedRows = 0
+    while (affectedRows === 0) {
+      try {
+        const result = await pool.promise().query<ResultSetHeader>(query, params) as unknown as [ResultSetHeader[], FieldPacket[]];
+        affectedRows += result[0][1].affectedRows
+      } catch {
+      }
+    }
   }
 }

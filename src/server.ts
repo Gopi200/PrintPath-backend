@@ -54,6 +54,9 @@ app.use(express.json());
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
 
+/**
+ * @author Robin Walthuis
+ */
 app.use("/projects", projectRouter);
 
 /**
@@ -85,12 +88,18 @@ app.post("/images", (req: express.Request, res: express.Response) => {
   ).createImage(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 app.get("/images/project/:imageID", (req: express.Request, res: express.Response) => {
   new ImageController(
     new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
   ).getProjectImage(req, res);
 });
 
+/**
+ * @author Robin Walthuis
+ */
 app.post("/images/project", (req: express.Request, res: express.Response) => {
   new ImageController(
     new ImageBusinessService(new ImageDataInterface(new ImageDataModel()))
