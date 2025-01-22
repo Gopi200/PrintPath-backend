@@ -231,7 +231,10 @@ app.post("/contact", (req, res) => {
     )
   ).sendQuestion(req, res);
 })
-
+/**
+ * Endpoint for retrieving projects for in a carousel.
+ * @author Denny Ye
+ */
 app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselDataModel: CarouselDataModel = new CarouselDataModel();
   const carouselDataInterface: CarouselDataInterface = new CarouselDataInterface(carouselDataModel);
@@ -239,7 +242,10 @@ app.get("/carousel", (req: express.Request, res: express.Response) => {
   const carouselController: CarouselController = new CarouselController(carouselBusinessService);
   carouselController.getProjects(req, res);
 });
-
+/**
+ * Endpoint for retrieving products for in a user's shopping cart.
+ * @author Denny Ye
+ */
 app.get("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
   const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
@@ -247,7 +253,10 @@ app.get("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
   shoppingCartController.getShoppingCartProducts(req, res);
 })
-
+/**
+ * Endpoint for deleting a product for in a user's shopping cart.
+ * @author Denny Ye
+ */
 app.delete("/shoppingcart/:project_tier_created_at/:project_tier_project_created_at", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
   const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
@@ -255,7 +264,10 @@ app.delete("/shoppingcart/:project_tier_created_at/:project_tier_project_created
   const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
   shoppingCartController.deleteShoppingCartProduct(req, res);
 })
-
+/**
+ * Endpoint for updating a product amount in the user's shopping cart.
+ * @author Denny Ye
+ */
 app.patch("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
   const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
@@ -263,7 +275,10 @@ app.patch("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartController: ShoppingCartController = new ShoppingCartController(shoppingCartBusinessService);
   shoppingCartController.updateShoppingCartAmount(req, res);
 })
-
+/**
+ * Endpoint for appending a product to the user's shopping cart.
+ * @author Denny Ye
+ */
 app.post("/shoppingcart", (req: express.Request, res: express.Response) => {
   const shoppingCartDataModel: ShoppingCartDataModel = new ShoppingCartDataModel();
   const shoppingCartDataInterface: ShoppingCartDataInterface = new ShoppingCartDataInterface(shoppingCartDataModel);
