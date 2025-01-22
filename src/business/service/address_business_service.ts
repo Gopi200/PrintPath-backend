@@ -2,13 +2,22 @@ import { AddressCrudInterface } from "../../data/interface/crud_interface";
 import { AddressData } from "../../util/json_objects";
 import { AddressBusinessModel } from "../model/address_business_model";
 
+/**
+ * @author Dewin van Zaanen
+ */
 export class AddressService {
     constructor(private addressCrud: AddressCrudInterface) { }
 
+    /**
+     * @author Dewin van Zaanen
+     */
     async getUserAddress(email: string): Promise<AddressBusinessModel | null> {
         return await this.addressCrud.read(email);
     }
 
+    /**
+     * @author Dewin van Zaanen
+     */
     async updateUserAddress(email: string, addressData: AddressData): Promise<number> {
         let statusCode: number;
         if (

@@ -2,6 +2,7 @@ import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
 /**
  * Checks if the OS is supported, starts the backend correspondingly in a child process and ports the stdout of the child process to the parent process.
+ * @author Dewin van Zaanen
  */
 function init(): void {
     let child: ChildProcessWithoutNullStreams;
@@ -21,6 +22,7 @@ function init(): void {
 /**
  * Starts the backend with an npm script in a default Linux shell or PowerShell shell. The npm script needs to be defined in package.json.
  * @param options The options we want to use when spawning the child process. Refer to https://nodejs.org/api/child_process.html#child_processspawncommand-args-options for possible options.
+ * @author Dewin van Zaanen
  */
 function startBackend(options: Object): ChildProcessWithoutNullStreams {
     // The environmental variables will be loaded into the child process, which means the parent process can't access them naturally.
@@ -33,6 +35,7 @@ function startBackend(options: Object): ChildProcessWithoutNullStreams {
 /**
  * Ports the stdout from child process to the stdout of the parent process.
  * @param child The child process which will run the backend.
+ * @author Dewin van Zaanen
  */
 function getStdout(child: ChildProcessWithoutNullStreams): void {
     // Turns the varable data from an object to a string for ease of use.

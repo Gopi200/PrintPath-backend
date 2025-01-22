@@ -2,6 +2,9 @@ import { CountryBusinessModel } from "../../business/model/country_business_mode
 import { CountriesDataModel } from "../model/countries_data_model";
 import { CountriesCrudInterface } from "./crud_interface"
 
+/**
+ * @author Dewin van Zaanen
+ */
 export class CountriesCrud implements CountriesCrudInterface {
     private countriesDataModel!: CountriesDataModel;
 
@@ -9,9 +12,16 @@ export class CountriesCrud implements CountriesCrudInterface {
         this.countriesDataModel = new CountriesDataModel();
     }
 
+    /**
+     * @author Dewin van Zaanen
+     */
     createCountries(): void {
         throw new Error("Method not implemented.");
     }
+
+    /**
+     * @author Dewin van Zaanen
+     */
     async readCountries(): Promise<CountryBusinessModel[] | null> {
         let returnValue: CountryBusinessModel[] | null = null;
         returnValue = await this.countriesDataModel.getCountryNames().then((result: CountryBusinessModel[] | null) => {

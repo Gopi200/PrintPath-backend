@@ -4,7 +4,13 @@ import { CountryBusinessModel } from "../../business/model/country_business_mode
 import { CountryFactorySingleton } from "../../util/country_factory_singleton";
 import { CountryName } from "../../util/json_objects";
 
+/**
+ * @author Dewin van Zaanen
+ */
 export class CountriesDataModel {
+    /**
+     * @author Dewin van Zaanen
+     */
     public async getCountryNames(): Promise<CountryBusinessModel[] | null> {
         let returnValueArray: CountryBusinessModel[] | null = null;
 

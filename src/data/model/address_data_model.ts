@@ -4,7 +4,13 @@ import { AddressBusinessModel } from "../../business/model/address_business_mode
 import { AddressSingleton } from "../../util/address_factory_singleton";
 import { AddressData } from "../../util/json_objects";
 
+/**
+ * @author Dewin van Zaanen
+ */
 export class AddressDataModel {
+    /**
+     * @author Dewin van Zaanen
+     */
     async getUserAddress(email: string): Promise<AddressBusinessModel | null> {
         let addressBusinessModel: AddressBusinessModel | null = null;
         try {
