@@ -1,6 +1,6 @@
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
 import { ContactDataModel } from "../model/contact_data_model";
-import { ContactCrudInterface } from "./crudInterface";
+import { ContactCrudInterface } from "./crud_interface";
 
 /**
  * The contact sql crud class

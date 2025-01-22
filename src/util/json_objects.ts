@@ -1,6 +1,17 @@
+export interface AdminLoginData {
+    username: string;
+    email: string;
+    UserRole_name: string;
+}
+
 export interface settingsDescriptionData {
     description: string;
 }
+
+export interface settingsDescriptionUpdate {
+    succes: boolean
+}
+
 export interface UserData {
     username: string,
     email: string,
@@ -26,4 +37,36 @@ export interface CountryName {
 export interface ContactPrefillData {
     name: string;
     email: string;
+}
+
+export interface NotificationData {
+    name: string;
+    link: string | null;
+    description: string;
+    sentAt: number;
+    read: boolean;
+    archived: boolean;
+}
+
+export interface NotificationsData {
+    notificationAmount: number;
+    notificationData: Array<NotificationData>
+}
+
+export interface FaqQuestionData {
+    name: string;
+    answer: string;
+    topic: string;
+    id: string;
+    description: string;
+}
+
+export interface ContactPrefillData {
+    name: string;
+    email: string;
+}
+export interface FaqQuestionData {
+    name: string;
+    answer: string;
+    FaqTopic_name: string;
 }

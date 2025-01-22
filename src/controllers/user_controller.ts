@@ -66,11 +66,11 @@ export class UserController {
         try {
             const userBusinessModel: UserBusinessModel | null = await this.userService.createUser(req.body as UserData);
             if (userBusinessModel != null) {
-                res.status(201).json(JSON.stringify({ "authToken": userBusinessModel.getAuthToken() }));
+                res.status(201).json({ "authToken": userBusinessModel.getAuthToken() });
             } else {
                 // If an error occurs in SQL query or the userData doesn't meet the requirements in UserService then userBusinessModel will be null.
                 // We can assume that the error is caused by one of the necessary items in UserData not being defined.
-                res.status(401).send();
+                res.status(400).send();
             }
         } catch (error) {
             console.log(error);
@@ -112,5 +112,9 @@ export class UserController {
             console.log(error);
             res.status(500).send();
         }
+    }
+
+    public async checkAdminUserCredentials(req: express.Request): Promise<UserBusinessModel | null> {
+        return await this.userService.checkUserCredentials(req.body as UserData);
     }
 }
