@@ -84,12 +84,28 @@ projectRouter.get(
   }
 );
 
-projectRouter.post("/comment", (req: express.Request) => {
+projectRouter.post("/comment", (req: express.Request, res: express.Response) => {
   void new ProjectCommentController(
     new ProjectCommentBusinessService(
       new ProjectCommentSQLCrud(new ProjectCommentDataModel())
     )
-  ).placeComment(req);
+  ).placeComment(req, res);
+});
+
+projectRouter.patch("/comment", (req: express.Request, res: express.Response) => {
+  new ProjectCommentController(
+    new ProjectCommentBusinessService(
+      new ProjectCommentSQLCrud(new ProjectCommentDataModel())
+    )
+  ).editComment(req, res);
+});
+
+projectRouter.delete("/comment", (req: express.Request, res: express.Response) => {
+  new ProjectCommentController(
+    new ProjectCommentBusinessService(
+      new ProjectCommentSQLCrud(new ProjectCommentDataModel())
+    )
+  ).removeComment(req, res);
 });
 
 projectRouter.get("/replies", (req: express.Request, res: express.Response) => {
@@ -100,12 +116,28 @@ projectRouter.get("/replies", (req: express.Request, res: express.Response) => {
   ).getCommentReplies(req, res);
 });
 
-projectRouter.post("/reply", (req: express.Request) => {
+projectRouter.post("/reply", (req: express.Request, res: express.Response) => {
   void new CommentReplyController(
     new CommentReplyBusinessService(
       new CommentReplySQLCrud(new CommentRepliesDataModel())
     )
-  ).placeReply(req);
+  ).placeReply(req, res);
+});
+
+projectRouter.patch("/reply", (req: express.Request, res: express.Response) => {
+  new CommentReplyController(
+    new CommentReplyBusinessService(
+      new CommentReplySQLCrud(new CommentRepliesDataModel())
+    )
+  ).editReply(req, res);
+});
+
+projectRouter.delete("/reply", (req: express.Request, res: express.Response) => {
+  new CommentReplyController(
+    new CommentReplyBusinessService(
+      new CommentReplySQLCrud(new CommentRepliesDataModel())
+    )
+  ).removeReply(req, res);
 });
 
 projectRouter.get("/tags", (req: express.Request, res: express.Response) => {

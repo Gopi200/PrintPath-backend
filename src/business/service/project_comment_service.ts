@@ -11,7 +11,7 @@ export class ProjectCommentBusinessService {
    * @author Robin Walthuis
    * @param projectCommentSQLCrud A project comment sql crud object
    */
-  constructor(private projectCommentSQLCrud: ProjectCommentSQLCrud) {}
+  constructor(private projectCommentSQLCrud: ProjectCommentSQLCrud) { }
 
   /**
    * Gets project comments from the project comment sql crud object
@@ -39,17 +39,46 @@ export class ProjectCommentBusinessService {
    * @param Project_username The username of the creator of the project
    * @param Project_createdAt The timestamp at which the project was created
    */
-  public placeComment(
+  public async placeComment(
     User_email: string,
     content: string,
     Project_username: string,
     Project_createdAt: number
+  ): Promise<ProjectCommentsModel | null> {
+    if (content.length > 300) {
+      return null;
+    } else {
+      return this.projectCommentSQLCrud.create(
+        User_email,
+        content,
+        Project_username,
+        Project_createdAt
+      );
+    }
+  }
+
+  /**
+   * Edits a comment on this project
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the comment was originally sent
+   * @param content The new content of the comment
+   */
+  public editComment(
+    User_email: string,
+    sentAt: string,
+    content: string
   ): void {
-    this.projectCommentSQLCrud.create(
-      User_email,
-      content,
-      Project_username,
-      Project_createdAt
-    );
+    this.projectCommentSQLCrud.update(User_email, sentAt, content);
+  }
+
+  /**
+   * Removes a comment on this project
+   * @author Robin Walthuis
+   * @param User_email The email of the user sending the request
+   * @param sentAt The timestamp at which the comment was originally sent
+   */
+  public removeComment(User_email: string, sentAt: string): void {
+    this.projectCommentSQLCrud.delete(User_email, sentAt);
   }
 }

@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { CommentReplyBusinessService } from "../business/service/comment_reply_service";
+import { UserController } from "./user_controller";
 
 /**
  * The comment reply controller class
@@ -32,17 +33,17 @@ export class CommentReplyController {
         offset = "0";
       }
 
-      const projectCommentData =
+      const commentReplyData =
         await this.commentReplyBusinessService.getCommentReplies(
           req.query.User_email as string,
           +req.query.sentAt,
           limit as string,
           offset as string
         );
-      if (projectCommentData === null) {
+      if (commentReplyData === null) {
         res.sendStatus(404);
       } else {
-        res.status(200).json(projectCommentData);
+        res.status(200).json(commentReplyData);
       }
     } else {
       res.sendStatus(400);
@@ -53,22 +54,73 @@ export class CommentReplyController {
    * Takes a request for creating a reply
    * @author Robin Walthuis
    * @param req The express request object
+   * @param res The express response object
    */
-  placeReply(req: Request): void {
+  async placeReply(req: Request, res: Response): Promise<void> {
     const requestBody = req.body as {
-      authToken: string;
       content: string;
       Comment_User_email: string;
       Comment_sentAt: string;
     };
-    const authToken: string = requestBody.authToken;
-    //TODONTS Check who the authToken belongs to
-    const User_email = authToken;
-    this.commentReplyBusinessService.placeReply(
-      User_email,
-      requestBody.content,
-      requestBody.Comment_User_email,
-      +requestBody.Comment_sentAt
+
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
     );
+    if (User_email != null) {
+      const commentReplyData =
+        await this.commentReplyBusinessService.placeReply(
+          User_email,
+          requestBody.content,
+          requestBody.Comment_User_email,
+          +requestBody.Comment_sentAt
+        );
+      if (commentReplyData != null) {
+        res.status(201).json(commentReplyData);
+      } else {
+        res.sendStatus(400);
+      }
+    } else {
+      res.sendStatus(401);
+    }
+  }
+
+  /**
+   * Handles a request for editing a reply
+   * @author Robin Walthuis
+   * @param req The express request object
+   * @param res The express response object
+   */
+  async editReply(req: Request, res: Response): Promise<void> {
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
+    );
+    if (User_email) {
+      this.commentReplyBusinessService.editReply(
+        User_email,
+        req.body.sentAt,
+        req.body.content
+      );
+    } else {
+      res.sendStatus(401);
+    }
+    res.sendStatus(200);
+  }
+
+  /**
+   * Handles a request to remove a reply
+   * @author Robin Walthuis
+   * @param req The express request object
+   * @param res The express response object
+   */
+  async removeReply(req: Request, res: Response): Promise<void> {
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
+    );
+    if (User_email) {
+      this.commentReplyBusinessService.removeReply(User_email, req.body.sentAt);
+    } else {
+      res.sendStatus(401);
+    }
+    res.sendStatus(200);
   }
 }
