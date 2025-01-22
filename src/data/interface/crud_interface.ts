@@ -1,19 +1,26 @@
 import { settingsDescriptionBusiness } from "../../business/model/settings_business_model";
 import { UserBusinessModel } from "../../business/model/user_business_model";
 import { CountryBusinessModel } from "../../business/model/country_business_model";
-import { UserData } from "../../util/json_objects";
+import { AddressData, UserData } from "../../util/json_objects";
 import { ContactPrefillModel } from "../../business/model/contact_prefill_business_model";
 import { NotificationModel } from "../../business/model/notification_business_model";
 import { businessmodelQuestion } from "../../business/model/question";
 import { businessmodelFaq } from "../../business/model/faq";
 import { BusinessModelTopic } from "../../business/model/topic";
+import { AddressBusinessModel } from "../../business/model/address_business_model";
 
+/**
+ * @author Dewin van Zaanen
+ */
 export interface settingsInterface {
     readDescription(email: string): Promise<settingsDescriptionBusiness | null>;
     updateDescription(email: string, updatedDesc: string): Promise<boolean>;
     updateProfilePicture(path: string, email: string): Promise<boolean>
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 export interface UserCrudInterface {
     createUser(userData: UserData): Promise<UserBusinessModel | null>;
     readUser(userData: UserData): Promise<UserBusinessModel | null>
@@ -21,6 +28,9 @@ export interface UserCrudInterface {
     deleteUser(): void;
 }
 
+/**
+ * @author Dewin van Zaanen
+ */
 export interface CountriesCrudInterface {
     createCountries(): void;
     readCountries(): Promise<CountryBusinessModel[] | null>;
@@ -71,4 +81,14 @@ export interface faqCrudInterface {
     readQuestion(question: string): Promise<businessmodelQuestion | null>;
     updateQuestion(question: any): Promise<businessmodelQuestion | null>;
     readTopic(topic: string): Promise<BusinessModelTopic | null>;
+}
+
+/**
+ * @author Dewin van Zaanen
+ */
+export interface AddressCrudInterface {
+    create(): Promise<void>;
+    read(email: string): Promise<AddressBusinessModel | null>;
+    update(email: string, addressData: AddressData): Promise<boolean>;
+    delete(): Promise<void>;
 }

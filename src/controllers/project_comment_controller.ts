@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { ProjectCommentBusinessService } from "../business/service/project_comment_service";
+import { UserController } from "./user_controller";
 
 /**
  * The project comment controller class
@@ -53,22 +54,76 @@ export class ProjectCommentController {
    * Takes a request to place a comment
    * @author Robin Walthuis
    * @param req The express request object
+   * @param res The express response object
    */
-  placeComment(req: Request): void {
+  async placeComment(req: Request, res: Response): Promise<void> {
     const requestBody = req.body as {
-      authToken: string;
       content: string;
       Project_username: string;
       Project_createdAt: string;
     };
-    const authToken: string = requestBody.authToken;
-    //TODONTS Check who the authToken belongs to
-    const User_email = authToken;
-    this.projectCommentBusinessService.placeComment(
-      User_email,
-      requestBody.content,
-      requestBody.Project_username,
-      +requestBody.Project_createdAt
+
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
     );
+    if (User_email != null) {
+      const projectCommentData =
+        await this.projectCommentBusinessService.placeComment(
+          User_email,
+          requestBody.content,
+          requestBody.Project_username,
+          +requestBody.Project_createdAt
+        );
+      if (projectCommentData != undefined) {
+        res.status(201).json(projectCommentData);
+      } else {
+        res.sendStatus(400);
+      }
+    } else {
+      res.sendStatus(401);
+    }
+  }
+
+  /**
+   * Handles a request to edit a comment
+   * @author Robin Walthuis
+   * @param req The express request object
+   * @param res The express response object
+   */
+  async editComment(req: Request, res: Response): Promise<void> {
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
+    );
+    if (User_email) {
+      this.projectCommentBusinessService.editComment(
+        User_email,
+        req.body.sentAt,
+        req.body.content
+      );
+    } else {
+      res.sendStatus(401);
+    }
+    res.sendStatus(200);
+  }
+
+  /**
+   * Handles a request to delete a comment
+   * @author Robin Walthuis
+   * @param req The express request object
+   * @param res The express response object
+   */
+  async removeComment(req: Request, res: Response): Promise<void> {
+    const User_email = UserController.initializer().checkAuthorization(
+      req.headers
+    );
+    if (User_email) {
+      this.projectCommentBusinessService.removeComment(
+        User_email,
+        req.body.sentAt
+      );
+    } else {
+      res.sendStatus(401);
+    }
+    res.sendStatus(200);
   }
 }

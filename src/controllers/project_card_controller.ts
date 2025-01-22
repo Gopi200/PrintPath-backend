@@ -31,7 +31,7 @@ export class ProjectCardController {
       try {
         tags = JSON.parse(req.query.tags as string) as string[];
       } catch {
-        console.log("Tags could not be par");
+        console.log("Tags could not be parsed");
       }
       const projectCardData =
         await this.projectCardBusinessService.getProjectCards(

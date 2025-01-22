@@ -13,8 +13,8 @@ export class ProjectCommentSQLCrud implements ProjectCommentsCrudInterface {
     content: string,
     Project_username: string,
     Project_createdAt: number
-  ): void {
-    this.projectCommentDataModel.placeComment(
+  ): Promise<ProjectCommentsModel> {
+    return this.projectCommentDataModel.placeComment(
       User_email,
       content,
       Project_username,
@@ -35,10 +35,10 @@ export class ProjectCommentSQLCrud implements ProjectCommentsCrudInterface {
       offset
     );
   }
-  update(): void {
-    throw new Error("Method not implemented.");
+  update(User_email: string, sentAt: string, content: string): void {
+    this.projectCommentDataModel.editComment(User_email, sentAt, content);
   }
-  delete(): void {
-    throw new Error("Method not implemented.");
+  delete(User_email: string, sentAt: string): void {
+    this.projectCommentDataModel.removeComment(User_email, sentAt);
   }
 }

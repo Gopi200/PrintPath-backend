@@ -19,16 +19,11 @@ import { TagController } from "./controllers/tag_controller";
 import { TagBusinessService } from "./business/service/tag_service";
 import { TagSQLCrud } from "./data/interface/tag_data_interface";
 import { TagDataModel } from "./data/model/tag_data_model";
+import { ProjectManageController } from "./controllers/project_manage_controller";
+import { ProjectManageBusinessService } from "./business/service/project_manage_service";
+import { ProjectManageDataInterface } from "./data/interface/project_manage_data_interface";
+import { ProjectManageDataModel } from "./data/model/project_manage_data_model";
 export const projectRouter = express.Router({ mergeParams: true });
-
-projectRouter.use(function (
-  _req: express.Request,
-  res: express.Response,
-  next
-) {
-  res.setHeader("Access-Control-Allow-Origin", "http://localhost:8080");
-  next();
-});
 
 projectRouter.get("/", (req: express.Request, res: express.Response) => {
   void new ProjectCardController(
@@ -37,6 +32,40 @@ projectRouter.get("/", (req: express.Request, res: express.Response) => {
     )
   ).getProjectCards(req, res);
 });
+
+projectRouter.post("/", (req: express.Request, res: express.Response) => {
+  new ProjectController(
+    new ProjectBusinessService(new ProjectSQLCrud(new ProjectDataModel()))
+  ).createProject(req, res);
+});
+
+projectRouter.put("/", (req: express.Request, res: express.Response) => {
+  new ProjectController(
+    new ProjectBusinessService(new ProjectSQLCrud(new ProjectDataModel()))
+  ).updateProject(req, res);
+});
+
+projectRouter.get(
+  "/manage/:createdAt",
+  (req: express.Request, res: express.Response) => {
+    void new ProjectManageController(
+      new ProjectManageBusinessService(
+        new ProjectManageDataInterface(new ProjectManageDataModel())
+      )
+    ).getProject(req, res);
+  }
+);
+
+projectRouter.patch(
+  "/manage/:createdAt",
+  (req: express.Request, res: express.Response) => {
+    void new ProjectManageController(
+      new ProjectManageBusinessService(
+        new ProjectManageDataInterface(new ProjectManageDataModel())
+      )
+    ).updateProject(req, res);
+  }
+);
 
 projectRouter.get("/details", (req: express.Request, res: express.Response) => {
   void new ProjectController(
@@ -55,12 +84,28 @@ projectRouter.get(
   }
 );
 
-projectRouter.post("/comment", (req: express.Request) => {
+projectRouter.post("/comment", (req: express.Request, res: express.Response) => {
   void new ProjectCommentController(
     new ProjectCommentBusinessService(
       new ProjectCommentSQLCrud(new ProjectCommentDataModel())
     )
-  ).placeComment(req);
+  ).placeComment(req, res);
+});
+
+projectRouter.patch("/comment", (req: express.Request, res: express.Response) => {
+  new ProjectCommentController(
+    new ProjectCommentBusinessService(
+      new ProjectCommentSQLCrud(new ProjectCommentDataModel())
+    )
+  ).editComment(req, res);
+});
+
+projectRouter.delete("/comment", (req: express.Request, res: express.Response) => {
+  new ProjectCommentController(
+    new ProjectCommentBusinessService(
+      new ProjectCommentSQLCrud(new ProjectCommentDataModel())
+    )
+  ).removeComment(req, res);
 });
 
 projectRouter.get("/replies", (req: express.Request, res: express.Response) => {
@@ -71,12 +116,28 @@ projectRouter.get("/replies", (req: express.Request, res: express.Response) => {
   ).getCommentReplies(req, res);
 });
 
-projectRouter.post("/reply", (req: express.Request) => {
+projectRouter.post("/reply", (req: express.Request, res: express.Response) => {
   void new CommentReplyController(
     new CommentReplyBusinessService(
       new CommentReplySQLCrud(new CommentRepliesDataModel())
     )
-  ).placeReply(req);
+  ).placeReply(req, res);
+});
+
+projectRouter.patch("/reply", (req: express.Request, res: express.Response) => {
+  new CommentReplyController(
+    new CommentReplyBusinessService(
+      new CommentReplySQLCrud(new CommentRepliesDataModel())
+    )
+  ).editReply(req, res);
+});
+
+projectRouter.delete("/reply", (req: express.Request, res: express.Response) => {
+  new CommentReplyController(
+    new CommentReplyBusinessService(
+      new CommentReplySQLCrud(new CommentRepliesDataModel())
+    )
+  ).removeReply(req, res);
 });
 
 projectRouter.get("/tags", (req: express.Request, res: express.Response) => {

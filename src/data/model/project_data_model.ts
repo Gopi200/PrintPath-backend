@@ -1,9 +1,9 @@
 import { pool } from "../../util/database";
+import { ResultSetHeader, RowDataPacket } from "mysql2";
 import {
   ProjectData,
   ProjectModel,
 } from "../../business/model/project_business_model";
-import { RowDataPacket } from "mysql2";
 
 /**
  * Creates a project business model from project data
@@ -35,6 +35,77 @@ function createProjectModel(projectData: ProjectData): ProjectModel {
  * @author Robin Walthuis
  */
 export class ProjectDataModel {
+  /**
+   * Edits a project in the database
+   * @param User_email The email of the user creating the project
+   * @param createdAt The timestamp at which the project was created
+   * @param name The name of the project
+   * @param description The description of the project
+   * @param goal The goal of the project
+   * @param deadline The deadline of the project
+   * @param frontImagePath The path to the front image of the project
+   * @author Robin Walthuis
+   */
+  public async updateProject(
+    User_email: string,
+    createdAt: number,
+    name: string,
+    description: string,
+    goal: number,
+    deadline: number,
+    frontImagePath: string
+  ): Promise<void> {
+    pool.promise().execute<ResultSetHeader>(
+      `UPDATE PrintPath.Project
+        SET name = ?, description = ?, deadline = FROM_UNIXTIME(?), goal = ?, frontImagePath = ? WHERE User_email = ? AND createdAt = FROM_UNIXTIME(?);`,
+      [
+        name,
+        description,
+        deadline.toString(),
+        goal.toFixed(2),
+        frontImagePath,
+        User_email,
+        createdAt,
+      ]
+    );
+  }
+
+  /**
+   * Creates a project in the database
+   * @param User_email The email of the user creating the project
+   * @param name The name of the project
+   * @param description The description of the project
+   * @param goal The goal of the project
+   * @param deadline The deadline of the project
+   * @param frontImagePath The path to the front image of the project
+   * @returns The timestamp at which the project was created
+   * @author Robin Walthuis
+   */
+  public async createProject(
+    User_email: string,
+    name: string,
+    description: string,
+    goal: number,
+    deadline: number,
+    frontImagePath: string
+  ): Promise<number> {
+    const createdAt = Math.floor(Date.now() / 1000);
+    pool
+      .promise()
+      .execute<ResultSetHeader>(
+        `INSERT INTO PrintPath.Project (name, User_email, description, deadline, goal, frontImagePath, createdAt) VALUES (?, ?, ?, FROM_UNIXTIME(?), ?, ?, FROM_UNIXTIME(${createdAt.toString()}));`,
+        [
+          name,
+          User_email,
+          description,
+          deadline.toString(),
+          goal.toFixed(2),
+          frontImagePath,
+        ]
+      );
+    return createdAt;
+  }
+
   /**
    * Gets the project details from the database
    * @author Robin Walthuis
@@ -89,6 +160,8 @@ SELECT
                                 ProjectTier.description,
                                 'imagePath',
                                 ProjectTier.imagePath,
+                                'createdAt',
+                                UNIX_TIMESTAMP(ProjectTier.createdAt),
                                 'rewards',
                                 (SELECT 
                                         JSON_ARRAYAGG(TierReward.name)
@@ -103,10 +176,10 @@ SELECT
         WHERE
             Project.User_email = ProjectTier.Project_User_email
                 AND Project.createdAt = ProjectTier.Project_createdAt) AS tiers,
-	(SELECT COUNT(sentAt)
+(SELECT COUNT(sentAt)
     FROM ProjectComment
     WHERE
-		Project.User_email = ProjectComment.Project_User_email
+Project.User_email = ProjectComment.Project_User_email
                 AND Project.createdAt = ProjectComment.Project_createdAt) AS commentAmount
 FROM
     Project
